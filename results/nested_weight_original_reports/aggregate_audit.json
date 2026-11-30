@@ -1,0 +1,20 @@
+{
+  "protocol": "nested_weight_ahef_training_only_aggregate_1",
+  "protocol_sha256": "b315f187c4323983d0fb8af1a4e80dd081860bcd02510513722dfb8a16318760",
+  "folds": 35,
+  "model_rows": 140,
+  "completeness": {
+    "expected_folds": 35,
+    "observed_folds": 35,
+    "expected_model_rows": 140,
+    "observed_model_rows": 140,
+    "missing_folds": [],
+    "unexpected_folds": [],
+    "failures": [],
+    "passed": true
+  },
+  "audit_failures": [],
+  "post_hoc_sensitivity": true,
+  "outer_test_weight_tuning": false,
+  "passed": true
+}

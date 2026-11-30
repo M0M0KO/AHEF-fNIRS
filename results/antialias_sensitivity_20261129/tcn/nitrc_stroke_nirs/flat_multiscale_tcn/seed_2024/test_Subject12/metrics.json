@@ -1,0 +1,321 @@
+{
+  "protocol_sha256": "297d764fd8cda7a83e965af2be9833960f8435f1408fc2436cddd6ad2c816e1c",
+  "dataset": "nitrc_stroke_nirs",
+  "target_patient": "Subject12",
+  "fold_id": "test_Subject12",
+  "model_key": "flat_multiscale_tcn",
+  "seed": 2024,
+  "mode": "formal",
+  "screening_eligible": true,
+  "classes": [
+    1,
+    2,
+    3
+  ],
+  "n_test_events": 1152,
+  "metrics": {
+    "n_samples": 1152,
+    "labels": [
+      1,
+      2,
+      3
+    ],
+    "observed_true_labels": [
+      1,
+      2,
+      3
+    ],
+    "accuracy": 0.4661458333333333,
+    "balanced_accuracy": 0.42476851851851855,
+    "macro_f1": 0.42489465395148746,
+    "weighted_f1": 0.4645937372447315,
+    "macro_ovr_auc": 0.6125253852666325,
+    "macro_ovr_auc_null_reason": null,
+    "confusion_matrix": [
+      [
+        340,
+        95,
+        141
+      ],
+      [
+        137,
+        108,
+        43
+      ],
+      [
+        112,
+        87,
+        89
+      ]
+    ],
+    "per_class": {
+      "1": {
+        "precision": 0.5772495755517827,
+        "recall": 0.5902777777777778,
+        "f1": 0.5836909871244635,
+        "support": 576
+      },
+      "2": {
+        "precision": 0.3724137931034483,
+        "recall": 0.375,
+        "f1": 0.3737024221453287,
+        "support": 288
+      },
+      "3": {
+        "precision": 0.326007326007326,
+        "recall": 0.3090277777777778,
+        "f1": 0.3172905525846702,
+        "support": 288
+      }
+    },
+    "negative_log_likelihood": 1.5498292810914682,
+    "brier": 0.7787909881093564,
+    "ece": 0.2992475379206654,
+    "ece_bins": 10,
+    "reliability_bins": [
+      {
+        "bin": 0,
+        "lower": 0.0,
+        "upper": 0.1,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 1,
+        "lower": 0.1,
+        "upper": 0.2,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 2,
+        "lower": 0.2,
+        "upper": 0.3,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 3,
+        "lower": 0.3,
+        "upper": 0.4,
+        "count": 20,
+        "mean_confidence": 0.3766628339886665,
+        "accuracy": 0.3
+      },
+      {
+        "bin": 4,
+        "lower": 0.4,
+        "upper": 0.5,
+        "count": 77,
+        "mean_confidence": 0.46808441738029577,
+        "accuracy": 0.4805194805194805
+      },
+      {
+        "bin": 5,
+        "lower": 0.5,
+        "upper": 0.6,
+        "count": 185,
+        "mean_confidence": 0.5498384485373626,
+        "accuracy": 0.3837837837837838
+      },
+      {
+        "bin": 6,
+        "lower": 0.6,
+        "upper": 0.7,
+        "count": 157,
+        "mean_confidence": 0.6495477382544499,
+        "accuracy": 0.3248407643312102
+      },
+      {
+        "bin": 7,
+        "lower": 0.7,
+        "upper": 0.8,
+        "count": 148,
+        "mean_confidence": 0.7512418450535955,
+        "accuracy": 0.40540540540540543
+      },
+      {
+        "bin": 8,
+        "lower": 0.8,
+        "upper": 0.9,
+        "count": 195,
+        "mean_confidence": 0.8514491457205552,
+        "accuracy": 0.5435897435897435
+      },
+      {
+        "bin": 9,
+        "lower": 0.9,
+        "upper": 1.0,
+        "count": 370,
+        "mean_confidence": 0.9603430345251753,
+        "accuracy": 0.5567567567567567
+      }
+    ],
+    "predicted_counts": {
+      "1": 589,
+      "2": 290,
+      "3": 273
+    },
+    "predicted_class_count": 3,
+    "top_predicted_fraction": 0.5112847222222222,
+    "collapse_threshold": 0.9,
+    "collapsed": false,
+    "conditional_laterality": {
+      "n_samples": 576,
+      "labels": [
+        2,
+        3
+      ],
+      "observed_true_labels": [
+        2,
+        3
+      ],
+      "accuracy": 0.5833333333333334,
+      "balanced_accuracy": 0.5833333333333333,
+      "macro_f1": 0.5804195804195804,
+      "weighted_f1": 0.5804195804195804,
+      "macro_ovr_auc": 0.6156684027777777,
+      "macro_ovr_auc_null_reason": null,
+      "confusion_matrix": [
+        [
+          192,
+          96
+        ],
+        [
+          144,
+          144
+        ]
+      ],
+      "per_class": {
+        "2": {
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "support": 288
+        },
+        "3": {
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454,
+          "support": 288
+        }
+      },
+      "negative_log_likelihood": 1.0202071496086509,
+      "brier": 0.6192187325850248,
+      "ece": 0.23965485487447072,
+      "ece_bins": 10,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": 3,
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 71,
+          "mean_confidence": 0.5480290735939137,
+          "accuracy": 0.5633802816901409
+        },
+        {
+          "bin": 6,
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 71,
+          "mean_confidence": 0.6529836440688558,
+          "accuracy": 0.5915492957746479
+        },
+        {
+          "bin": 7,
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 88,
+          "mean_confidence": 0.7479274297430805,
+          "accuracy": 0.5
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 115,
+          "mean_confidence": 0.8547594351494301,
+          "accuracy": 0.5043478260869565
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 231,
+          "mean_confidence": 0.9630929569021589,
+          "accuracy": 0.658008658008658
+        }
+      ],
+      "predicted_counts": {
+        "2": 336,
+        "3": 240
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5833333333333334,
+      "collapse_threshold": 0.9,
+      "collapsed": false,
+      "scope": "true_mi_events_only",
+      "probability_rule": "renormalize_left_right_columns_without_true_label_at_inference",
+      "left_label": 2,
+      "right_label": 3,
+      "selected_event_count": 576,
+      "excluded_event_count": 576
+    },
+    "selected_epoch": 20
+  },
+  "selected_epoch": 20,
+  "inner_validation_patients": [
+    "Subject3",
+    "Subject6",
+    "Subject15"
+  ],
+  "predictions_path": "results/antialias_sensitivity_20261129/tcn/nitrc_stroke_nirs/flat_multiscale_tcn/seed_2024/test_Subject12/predictions.npz",
+  "predictions_sha256": "bdd3d3e1cf9cf9d7329939cf5f2cb7460018e0f5ee65e513873e7537ad605335",
+  "run_config_sha256": "eec36d98e56d43f3b9b964e0f0ea8779f6430e2682d1c11a5d5847d11cbf40ea",
+  "inner_contract_sha256": "28c74b711a19724bde0c8856476f3088137e78e90448b358450d4f5092f95cc2",
+  "refit_contract_sha256": "2383907fe93954e6e0ca6c467260bd1d6e32f2317ebb8b1c7fa21b138cf11ac9",
+  "wall_seconds": 42.02174474671483
+}

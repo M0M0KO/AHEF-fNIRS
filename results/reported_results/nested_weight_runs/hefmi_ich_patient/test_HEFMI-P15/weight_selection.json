@@ -1,0 +1,675 @@
+{
+  "selection_scope": "outer-training patients via inner leave-one-patient-out",
+  "selection_order": "patient-equal BAcc, lower NLL, smaller hemodynamic weight",
+  "selected_hemodynamic_weight": 0.0,
+  "inner_patient_count": 19,
+  "candidates": [
+    {
+      "hemodynamic_weight": 0.0,
+      "patient_equal_balanced_accuracy": 0.5181286549707602,
+      "patient_equal_negative_log_likelihood": 1.0751228630336545,
+      "patients": [
+        {
+          "patient_id": "HEFMI-P01",
+          "balanced_accuracy": 0.45555555555555555,
+          "negative_log_likelihood": 0.995990921155911
+        },
+        {
+          "patient_id": "HEFMI-P02",
+          "balanced_accuracy": 0.5,
+          "negative_log_likelihood": 1.1871514394178055
+        },
+        {
+          "patient_id": "HEFMI-P03",
+          "balanced_accuracy": 0.5333333333333333,
+          "negative_log_likelihood": 0.7699387657440724
+        },
+        {
+          "patient_id": "HEFMI-P04",
+          "balanced_accuracy": 0.5,
+          "negative_log_likelihood": 1.2499637946275035
+        },
+        {
+          "patient_id": "HEFMI-P05",
+          "balanced_accuracy": 0.47777777777777775,
+          "negative_log_likelihood": 1.8620025823784885
+        },
+        {
+          "patient_id": "HEFMI-P06",
+          "balanced_accuracy": 0.55,
+          "negative_log_likelihood": 1.398540452182106
+        },
+        {
+          "patient_id": "HEFMI-P07",
+          "balanced_accuracy": 0.3833333333333333,
+          "negative_log_likelihood": 1.9546928906076873
+        },
+        {
+          "patient_id": "HEFMI-P08",
+          "balanced_accuracy": 0.4666666666666667,
+          "negative_log_likelihood": 1.0283131150774532
+        },
+        {
+          "patient_id": "HEFMI-P09",
+          "balanced_accuracy": 0.4333333333333333,
+          "negative_log_likelihood": 1.2914716121209875
+        },
+        {
+          "patient_id": "HEFMI-P10",
+          "balanced_accuracy": 0.5333333333333333,
+          "negative_log_likelihood": 0.7208117173314282
+        },
+        {
+          "patient_id": "HEFMI-P11",
+          "balanced_accuracy": 0.5166666666666666,
+          "negative_log_likelihood": 0.9905215698620754
+        },
+        {
+          "patient_id": "HEFMI-P12",
+          "balanced_accuracy": 0.5222222222222221,
+          "negative_log_likelihood": 0.83217796694684
+        },
+        {
+          "patient_id": "HEFMI-P13",
+          "balanced_accuracy": 0.6111111111111112,
+          "negative_log_likelihood": 1.0478111354598811
+        },
+        {
+          "patient_id": "HEFMI-P14",
+          "balanced_accuracy": 0.5111111111111111,
+          "negative_log_likelihood": 1.1650001671435184
+        },
+        {
+          "patient_id": "HEFMI-P16",
+          "balanced_accuracy": 0.7,
+          "negative_log_likelihood": 0.5960062010077457
+        },
+        {
+          "patient_id": "HEFMI-P17",
+          "balanced_accuracy": 0.5499999999999999,
+          "negative_log_likelihood": 0.6827308275979955
+        },
+        {
+          "patient_id": "HEFMI-P18",
+          "balanced_accuracy": 0.5333333333333333,
+          "negative_log_likelihood": 0.7559891139831951
+        },
+        {
+          "patient_id": "HEFMI-P19",
+          "balanced_accuracy": 0.5666666666666667,
+          "negative_log_likelihood": 0.868561493584313
+        },
+        {
+          "patient_id": "HEFMI-P20",
+          "balanced_accuracy": 0.5,
+          "negative_log_likelihood": 1.029658631410427
+        }
+      ]
+    },
+    {
+      "hemodynamic_weight": 0.25,
+      "patient_equal_balanced_accuracy": 0.49415204678362573,
+      "patient_equal_negative_log_likelihood": 0.9473633778902164,
+      "patients": [
+        {
+          "patient_id": "HEFMI-P01",
+          "balanced_accuracy": 0.4222222222222222,
+          "negative_log_likelihood": 0.8583370713199862
+        },
+        {
+          "patient_id": "HEFMI-P02",
+          "balanced_accuracy": 0.48888888888888893,
+          "negative_log_likelihood": 1.1328730197407162
+        },
+        {
+          "patient_id": "HEFMI-P03",
+          "balanced_accuracy": 0.45555555555555555,
+          "negative_log_likelihood": 0.8254049152590064
+        },
+        {
+          "patient_id": "HEFMI-P04",
+          "balanced_accuracy": 0.5111111111111111,
+          "negative_log_likelihood": 0.9526820001902608
+        },
+        {
+          "patient_id": "HEFMI-P05",
+          "balanced_accuracy": 0.4777777777777778,
+          "negative_log_likelihood": 1.4566787502929446
+        },
+        {
+          "patient_id": "HEFMI-P06",
+          "balanced_accuracy": 0.6000000000000001,
+          "negative_log_likelihood": 1.088255624854559
+        },
+        {
+          "patient_id": "HEFMI-P07",
+          "balanced_accuracy": 0.3666666666666667,
+          "negative_log_likelihood": 1.562522953998292
+        },
+        {
+          "patient_id": "HEFMI-P08",
+          "balanced_accuracy": 0.5,
+          "negative_log_likelihood": 0.8221469788475628
+        },
+        {
+          "patient_id": "HEFMI-P09",
+          "balanced_accuracy": 0.37777777777777777,
+          "negative_log_likelihood": 1.087288577347532
+        },
+        {
+          "patient_id": "HEFMI-P10",
+          "balanced_accuracy": 0.4666666666666667,
+          "negative_log_likelihood": 0.7552875335725854
+        },
+        {
+          "patient_id": "HEFMI-P11",
+          "balanced_accuracy": 0.48333333333333334,
+          "negative_log_likelihood": 0.9278569725895662
+        },
+        {
+          "patient_id": "HEFMI-P12",
+          "balanced_accuracy": 0.4444444444444444,
+          "negative_log_likelihood": 0.8384652962342733
+        },
+        {
+          "patient_id": "HEFMI-P13",
+          "balanced_accuracy": 0.5888888888888889,
+          "negative_log_likelihood": 0.9112119127102013
+        },
+        {
+          "patient_id": "HEFMI-P14",
+          "balanced_accuracy": 0.45555555555555555,
+          "negative_log_likelihood": 0.9815610516186614
+        },
+        {
+          "patient_id": "HEFMI-P16",
+          "balanced_accuracy": 0.6666666666666666,
+          "negative_log_likelihood": 0.611797258663761
+        },
+        {
+          "patient_id": "HEFMI-P17",
+          "balanced_accuracy": 0.5,
+          "negative_log_likelihood": 0.766599276217395
+        },
+        {
+          "patient_id": "HEFMI-P18",
+          "balanced_accuracy": 0.4666666666666667,
+          "negative_log_likelihood": 0.7829446377984118
+        },
+        {
+          "patient_id": "HEFMI-P19",
+          "balanced_accuracy": 0.5833333333333333,
+          "negative_log_likelihood": 0.8583116477652097
+        },
+        {
+          "patient_id": "HEFMI-P20",
+          "balanced_accuracy": 0.5333333333333333,
+          "negative_log_likelihood": 0.7796787008931853
+        }
+      ]
+    },
+    {
+      "hemodynamic_weight": 0.5,
+      "patient_equal_balanced_accuracy": 0.4970760233918129,
+      "patient_equal_negative_log_likelihood": 0.9864140028714331,
+      "patients": [
+        {
+          "patient_id": "HEFMI-P01",
+          "balanced_accuracy": 0.47777777777777775,
+          "negative_log_likelihood": 0.848499719673201
+        },
+        {
+          "patient_id": "HEFMI-P02",
+          "balanced_accuracy": 0.4555555555555555,
+          "negative_log_likelihood": 1.219856186183164
+        },
+        {
+          "patient_id": "HEFMI-P03",
+          "balanced_accuracy": 0.45555555555555555,
+          "negative_log_likelihood": 0.9356973489893202
+        },
+        {
+          "patient_id": "HEFMI-P04",
+          "balanced_accuracy": 0.5222222222222221,
+          "negative_log_likelihood": 0.9436592237197943
+        },
+        {
+          "patient_id": "HEFMI-P05",
+          "balanced_accuracy": 0.4888888888888889,
+          "negative_log_likelihood": 1.4545281834306065
+        },
+        {
+          "patient_id": "HEFMI-P06",
+          "balanced_accuracy": 0.55,
+          "negative_log_likelihood": 1.1158852709597622
+        },
+        {
+          "patient_id": "HEFMI-P07",
+          "balanced_accuracy": 0.35,
+          "negative_log_likelihood": 1.6147734729955578
+        },
+        {
+          "patient_id": "HEFMI-P08",
+          "balanced_accuracy": 0.5666666666666667,
+          "negative_log_likelihood": 0.7647312977715278
+        },
+        {
+          "patient_id": "HEFMI-P09",
+          "balanced_accuracy": 0.4666666666666667,
+          "negative_log_likelihood": 1.119239126369575
+        },
+        {
+          "patient_id": "HEFMI-P10",
+          "balanced_accuracy": 0.42222222222222217,
+          "negative_log_likelihood": 0.8489215282517278
+        },
+        {
+          "patient_id": "HEFMI-P11",
+          "balanced_accuracy": 0.5833333333333333,
+          "negative_log_likelihood": 0.9589920145956875
+        },
+        {
+          "patient_id": "HEFMI-P12",
+          "balanced_accuracy": 0.5111111111111111,
+          "negative_log_likelihood": 0.8943368435020951
+        },
+        {
+          "patient_id": "HEFMI-P13",
+          "balanced_accuracy": 0.6,
+          "negative_log_likelihood": 0.9464851552559583
+        },
+        {
+          "patient_id": "HEFMI-P14",
+          "balanced_accuracy": 0.4111111111111111,
+          "negative_log_likelihood": 1.0630883012153836
+        },
+        {
+          "patient_id": "HEFMI-P16",
+          "balanced_accuracy": 0.5666666666666667,
+          "negative_log_likelihood": 0.6574683831801649
+        },
+        {
+          "patient_id": "HEFMI-P17",
+          "balanced_accuracy": 0.43333333333333335,
+          "negative_log_likelihood": 0.893288555041103
+        },
+        {
+          "patient_id": "HEFMI-P18",
+          "balanced_accuracy": 0.43333333333333335,
+          "negative_log_likelihood": 0.8625700532062938
+        },
+        {
+          "patient_id": "HEFMI-P19",
+          "balanced_accuracy": 0.5,
+          "negative_log_likelihood": 0.8984759816061596
+        },
+        {
+          "patient_id": "HEFMI-P20",
+          "balanced_accuracy": 0.65,
+          "negative_log_likelihood": 0.7013694086101439
+        }
+      ]
+    },
+    {
+      "hemodynamic_weight": 0.75,
+      "patient_equal_balanced_accuracy": 0.4961988304093568,
+      "patient_equal_negative_log_likelihood": 1.1280926915477145,
+      "patients": [
+        {
+          "patient_id": "HEFMI-P01",
+          "balanced_accuracy": 0.5111111111111111,
+          "negative_log_likelihood": 0.9475012191388766
+        },
+        {
+          "patient_id": "HEFMI-P02",
+          "balanced_accuracy": 0.47777777777777775,
+          "negative_log_likelihood": 1.4114524341561914
+        },
+        {
+          "patient_id": "HEFMI-P03",
+          "balanced_accuracy": 0.4444444444444444,
+          "negative_log_likelihood": 1.1438024248473018
+        },
+        {
+          "patient_id": "HEFMI-P04",
+          "balanced_accuracy": 0.5222222222222221,
+          "negative_log_likelihood": 1.040563318029833
+        },
+        {
+          "patient_id": "HEFMI-P05",
+          "balanced_accuracy": 0.4666666666666667,
+          "negative_log_likelihood": 1.5914377097605708
+        },
+        {
+          "patient_id": "HEFMI-P06",
+          "balanced_accuracy": 0.5333333333333333,
+          "negative_log_likelihood": 1.250701723592701
+        },
+        {
+          "patient_id": "HEFMI-P07",
+          "balanced_accuracy": 0.35,
+          "negative_log_likelihood": 1.8522389441502412
+        },
+        {
+          "patient_id": "HEFMI-P08",
+          "balanced_accuracy": 0.6000000000000001,
+          "negative_log_likelihood": 0.7955871947743776
+        },
+        {
+          "patient_id": "HEFMI-P09",
+          "balanced_accuracy": 0.4555555555555556,
+          "negative_log_likelihood": 1.30667056069977
+        },
+        {
+          "patient_id": "HEFMI-P10",
+          "balanced_accuracy": 0.39999999999999997,
+          "negative_log_likelihood": 1.0458378745900416
+        },
+        {
+          "patient_id": "HEFMI-P11",
+          "balanced_accuracy": 0.5666666666666667,
+          "negative_log_likelihood": 1.0731329019876459
+        },
+        {
+          "patient_id": "HEFMI-P12",
+          "balanced_accuracy": 0.5,
+          "negative_log_likelihood": 1.0181958686301669
+        },
+        {
+          "patient_id": "HEFMI-P13",
+          "balanced_accuracy": 0.611111111111111,
+          "negative_log_likelihood": 1.0641727940875527
+        },
+        {
+          "patient_id": "HEFMI-P14",
+          "balanced_accuracy": 0.4222222222222222,
+          "negative_log_likelihood": 1.2980390167699765
+        },
+        {
+          "patient_id": "HEFMI-P16",
+          "balanced_accuracy": 0.5666666666666667,
+          "negative_log_likelihood": 0.751495853604954
+        },
+        {
+          "patient_id": "HEFMI-P17",
+          "balanced_accuracy": 0.3833333333333333,
+          "negative_log_likelihood": 1.1020048430357257
+        },
+        {
+          "patient_id": "HEFMI-P18",
+          "balanced_accuracy": 0.45,
+          "negative_log_likelihood": 1.0281633580532055
+        },
+        {
+          "patient_id": "HEFMI-P19",
+          "balanced_accuracy": 0.5166666666666666,
+          "negative_log_likelihood": 1.0063231921285105
+        },
+        {
+          "patient_id": "HEFMI-P20",
+          "balanced_accuracy": 0.6499999999999999,
+          "negative_log_likelihood": 0.7064399073689308
+        }
+      ]
+    },
+    {
+      "hemodynamic_weight": 1.0,
+      "patient_equal_balanced_accuracy": 0.4944444444444444,
+      "patient_equal_negative_log_likelihood": 2.3557599432945673,
+      "patients": [
+        {
+          "patient_id": "HEFMI-P01",
+          "balanced_accuracy": 0.5222222222222221,
+          "negative_log_likelihood": 1.7479774618790884
+        },
+        {
+          "patient_id": "HEFMI-P02",
+          "balanced_accuracy": 0.47777777777777775,
+          "negative_log_likelihood": 2.5658937816956895
+        },
+        {
+          "patient_id": "HEFMI-P03",
+          "balanced_accuracy": 0.4444444444444444,
+          "negative_log_likelihood": 2.040437143967869
+        },
+        {
+          "patient_id": "HEFMI-P04",
+          "balanced_accuracy": 0.5333333333333333,
+          "negative_log_likelihood": 2.007452377006117
+        },
+        {
+          "patient_id": "HEFMI-P05",
+          "balanced_accuracy": 0.4888888888888889,
+          "negative_log_likelihood": 3.8812388932146367
+        },
+        {
+          "patient_id": "HEFMI-P06",
+          "balanced_accuracy": 0.5166666666666666,
+          "negative_log_likelihood": 3.156903029238005
+        },
+        {
+          "patient_id": "HEFMI-P07",
+          "balanced_accuracy": 0.3333333333333333,
+          "negative_log_likelihood": 4.439592041754139
+        },
+        {
+          "patient_id": "HEFMI-P08",
+          "balanced_accuracy": 0.6333333333333333,
+          "negative_log_likelihood": 1.126454365184174
+        },
+        {
+          "patient_id": "HEFMI-P09",
+          "balanced_accuracy": 0.4666666666666667,
+          "negative_log_likelihood": 3.8672158309226674
+        },
+        {
+          "patient_id": "HEFMI-P10",
+          "balanced_accuracy": 0.4111111111111111,
+          "negative_log_likelihood": 2.2921230479934644
+        },
+        {
+          "patient_id": "HEFMI-P11",
+          "balanced_accuracy": 0.5333333333333333,
+          "negative_log_likelihood": 1.9781774068500229
+        },
+        {
+          "patient_id": "HEFMI-P12",
+          "balanced_accuracy": 0.5,
+          "negative_log_likelihood": 1.5799020591007475
+        },
+        {
+          "patient_id": "HEFMI-P13",
+          "balanced_accuracy": 0.6111111111111112,
+          "negative_log_likelihood": 2.0730322744399152
+        },
+        {
+          "patient_id": "HEFMI-P14",
+          "balanced_accuracy": 0.4222222222222222,
+          "negative_log_likelihood": 4.660788086909267
+        },
+        {
+          "patient_id": "HEFMI-P16",
+          "balanced_accuracy": 0.5666666666666667,
+          "negative_log_likelihood": 1.0077474276045189
+        },
+        {
+          "patient_id": "HEFMI-P17",
+          "balanced_accuracy": 0.3666666666666667,
+          "negative_log_likelihood": 1.889298480346479
+        },
+        {
+          "patient_id": "HEFMI-P18",
+          "balanced_accuracy": 0.45,
+          "negative_log_likelihood": 1.876108450598959
+        },
+        {
+          "patient_id": "HEFMI-P19",
+          "balanced_accuracy": 0.5,
+          "negative_log_likelihood": 1.5286929694903038
+        },
+        {
+          "patient_id": "HEFMI-P20",
+          "balanced_accuracy": 0.6166666666666667,
+          "negative_log_likelihood": 1.0404037944007223
+        }
+      ]
+    }
+  ],
+  "mode": "formal",
+  "outer_target": "HEFMI-P15",
+  "inner_split_audit": [
+    {
+      "inner_target": "HEFMI-P01",
+      "fit_patient_count": 18,
+      "fit_event_count": 1320,
+      "validation_event_count": 90,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P02",
+      "fit_patient_count": 18,
+      "fit_event_count": 1320,
+      "validation_event_count": 90,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P03",
+      "fit_patient_count": 18,
+      "fit_event_count": 1320,
+      "validation_event_count": 90,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P04",
+      "fit_patient_count": 18,
+      "fit_event_count": 1320,
+      "validation_event_count": 90,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P05",
+      "fit_patient_count": 18,
+      "fit_event_count": 1320,
+      "validation_event_count": 90,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P06",
+      "fit_patient_count": 18,
+      "fit_event_count": 1350,
+      "validation_event_count": 60,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P07",
+      "fit_patient_count": 18,
+      "fit_event_count": 1350,
+      "validation_event_count": 60,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P08",
+      "fit_patient_count": 18,
+      "fit_event_count": 1380,
+      "validation_event_count": 30,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P09",
+      "fit_patient_count": 18,
+      "fit_event_count": 1320,
+      "validation_event_count": 90,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P10",
+      "fit_patient_count": 18,
+      "fit_event_count": 1320,
+      "validation_event_count": 90,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P11",
+      "fit_patient_count": 18,
+      "fit_event_count": 1350,
+      "validation_event_count": 60,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P12",
+      "fit_patient_count": 18,
+      "fit_event_count": 1320,
+      "validation_event_count": 90,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P13",
+      "fit_patient_count": 18,
+      "fit_event_count": 1320,
+      "validation_event_count": 90,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P14",
+      "fit_patient_count": 18,
+      "fit_event_count": 1320,
+      "validation_event_count": 90,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P16",
+      "fit_patient_count": 18,
+      "fit_event_count": 1350,
+      "validation_event_count": 60,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P17",
+      "fit_patient_count": 18,
+      "fit_event_count": 1350,
+      "validation_event_count": 60,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P18",
+      "fit_patient_count": 18,
+      "fit_event_count": 1350,
+      "validation_event_count": 60,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P19",
+      "fit_patient_count": 18,
+      "fit_event_count": 1350,
+      "validation_event_count": 60,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "HEFMI-P20",
+      "fit_patient_count": 18,
+      "fit_event_count": 1350,
+      "validation_event_count": 60,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    }
+  ],
+  "leakage_audit_passed": true
+}

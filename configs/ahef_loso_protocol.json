@@ -1,0 +1,87 @@
+{
+  "protocol_id": "ahef_loso_1",
+  "status": "FROZEN_MANUSCRIPT_PROTOCOL",
+  "scope": {
+    "method": "Aligned hemodynamic evidence fusion (AHEF)",
+    "fusion_weight": 0.5,
+    "cohort_specific_training": true,
+    "held_out_participant_tuning": false
+  },
+  "source_contract": {
+    "identity_reference": {
+      "path": "configs/patient_identity_manifest.json",
+      "sha256": "78ed5f8ccdcc7e761336d0f122d00fef4bbc7124bab4e7af67120e1b13e26dd4"
+    },
+    "event_cache_protocol": {
+      "path": "configs/ahef_event_cache_protocol.json",
+      "protocol_sha256": "2a8c877ed6444794f7844bfefd5913650ef1d91ef7e3bdc1ca168f650055f8b7"
+    },
+    "cache_root": "data/processed/ahef_event_cache",
+    "datasets": {
+      "nitrc_stroke_nirs": {
+        "cache": "nitrc_stroke_nirs.npz",
+        "patients": 15,
+        "events": 10592,
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "chromophores": "HbO,HbR"
+      },
+      "hefmi_ich_patient": {
+        "cache": "hefmi_ich_patient.npz",
+        "patients": 20,
+        "events": 1470,
+        "labels": [
+          0,
+          1
+        ],
+        "chromophores": "HbO,HbR=deposited_HbT-HbO"
+      }
+    }
+  },
+  "models": [
+    "event_lr",
+    "hemodynamic_branch",
+    "fixed_hemodynamic_fusion",
+    "temporal_permutation_branch",
+    "temporal_permutation_fusion",
+    "statistic_sgd_branch",
+    "statistic_sgd_fusion",
+    "joint_linear_svm",
+    "joint_random_forest",
+    "joint_feature_mlp"
+  ],
+  "training": {
+    "seed": 2024,
+    "outer_protocol": "leave-one-patient-out",
+    "preprocessing": "fit on outer-training patients only",
+    "random_forest_trees": 300,
+    "feature_mlp_epochs": 100,
+    "feature_mlp_batch_size": 256,
+    "feature_mlp_amp": "bfloat16 on H100",
+    "test_subject_tuning": false
+  },
+  "analysis": {
+    "independent_unit": "outer-test patient",
+    "metrics": [
+      "balanced_accuracy",
+      "macro_auc",
+      "nll",
+      "brier",
+      "ece"
+    ],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 2024,
+    "wilcoxon_zero_method": "pratt",
+    "multiplicity": "Holm within dataset, metric and comparison family; separate two-patient-cohort primary family"
+  },
+  "expected_outputs": {
+    "outer_folds": 35,
+    "model_rows": 350,
+    "probability_outputs_required": true,
+    "metrics_recomputed_from_probabilities": true
+  },
+  "protocol_sha256": "22297960939cd703af4858785892e147dbba7b4f6b7976735ceb32ada9aef3ca"
+}

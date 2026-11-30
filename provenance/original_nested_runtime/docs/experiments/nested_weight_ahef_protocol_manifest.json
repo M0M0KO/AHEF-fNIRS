@@ -1,0 +1,91 @@
+{
+  "protocol_id": "nested_weight_ahef_training_only_1",
+  "status": "POST_HOC_PROTOCOL_FROZEN_BEFORE_NESTED_RUN",
+  "frozen_at_utc": "2026-08-14T04:00:35Z",
+  "reason": "Address whether the prespecified 0.5/0.5 AHEF rule can be improved without using the outer-test patient by selecting one scalar fusion weight through inner leave-one-patient-out validation.",
+  "scope_boundary": {
+    "development_status": "post_hoc_reviewer_sensitivity_after_fixed_ahef_results",
+    "outer_test_data_used_for_weight_selection": false,
+    "fixed_ahef_preserved": true,
+    "replacement_of_confirmatory_results": false,
+    "claim_if_positive": "training-only weight selection may improve the fixed fusion rule",
+    "claim_if_negative": "equal weighting remains the reproducible primary rule"
+  },
+  "parent_protocol": {
+    "path": "docs/experiments/final_corrected_ahef_protocol_manifest.json",
+    "file_sha256": "34db6c87c8811fb530bbdabc8b19d718ef8007bf83c03b0f30f9321714a07fb5",
+    "protocol_sha256": "24eed44e964964a64f4717c951cf6fcf6cc09dcb243492d077c395c0507d3638"
+  },
+  "source_contract": {
+    "identity_reference": {
+      "path": "docs/experiments/v9_basis_supervised_tcn_protocol_manifest.json",
+      "sha256": "38e2a8d1d7711690090f6792650c0cbeb19ad7db46c1544138d8a7fc2bf61b3e"
+    },
+    "cache_protocol_sha256": "b91338bd1bd6cf89bdf25775c2f39c518a340944329d61dbaa2497229f84ce73",
+    "cache_root": "data/processed/v8_hemobasis",
+    "datasets": {
+      "nitrc_stroke_nirs": {
+        "cache": "nitrc_stroke_nirs.npz",
+        "cache_sha256": "d2a7ad20d1f414edb3bcad3d5018c6d99dcf7be68809adca86a851d8b592f9e8",
+        "sidecar_sha256": "71f8cbb4af044917b38977c1d3e4a3a2ca5c8c051fa899d77786bc4fa2f4a06f",
+        "patients": 15,
+        "events": 10592,
+        "labels": [1, 2, 3],
+        "chromophores": "HbO,HbR"
+      },
+      "hefmi_ich_patient": {
+        "cache": "hefmi_ich_patient.npz",
+        "cache_sha256": "24e6492ba6a012a5fbadf171ff72e516dfac1fd2f71f213f45e51c06d78c9ea1",
+        "sidecar_sha256": "029389a60f7042743fe9ab100dbaf356d8b7655ea654507fe4e68a8ae153fcb1",
+        "patients": 20,
+        "events": 1470,
+        "labels": [0, 1],
+        "chromophores": "HbO,HbR=deposited_HbT-HbO"
+      }
+    }
+  },
+  "models": [
+    "event_lr",
+    "hemodynamic_branch",
+    "fixed_hemodynamic_fusion",
+    "nested_weight_ahef"
+  ],
+  "training": {
+    "seed": 2024,
+    "outer_protocol": "leave-one-audited-patient-out",
+    "inner_protocol": "leave-one-outer-training-patient-out",
+    "outer_target_excluded_from_all_inner_fits": true,
+    "preprocessing_refit_within_each_inner_fold": true,
+    "outer_models_refit_on_all_outer-training_patients": true,
+    "test_subject_tuning": false
+  },
+  "selection": {
+    "weight_definition": "p=(1-w_hemo)*p_event+w_hemo*p_hemodynamic",
+    "weight_grid": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "primary_objective": "patient_equal_balanced_accuracy",
+    "first_tie_break": "lower_patient_equal_negative_log_likelihood",
+    "second_tie_break": "smaller_hemodynamic_weight",
+    "smoke_inner_patients": 3
+  },
+  "analysis": {
+    "independent_unit": "outer-test patient",
+    "metrics": ["balanced_accuracy", "macro_auc", "nll", "brier", "ece"],
+    "ece_bins": 10,
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 2024,
+    "wilcoxon_zero_method": "pratt",
+    "primary_comparisons": [
+      "nested_weight_ahef_vs_fixed_hemodynamic_fusion",
+      "nested_weight_ahef_vs_event_lr"
+    ],
+    "multiplicity": "Holm within dataset and metric for the two nested-weight comparisons"
+  },
+  "completion_gate": {
+    "expected_folds": 35,
+    "expected_model_rows": 140,
+    "all_inner_leakage_audits_pass": true,
+    "all_probability_hashes_verified": true,
+    "all_metrics_independently_recomputed": true
+  },
+  "protocol_sha256": "b315f187c4323983d0fb8af1a4e80dd081860bcd02510513722dfb8a16318760"
+}

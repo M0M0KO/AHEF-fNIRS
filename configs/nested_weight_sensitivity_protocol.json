@@ -1,0 +1,47 @@
+{
+  "protocol_id": "nested_weight_ahef_training_only",
+  "analysis_role": "post_hoc_sensitivity_analysis",
+  "datasets": {
+    "nitrc_stroke_nirs": {
+      "participants": 15,
+      "events": 10592,
+      "classes": 3
+    },
+    "hefmi_ich_patient": {
+      "participants": 20,
+      "events": 1470,
+      "classes": 2
+    }
+  },
+  "models": [
+    "event_lr",
+    "hemodynamic_branch",
+    "fixed_hemodynamic_fusion",
+    "nested_weight_ahef"
+  ],
+  "outer_validation": "leave_one_patient_out",
+  "inner_validation": "leave_one_outer_training_patient_out",
+  "outer_test_data_used_for_weight_selection": false,
+  "preprocessing_refit_within_each_inner_fold": true,
+  "weight_definition": "p=(1-w_hemo)*p_event+w_hemo*p_hemodynamic",
+  "weight_grid": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "selection": {
+    "primary_objective": "patient_equal_balanced_accuracy",
+    "first_tie_break": "lower_patient_equal_negative_log_likelihood",
+    "second_tie_break": "smaller_hemodynamic_weight"
+  },
+  "inference": {
+    "independent_unit": "outer_test_patient",
+    "metrics": [
+      "balanced_accuracy",
+      "macro_auc",
+      "negative_log_likelihood",
+      "brier_score",
+      "expected_calibration_error"
+    ],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 2024,
+    "wilcoxon_zero_method": "pratt",
+    "multiplicity": "Holm correction within dataset and metric"
+  }
+}

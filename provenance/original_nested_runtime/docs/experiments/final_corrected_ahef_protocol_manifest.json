@@ -1,0 +1,81 @@
+{
+  "protocol_id": "final_corrected_identity_ahef_benchmark_1",
+  "status": "FROZEN_BEFORE_IDENTITY_REMEDIATION_RUN",
+  "frozen_at_utc": "2026-08-07T07:20:00Z",
+  "reason": "The legacy HEFMI upload-order split was invalid. Recompute the unchanged AHEF method and matched benchmarks on audited patient identities before submission.",
+  "scope_boundary": {
+    "method_unchanged": "V3.5 fixed hemodynamic evidence fusion",
+    "fusion_weight": 0.5,
+    "outcome_driven_tuning_forbidden": true,
+    "nitrc_role": "implementation and result replication audit",
+    "hefmi_patient_role": "replacement of invalid legacy-identity results",
+    "legacy_hefmi_patient_results_forbidden": true,
+    "legacy_hefmi_healthy_results_forbidden": true
+  },
+  "source_contract": {
+    "identity_reference": {
+      "path": "docs/experiments/v9_basis_supervised_tcn_protocol_manifest.json",
+      "sha256": "38e2a8d1d7711690090f6792650c0cbeb19ad7db46c1544138d8a7fc2bf61b3e"
+    },
+    "cache_protocol_sha256": "b91338bd1bd6cf89bdf25775c2f39c518a340944329d61dbaa2497229f84ce73",
+    "cache_root": "data/processed/v8_hemobasis",
+    "datasets": {
+      "nitrc_stroke_nirs": {
+        "cache": "nitrc_stroke_nirs.npz",
+        "cache_sha256": "d2a7ad20d1f414edb3bcad3d5018c6d99dcf7be68809adca86a851d8b592f9e8",
+        "sidecar_sha256": "71f8cbb4af044917b38977c1d3e4a3a2ca5c8c051fa899d77786bc4fa2f4a06f",
+        "patients": 15,
+        "events": 10592,
+        "labels": [1, 2, 3],
+        "chromophores": "HbO,HbR"
+      },
+      "hefmi_ich_patient": {
+        "cache": "hefmi_ich_patient.npz",
+        "cache_sha256": "24e6492ba6a012a5fbadf171ff72e516dfac1fd2f71f213f45e51c06d78c9ea1",
+        "sidecar_sha256": "029389a60f7042743fe9ab100dbaf356d8b7655ea654507fe4e68a8ae153fcb1",
+        "patients": 20,
+        "events": 1470,
+        "labels": [0, 1],
+        "chromophores": "HbO,HbR=deposited_HbT-HbO"
+      }
+    }
+  },
+  "models": [
+    "event_lr",
+    "hemodynamic_branch",
+    "fixed_hemodynamic_fusion",
+    "temporal_permutation_branch",
+    "temporal_permutation_fusion",
+    "statistic_sgd_branch",
+    "statistic_sgd_fusion",
+    "joint_linear_svm",
+    "joint_random_forest",
+    "joint_feature_mlp"
+  ],
+  "training": {
+    "seed": 2024,
+    "outer_protocol": "leave-one-audited-patient-out",
+    "preprocessing": "fit on outer-training patients only",
+    "random_forest_trees": 300,
+    "feature_mlp_epochs": 100,
+    "feature_mlp_batch_size": 256,
+    "feature_mlp_amp": "bfloat16 on H100",
+    "test_subject_tuning": false
+  },
+  "analysis": {
+    "independent_unit": "outer-test patient",
+    "metrics": ["balanced_accuracy", "macro_auc", "nll", "brier", "ece"],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 2024,
+    "wilcoxon_zero_method": "pratt",
+    "multiplicity": "Holm within dataset, metric and comparison family; separate two-patient-cohort primary family"
+  },
+  "completion_gate": {
+    "expected_folds": 35,
+    "expected_model_rows": 350,
+    "all_probability_hashes_verified": true,
+    "all_metrics_independently_recomputed": true,
+    "ranking_does_not_control_completion": true
+  },
+  "protocol_sha256": "24eed44e964964a64f4717c951cf6fcf6cc09dcb243492d077c395c0507d3638"
+}

@@ -1,0 +1,18 @@
+{
+  "verified_utc": "2026-11-29T04:37:05.595258+00:00",
+  "passed": true,
+  "original_fits_rescored": 45,
+  "patients": 15,
+  "seeds": [
+    2024,
+    2025,
+    2026
+  ],
+  "retained_patient_table_matches": true,
+  "original_protocol_sha256": "bef2a84dd9dfbb7cb103ad48248ec36336dd1ded0b1c012d2bdb60c0fbd3ccd5",
+  "source_sha256": {
+    "outputs/predictions.npz": "632a830b8dc075f32db40aefdcac821d8d0af156f161a2a1826b8737e8bb586c",
+    "outputs/metrics.json": "23e8ea064ac32082339448ba5d557de068f9a00dbd2c9127a224bc0f8c9545b1",
+    "outputs/run_config.json": "04ac3a52c9f5932da208066a998081df811a5a14eb38fca8b7829c3322a33fde"
+  }
+}

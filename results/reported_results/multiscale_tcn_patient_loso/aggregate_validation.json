@@ -1,0 +1,25 @@
+{
+  "protocol": "ahef_multiscale_tcn_baseline_aggregate_1",
+  "closure_protocol_sha256": "1e45c7802c3ba864f2cedcd0419ff1bd191b40cfdaf67bffdecac1f687db4583",
+  "runner_protocol_sha256": "5176395d42adc1985687e33ba6aa4bd25689320c2b2891f07178ce4a0125784e",
+  "mode": "formal",
+  "model_key": "flat_multiscale_tcn",
+  "expected_seeds": [
+    2024,
+    2025,
+    2026
+  ],
+  "rows": 105,
+  "completeness": {
+    "mode": "formal",
+    "expected_rows": 105,
+    "observed_rows": 105,
+    "missing_rows": [],
+    "unexpected_rows": [],
+    "collapsed_rows": 0,
+    "failures": [],
+    "passed": true
+  },
+  "probability_audit_failures": [],
+  "passed": true
+}

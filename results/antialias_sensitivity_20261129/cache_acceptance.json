@@ -1,0 +1,84 @@
+{
+  "baseline_arrays": {
+    "X_raw": {
+      "exact_array_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "X_basis": {
+      "exact_array_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    "y": {
+      "exact_array_equal": true,
+      "max_absolute_difference": 0.0
+    }
+  },
+  "filter": {
+    "family": "Butterworth SOS forward-backward",
+    "passband_edge_hz": 0.5,
+    "stopband_edge_hz": 1.0,
+    "final_passband_loss_db": 0.1,
+    "final_stopband_attenuation_db": 60.0,
+    "padding_seconds": 30.0,
+    "padding_kind": "odd",
+    "scope": "whole individual continuous recording; no cross-record padding",
+    "highpass_added": false,
+    "target_sampling_rate_hz": 2.0,
+    "source_sampling_rate_hz": 15.625,
+    "single_pass_order": 9,
+    "single_pass_cutoff_hz": 0.6391596703069965,
+    "sos": [
+      [
+        4.780655267961495e-09,
+        9.56131053592299e-09,
+        4.780655267961495e-09,
+        1.0,
+        -0.7711296142206141,
+        0.0
+      ],
+      [
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        -1.561343645842619,
+        0.61437348694982
+      ],
+      [
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        -1.6190304280142995,
+        0.6740195564959971
+      ],
+      [
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        -1.716176140092211,
+        0.77446474828131
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        -1.852529419844413,
+        0.9154491627481267
+      ]
+    ],
+    "padlen_samples": 469,
+    "measured_passband_loss_db": 0.09986948745558082,
+    "measured_stopband_attenuation_db": 71.2534079182865
+  },
+  "events": 10592,
+  "patients": 15,
+  "records": 237,
+  "event_ids_labels_order_grid_unchanged": true,
+  "original_cache_sha256": "d2a7ad20d1f414edb3bcad3d5018c6d99dcf7be68809adca86a851d8b592f9e8",
+  "filtered_cache_sha256": "a0768a5432a20b98657c97b9a7ccd9c406bef08b75a7f823c086741430ea383d",
+  "protocol_sha256": "a25848368fe22f0b68fcf055b74f8fb89a06910b94af446542fc1861dc21691b",
+  "created_unix": 1795891008.641163
+}

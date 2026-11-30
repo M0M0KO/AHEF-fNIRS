@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the associated manuscript when using this code or these results."
+type: software
+title: "AHEF: matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding"
+version: 0.2.0
+license: MIT
+repository-code: "https://github.com/M0M0KO/AHEF-fNIRS"
+authors:
+  - family-names: Yan
+    given-names: Jiatao
+  - family-names: Gao
+    given-names: Xinyu
+  - family-names: Li
+    given-names: Yulin
+  - family-names: Hu
+    given-names: Qikai
+  - family-names: Guo
+    given-names: Yueyue
+  - family-names: Zhu
+    given-names: Keying

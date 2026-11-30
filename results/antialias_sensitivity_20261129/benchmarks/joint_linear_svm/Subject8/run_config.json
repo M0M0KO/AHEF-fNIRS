@@ -1,0 +1,52 @@
+{
+  "protocol": "ahef_filtered_benchmarks_v1",
+  "patient": "Subject8",
+  "model": "joint_linear_svm",
+  "cache_sha256": "a0768a5432a20b98657c97b9a7ccd9c406bef08b75a7f823c086741430ea383d",
+  "event_protocol_sha256": "a25848368fe22f0b68fcf055b74f8fb89a06910b94af446542fc1861dc21691b",
+  "train_patients": [
+    "Subject1",
+    "Subject10",
+    "Subject11",
+    "Subject12",
+    "Subject13",
+    "Subject14",
+    "Subject15",
+    "Subject2",
+    "Subject3",
+    "Subject4",
+    "Subject5",
+    "Subject6",
+    "Subject7",
+    "Subject9"
+  ],
+  "test_patients": [
+    "Subject8"
+  ],
+  "train_events": 9728,
+  "test_events": 864,
+  "classes": [
+    1,
+    2,
+    3
+  ],
+  "train_event_order_sha256": "867b0dc0b828e8ad95dc83b037b54db7358b4c7e4eedb1dc5802d73114f348cc",
+  "test_event_order_sha256": "b40a72d27f108f96206673c645a9e86b2c174a9853135abc2b85eebf5e86977f",
+  "statistics_dimension": 336,
+  "hemodynamic_dimension": 480,
+  "joint_dimension": 816,
+  "settings": {
+    "seed": 2024,
+    "C": 1.0,
+    "penalty": "l2",
+    "loss": "squared_hinge",
+    "class_weight": "balanced",
+    "dual": false,
+    "max_iter": 10000,
+    "tol": 0.0001,
+    "calibration": "sigmoid",
+    "group_folds": 3,
+    "ensemble": true
+  },
+  "model_source_sha256": "69e685faeffdcc0632944c9da9c01f0ef9a48eecc385023a1f7b3efab588d3ae"
+}

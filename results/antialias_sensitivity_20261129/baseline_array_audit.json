@@ -1,0 +1,14 @@
+{
+  "X_raw": {
+    "exact_array_equal": true,
+    "max_absolute_difference": 0.0
+  },
+  "X_basis": {
+    "exact_array_equal": true,
+    "max_absolute_difference": 0.0
+  },
+  "y": {
+    "exact_array_equal": true,
+    "max_absolute_difference": 0.0
+  }
+}

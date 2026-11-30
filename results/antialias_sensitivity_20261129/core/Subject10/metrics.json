@@ -1,0 +1,273 @@
+{
+  "patient": "Subject10",
+  "train_patients": 14,
+  "events": 768,
+  "seed": 2024,
+  "cache_sha256": "a0768a5432a20b98657c97b9a7ccd9c406bef08b75a7f823c086741430ea383d",
+  "event_protocol": {
+    "protocol_id": "ahef_nitrc_antialias_20261129_v1",
+    "status": "FIXED_BEFORE_OUTCOME_INSPECTION",
+    "event_definition": {
+      "baseline_interval_seconds": [
+        -2.0,
+        0.0
+      ],
+      "response_interval_seconds": [
+        0.0,
+        15.0
+      ],
+      "target_sampling_rate_hz": 2.0,
+      "time_samples": 30,
+      "hrf_delays_seconds": [
+        0.0,
+        2.0,
+        4.0
+      ],
+      "fir_edges_seconds": [
+        0.0,
+        3.0,
+        6.0,
+        9.0,
+        12.0,
+        15.0
+      ]
+    },
+    "signals": {
+      "chromophores": [
+        "HbO",
+        "HbR"
+      ],
+      "hefmi_hbr_rule": "HbR = deposited HbT minus deposited HbO",
+      "baseline_correction_before_resampling": true
+    },
+    "datasets": {
+      "nitrc_stroke_nirs": {
+        "split": "data/splits/nitrc_patient_identity.json",
+        "raw_subdirectory": "nitrc_stroke_nirs/MATLAB_Concentrations"
+      },
+      "hefmi_ich_patient": {
+        "split": "data/splits/hefmi_patient_identity.json",
+        "raw_subdirectory": "hefmi_ich/files"
+      }
+    },
+    "parent_protocol_sha256": "2a8c877ed6444794f7844bfefd5913650ef1d91ef7e3bdc1ca168f650055f8b7",
+    "antialias": {
+      "family": "Butterworth SOS forward-backward",
+      "passband_edge_hz": 0.5,
+      "stopband_edge_hz": 1.0,
+      "final_passband_loss_db": 0.1,
+      "final_stopband_attenuation_db": 60.0,
+      "padding_seconds": 30.0,
+      "padding_kind": "odd",
+      "scope": "whole individual continuous recording; no cross-record padding",
+      "highpass_added": false,
+      "target_sampling_rate_hz": 2.0
+    },
+    "split_sha256": "5fd713e972255a3a68ec033b145b32299afdcb8e5a5005e8bdbef013c3bf93f9",
+    "protocol_sha256": "a25848368fe22f0b68fcf055b74f8fb89a06910b94af446542fc1861dc21691b"
+  },
+  "models": {
+    "event_lr": {
+      "accuracy": 0.4934895833333333,
+      "balanced_accuracy": 0.46875,
+      "macro_f1": 0.4596441226305091,
+      "macro_auc": 0.6601230951003086,
+      "nll": 1.249672651378772,
+      "brier": 0.6714521607595941,
+      "ece": 0.18540057310989747,
+      "predicted_class_count": 3,
+      "top_predicted_fraction": 0.4153645833333333,
+      "collapsed": false
+    },
+    "hemodynamic_branch": {
+      "accuracy": 0.5169270833333334,
+      "balanced_accuracy": 0.47222222222222227,
+      "macro_f1": 0.4716169671166659,
+      "macro_auc": 0.6695458682966821,
+      "nll": 1.1412470751643358,
+      "brier": 0.6352782179391506,
+      "ece": 0.15684877592138946,
+      "predicted_class_count": 3,
+      "top_predicted_fraction": 0.5104166666666666,
+      "collapsed": false
+    },
+    "fixed_hemodynamic_fusion": {
+      "accuracy": 0.54296875,
+      "balanced_accuracy": 0.5043402777777778,
+      "macro_f1": 0.5028259694433634,
+      "macro_auc": 0.6827580958236883,
+      "nll": 1.0627129436328178,
+      "brier": 0.6064614590373097,
+      "ece": 0.089629308708633,
+      "predicted_class_count": 3,
+      "top_predicted_fraction": 0.4895833333333333,
+      "collapsed": false
+    },
+    "temporal_permutation_branch": {
+      "accuracy": 0.515625,
+      "balanced_accuracy": 0.46875,
+      "macro_f1": 0.47017875985727087,
+      "macro_auc": 0.6482498734085648,
+      "nll": 1.1254124815688085,
+      "brier": 0.635806397280738,
+      "ece": 0.13131748050606495,
+      "predicted_class_count": 3,
+      "top_predicted_fraction": 0.5260416666666666,
+      "collapsed": false
+    },
+    "temporal_permutation_fusion": {
+      "accuracy": 0.5247395833333334,
+      "balanced_accuracy": 0.48263888888888884,
+      "macro_f1": 0.4823822188559565,
+      "macro_auc": 0.6726948302469135,
+      "nll": 1.0536073009315208,
+      "brier": 0.6072161772542303,
+      "ece": 0.09219170730405798,
+      "predicted_class_count": 3,
+      "top_predicted_fraction": 0.4934895833333333,
+      "collapsed": false
+    },
+    "statistic_sgd_branch": {
+      "accuracy": 0.5221354166666666,
+      "balanced_accuracy": 0.4539930555555555,
+      "macro_f1": 0.44799504814200897,
+      "macro_auc": 0.6705729166666666,
+      "nll": 1.1657146467698694,
+      "brier": 0.6321595689001515,
+      "ece": 0.16665638917280984,
+      "predicted_class_count": 3,
+      "top_predicted_fraction": 0.58984375,
+      "collapsed": false
+    },
+    "statistic_sgd_fusion": {
+      "accuracy": 0.5169270833333334,
+      "balanced_accuracy": 0.4704861111111111,
+      "macro_f1": 0.46402806356446935,
+      "macro_auc": 0.6695285373263888,
+      "nll": 1.1478230801591285,
+      "brier": 0.6333789204549928,
+      "ece": 0.14755352229500812,
+      "predicted_class_count": 3,
+      "top_predicted_fraction": 0.5052083333333334,
+      "collapsed": false
+    }
+  },
+  "training_reports": {
+    "anchor": {
+      "labels": [
+        1,
+        2,
+        3
+      ],
+      "event_model": "LogisticRegression",
+      "hemodynamic_model": "SGDClassifier",
+      "event_preprocessing": {
+        "config": {
+          "scaling": "standard",
+          "clip_quantile": 0.001,
+          "eps": 1e-06
+        },
+        "train_qc_before": {
+          "rows": 9824,
+          "features": 336,
+          "nan_count": 0,
+          "posinf_count": 0,
+          "neginf_count": 0,
+          "finite_fraction": 1.0,
+          "constant_feature_count": 0
+        },
+        "train_qc_after": {
+          "rows": 9824,
+          "features": 336,
+          "nan_count": 0,
+          "posinf_count": 0,
+          "neginf_count": 0,
+          "finite_fraction": 1.0,
+          "constant_feature_count": 0
+        }
+      },
+      "hemodynamic_encoder": {
+        "n_blocks": 8,
+        "n_modalities": 2,
+        "n_channels": 28,
+        "output_features": 480,
+        "scale_fit_scope": "training_events_only",
+        "train_median_rms": [
+          [
+            0.0017660564848423206,
+            0.0005928658716987468
+          ],
+          [
+            0.0020422903535955517,
+            0.000700635478610639
+          ],
+          [
+            0.0021973374441650873,
+            0.0007697921614063358
+          ],
+          [
+            0.00012799442224874962,
+            4.284145899288808e-05
+          ],
+          [
+            0.00022080354165476487,
+            7.3048246915882e-05
+          ],
+          [
+            0.00026988322252203834,
+            9.200186678005984e-05
+          ],
+          [
+            0.00029891345359062506,
+            0.00010541089944514312
+          ],
+          [
+            0.0003207045321221783,
+            0.00011459322446557519
+          ]
+        ]
+      },
+      "hemodynamic_preprocessing": {
+        "config": {
+          "scaling": "standard",
+          "clip_quantile": 0.001,
+          "eps": 1e-06
+        },
+        "train_qc_before": {
+          "rows": 9824,
+          "features": 480,
+          "nan_count": 0,
+          "posinf_count": 0,
+          "neginf_count": 0,
+          "finite_fraction": 1.0,
+          "constant_feature_count": 0
+        },
+        "train_qc_after": {
+          "rows": 9824,
+          "features": 480,
+          "nan_count": 0,
+          "posinf_count": 0,
+          "neginf_count": 0,
+          "finite_fraction": 1.0,
+          "constant_feature_count": 0
+        }
+      },
+      "fusion_weight": 0.5
+    },
+    "statistic_sgd": {
+      "model": "SGDClassifier",
+      "loss": "log_loss",
+      "alpha": 0.01,
+      "average": true,
+      "iterations": 29
+    },
+    "permutation": {
+      "model": "SGDClassifier",
+      "loss": "log_loss",
+      "alpha": 0.01,
+      "average": true,
+      "iterations": 32
+    }
+  },
+  "wall_seconds": 7.547906875610352
+}

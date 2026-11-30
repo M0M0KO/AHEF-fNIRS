@@ -1,0 +1,2 @@
+dataset,permutation_repeats,mean_aligned_minus_permuted_bacc,median_aligned_minus_permuted_bacc,q025,q975,fraction_positive
+hefmi_ich_healthy,50,0.021699346405228734,0.022222222222222192,-0.0018300653594771415,0.04370915032679735,0.96

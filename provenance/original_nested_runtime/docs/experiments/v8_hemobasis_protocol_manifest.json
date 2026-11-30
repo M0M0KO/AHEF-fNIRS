@@ -1,0 +1,377 @@
+{
+  "protocol_id": "v8_hemobasis_patient_calibrated_session_forward_1",
+  "status": "FROZEN_BEFORE_V8_PERFORMANCE",
+  "frozen_at_utc": "2026-08-05T03:42:22.890110+00:00",
+  "m0": {
+    "status": "PASS",
+    "source_manifest_sha256": "7ecfa603087f034a27b592b37f388e6ad061370ae7e3541d17da42eab03c54ba",
+    "hash_mode": "full",
+    "manual_visual_qc": {
+      "status": "pass",
+      "reviewer": "Codex_visual_review_2026-08-05",
+      "figures": [
+        {
+          "dataset": "nitrc_stroke_nirs",
+          "patient_id": "Subject1",
+          "path": "/mnt/x/Work/train/STGT/outputs/figures/v8_m0/nitrc_stroke_nirs_Subject1_timeline.png"
+        },
+        {
+          "dataset": "nitrc_stroke_nirs",
+          "patient_id": "Subject8",
+          "path": "/mnt/x/Work/train/STGT/outputs/figures/v8_m0/nitrc_stroke_nirs_Subject8_timeline.png"
+        },
+        {
+          "dataset": "nitrc_stroke_nirs",
+          "patient_id": "Subject15",
+          "path": "/mnt/x/Work/train/STGT/outputs/figures/v8_m0/nitrc_stroke_nirs_Subject15_timeline.png"
+        },
+        {
+          "dataset": "hefmi_ich_patient",
+          "patient_id": "HEFMI-P01",
+          "path": "/mnt/x/Work/train/STGT/outputs/figures/v8_m0/hefmi_ich_patient_HEFMI-P01_timeline.png"
+        },
+        {
+          "dataset": "hefmi_ich_patient",
+          "patient_id": "HEFMI-P11",
+          "path": "/mnt/x/Work/train/STGT/outputs/figures/v8_m0/hefmi_ich_patient_HEFMI-P11_timeline.png"
+        },
+        {
+          "dataset": "hefmi_ich_patient",
+          "patient_id": "HEFMI-P20",
+          "path": "/mnt/x/Work/train/STGT/outputs/figures/v8_m0/hefmi_ich_patient_HEFMI-P20_timeline.png"
+        }
+      ],
+      "review_contract": [
+        "calibration background ends at the frozen boundary",
+        "future background begins only at a strictly later session",
+        "all expected task classes remain visible in every future session",
+        "cache row ranges contain one complete session block without overlap"
+      ]
+    },
+    "legacy_hefmi_split_audit": {
+      "records": 99,
+      "cohort_confusion": {
+        "healthy": {
+          "ich_patient": 44
+        },
+        "ich_patient": {
+          "healthy": 50,
+          "ich_patient": 5
+        }
+      },
+      "agreeing_records": 5,
+      "legacy_split_valid_for_v8": false,
+      "historically_opened_legacy_subjects": [
+        "sub-18",
+        "sub-19",
+        "sub-20"
+      ],
+      "recovered_development_patients": [
+        "HEFMI-P01",
+        "HEFMI-P10",
+        "HEFMI-P12"
+      ],
+      "recovered_development_records": 5,
+      "passed": true
+    }
+  },
+  "task": {
+    "name": "patient-calibrated, session-forward fNIRS-MI decoding",
+    "analysis_unit": "patient target fold",
+    "primary_endpoint": "future-session patient-level balanced accuracy",
+    "primary_calibration_trials_per_class": 5,
+    "sensitivity_budgets": [
+      1,
+      10
+    ],
+    "minimum_future_trials_per_class": 5,
+    "same_session_remainder_policy": "discard"
+  },
+  "patient_roles": {
+    "nitrc_development_targets": [
+      "Subject1",
+      "Subject2",
+      "Subject3"
+    ],
+    "nitrc_confirmation_targets": [
+      "Subject4",
+      "Subject5",
+      "Subject6",
+      "Subject7",
+      "Subject8",
+      "Subject9",
+      "Subject10",
+      "Subject11",
+      "Subject12",
+      "Subject13",
+      "Subject14",
+      "Subject15"
+    ],
+    "hefmi_development_targets": [
+      "HEFMI-P01",
+      "HEFMI-P10",
+      "HEFMI-P12"
+    ],
+    "hefmi_confirmation_targets": [
+      "HEFMI-P02",
+      "HEFMI-P03",
+      "HEFMI-P04",
+      "HEFMI-P05",
+      "HEFMI-P06",
+      "HEFMI-P07",
+      "HEFMI-P09",
+      "HEFMI-P11",
+      "HEFMI-P13",
+      "HEFMI-P14",
+      "HEFMI-P15",
+      "HEFMI-P16",
+      "HEFMI-P17",
+      "HEFMI-P18",
+      "HEFMI-P19",
+      "HEFMI-P20"
+    ],
+    "hefmi_target_ineligible_source_only": [
+      "HEFMI-P08"
+    ],
+    "confirmation_label": "predeclared confirmation target folds",
+    "not_allowed_label": "untouched external patient cohort"
+  },
+  "signals": {
+    "original_sampling_rate_hz": {
+      "nitrc_stroke_nirs": 15.625,
+      "hefmi_ich_patient": 11.0
+    },
+    "event_response_interval_seconds": [
+      0.0,
+      15.0
+    ],
+    "model_sampling_rate_hz": 2.0,
+    "model_time_samples": 30,
+    "resampling": "baseline-correct first, then explicit linear interpolation to 2 Hz",
+    "input_layout": "batch,chromophore,channel,time",
+    "chromophores": [
+      "HbO",
+      "HbR"
+    ],
+    "hefmi_hbr_rule": "HbR = deposited epo.doxy(HbT) - epo.oxy(HbO)",
+    "cross_dataset_weight_sharing": false
+  },
+  "basis": {
+    "hrf_delays_seconds": [
+      0.0,
+      2.0,
+      4.0
+    ],
+    "fir_edges_seconds": [
+      0.0,
+      3.0,
+      6.0,
+      9.0,
+      12.0,
+      15.0
+    ],
+    "basis_blocks": 8,
+    "basis_target_standardization": "outer-source train only",
+    "basis_encoder": {
+      "channelwise_input_dim": 8,
+      "channelwise_hidden_dim": 32,
+      "event_embedding_dim": 32,
+      "patient_embedding_dim": 32,
+      "aggregation": "class-equal event mean and variance"
+    }
+  },
+  "model": {
+    "name": "HemoBasis",
+    "raw_encoder": {
+      "hbo_hbr_separate_stems": true,
+      "stem_dim": 32,
+      "hidden_dim": 64,
+      "temporal_blocks": 2,
+      "parallel_kernel_sizes": [
+        3,
+        7,
+        15
+      ],
+      "block_dilations": [
+        1,
+        2
+      ],
+      "depthwise_temporal_convolution": true,
+      "residual_normalization": "layer_norm",
+      "dropout": 0.1,
+      "event_pooling": "mean_over_time"
+    },
+    "adapter": {
+      "primary_rank": 4,
+      "sensitivity_rank": 2,
+      "gate_max": 0.5,
+      "gate_scope": "patient_level_fixed_across_future_sessions",
+      "down_projection_initialization": "kaiming_uniform",
+      "up_projection_initialization": "zeros"
+    },
+    "heads": {
+      "classification": "linear_from_64_dim_event_embedding",
+      "basis_reconstruction": "linear_to_dataset_specific_2xchannelx8"
+    },
+    "maximum_total_parameters": 1000000,
+    "maximum_target_trainable_parameters": 100000
+  },
+  "loss": {
+    "classification": "outer-source class-weighted cross entropy; no weighted sampler",
+    "basis_reconstruction": "mean squared error on outer-source standardized coefficients",
+    "lambda_basis": 0.2,
+    "lambda_adapter": 0.0001,
+    "lambda_gate": 0.001,
+    "adapter_regularizer": "mean squared gated residual ratio",
+    "gate_regularizer": "mean squared normalized gate amplitude"
+  },
+  "training": {
+    "population_optimizer": "AdamW",
+    "population_learning_rate": 0.001,
+    "population_weight_decay": 0.0001,
+    "population_epochs_max": 80,
+    "population_min_epochs": 20,
+    "population_patience": 12,
+    "population_batch_size": 128,
+    "gradient_clip_norm": 1.0,
+    "population_selection_metric": "source-inner patient-equal balanced accuracy",
+    "source_episode_calibration_budget": 5,
+    "target_calibration_optimizer": "AdamW",
+    "target_calibration_learning_rate": 0.0005,
+    "target_calibration_weight_decay": 0.0001,
+    "target_calibration_epochs": 30,
+    "target_calibration_selection": "fixed final epoch; no target future early stopping",
+    "target_trainable_whitelist": [
+      "low_rank_adapters",
+      "basis_to_gate_projections",
+      "classification_head"
+    ],
+    "target_frozen_modules": [
+      "hbo_hbr_stems",
+      "population_tcn_backbone",
+      "basis_encoder",
+      "basis_reconstruction_decoder",
+      "fixed_fusion_anchor"
+    ],
+    "development_seed": 2024,
+    "confirmation_seeds_after_gate": [
+      2024,
+      2025,
+      2026
+    ],
+    "amp_dtype": "bfloat16",
+    "tf32": true
+  },
+  "safe_fusion": {
+    "formula": "p_final=(1-w)*p_anchor+w*p_deep",
+    "weight_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "selection": "source-inner session-forward episodes; maximize patient-equal balanced accuracy, then lower NLL, then smaller w",
+    "anchor": "FixedFusionAnchor refit inside each corrected outer-source fold"
+  },
+  "baselines": [
+    "event_logistic_regression",
+    "fixed_fusion_anchor",
+    "random_forest",
+    "feature_mlp",
+    "ordinary_multiscale_tcn",
+    "small_transformer_d64_l2_h4",
+    "ordinary_full_finetuning",
+    "unconditioned_low_rank_adapter_rank4"
+  ],
+  "ablations": [
+    "full_hemobasis",
+    "no_basis_supervision",
+    "unconditioned_adapter",
+    "time_permuted_basis_conditioning",
+    "no_patient_adapter",
+    "full_finetuning",
+    "deep_only",
+    "simple_concatenation"
+  ],
+  "metrics": {
+    "primary": "balanced_accuracy",
+    "secondary": [
+      "macro_f1",
+      "macro_auc",
+      "nll",
+      "brier",
+      "ece"
+    ],
+    "ece_bins": 10,
+    "collapse_rule": "predicted classes fewer than configured classes or top fraction >=0.90",
+    "patient_weighting": "equal"
+  },
+  "statistics": {
+    "paired_bootstrap_resamples": 20000,
+    "paired_bootstrap_seed": 2024,
+    "confidence_level": 0.95,
+    "paired_test": "two-sided Wilcoxon-Pratt",
+    "multiple_comparison": "Holm family-wise correction",
+    "alpha": 0.05
+  },
+  "development_gate": {
+    "targets_per_dataset": 3,
+    "mean_bacc_delta_vs_anchor_each_dataset_min": 0.015,
+    "nonnegative_patient_deltas_each_dataset_min_count": 2,
+    "pooled_delta_vs_unconditioned_adapter_min_exclusive": 0.0,
+    "pooled_delta_vs_no_basis_supervision_min_exclusive": 0.0,
+    "pooled_delta_vs_time_permuted_conditioning_min_exclusive": 0.0,
+    "mean_nll_worsening_vs_anchor_each_dataset_max": 0.02,
+    "collapsed_target_folds_max": 0,
+    "gate_patient_mean_allowed_interval": [
+      0.025,
+      0.475
+    ],
+    "gate_or_adapter_nonfinite_allowed": 0,
+    "failure_action": "stop before confirmation target predictions"
+  },
+  "confirmation_gate": {
+    "expected_target_folds": 28,
+    "mean_bacc_delta_vs_anchor_each_dataset_min_exclusive": 0.0,
+    "pooled_bacc_delta_bootstrap_ci_lower_min_exclusive": 0.0,
+    "pooled_delta_vs_strongest_prestated_adaptation_baseline_min_exclusive": 0.0,
+    "pooled_delta_vs_unconditioned_adapter_min_exclusive": 0.0,
+    "pooled_delta_vs_no_basis_supervision_min_exclusive": 0.0,
+    "confirmatory_holm_family": [
+      "nitrc_full_vs_anchor_bacc",
+      "hefmi_full_vs_anchor_bacc",
+      "pooled_full_vs_strongest_adaptation_bacc",
+      "pooled_full_vs_unconditioned_adapter_bacc"
+    ],
+    "holm_adjusted_p_max": 0.05,
+    "mean_nll_worsening_vs_anchor_each_dataset_max": 0.02,
+    "mean_ece_worsening_vs_anchor_each_dataset_max": 0.03,
+    "collapsed_target_folds_max": 0,
+    "all_metrics_recomputed_from_saved_probabilities": true
+  },
+  "execution": {
+    "local_smoke_root": "temp/v8_smoke",
+    "formal_output_root": "outputs/v8_hemobasis",
+    "formal_server": "kemove:/data2/public/STGT",
+    "ais_server_allowed": false,
+    "development_before_confirmation": true,
+    "sensitivity_runs_before_confirmation": false
+  },
+  "historical_evidence_boundary": {
+    "nitrc_v3_5_anchor_results": "historical comparator evidence only",
+    "legacy_hefmi_patient_results": "invalid for patient-cohort claims because legacy split mixed cohorts",
+    "v8_anchor_policy": "refit from corrected identities; never reuse historical HEFMI probabilities"
+  },
+  "split_manifests": {
+    "nitrc": {
+      "path": "data/splits/v8_nitrc_session_forward_patients.json",
+      "sha256": "8da5f8562270ce8d6eb1c81ba48e86663dec172a98696a88c69be9a734339419"
+    },
+    "hefmi": {
+      "path": "data/splits/v8_hefmi_patient_session_forward_patients.json",
+      "sha256": "31846d22f5b9d5566f62888951cadbb40ee77ca068f5b13dbbbe0cd41f193598"
+    }
+  },
+  "protocol_sha256": "b91338bd1bd6cf89bdf25775c2f39c518a340944329d61dbaa2497229f84ce73"
+}

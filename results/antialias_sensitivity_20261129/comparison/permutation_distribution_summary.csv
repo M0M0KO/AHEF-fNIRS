@@ -1,0 +1,2 @@
+dataset,permutations,mean_gain,q025,q975,positive_permutations
+nitrc_stroke_nirs,50,0.02027519129181235,0.014796555142204255,0.024663186669252622,50

@@ -1,0 +1,128 @@
+{
+  "protocol": "ahef_manuscript_analysis",
+  "datasets": [
+    "nitrc",
+    "hefmi_patient",
+    "hefmi_healthy",
+    "fine_mi",
+    "shin_2017"
+  ],
+  "patient_datasets": [
+    "nitrc",
+    "hefmi_patient"
+  ],
+  "healthy_sensitivity_datasets": [
+    "hefmi_healthy",
+    "fine_mi",
+    "shin_2017"
+  ],
+  "cohorts": 5,
+  "subjects": 99,
+  "patients": 35,
+  "healthy_participants": 64,
+  "core_subject_model_rows": 871,
+  "tcn_patient_rows": 35,
+  "all_model_rows": 906,
+  "cohort_inventory_complete": true,
+  "protocol_matched_healthy_source": "identity-corrected participant-level sensitivity results",
+  "reliability_datasets": [
+    "nitrc",
+    "hefmi_patient",
+    "fine_mi",
+    "shin_2017"
+  ],
+  "tcn_seed_aggregation": "patient-level arithmetic mean across seeds 2024, 2025, 2026",
+  "probability_level_comparisons": "core models only; TCN comparisons use validated participant-level metrics",
+  "source_files": [
+    {
+      "path": "results/reported_results/patient_ahef_loso/per_patient_model_metrics.csv",
+      "bytes": 94535
+    },
+    {
+      "path": "results/reported_results/patient_ahef_loso/aggregate_validation.json",
+      "bytes": 494
+    },
+    {
+      "path": "results/reported_results/multiscale_tcn_patient_loso/per_patient_results.csv",
+      "bytes": 12141
+    },
+    {
+      "path": "results/reported_results/multiscale_tcn_patient_loso/aggregate_validation.json",
+      "bytes": 651
+    },
+    {
+      "path": "results/reported_results/all_cohort_participant_metrics.csv",
+      "bytes": 233722
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H01/result.json",
+      "bytes": 40988
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H02/result.json",
+      "bytes": 41091
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H03/result.json",
+      "bytes": 41070
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H04/result.json",
+      "bytes": 40129
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H05/result.json",
+      "bytes": 41022
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H06/result.json",
+      "bytes": 41066
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H07/result.json",
+      "bytes": 41077
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H08/result.json",
+      "bytes": 41066
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H09/result.json",
+      "bytes": 41121
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H10/result.json",
+      "bytes": 40980
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H11/result.json",
+      "bytes": 41102
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H12/result.json",
+      "bytes": 39587
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H13/result.json",
+      "bytes": 41044
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H14/result.json",
+      "bytes": 41045
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H15/result.json",
+      "bytes": 40915
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H16/result.json",
+      "bytes": 41035
+    },
+    {
+      "path": "results/healthy_cohort_sensitivity/folds/hefmi_ich_healthy/HEFMI-H17/result.json",
+      "bytes": 40945
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

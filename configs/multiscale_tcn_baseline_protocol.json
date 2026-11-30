@@ -1,0 +1,73 @@
+{
+  "protocol_id": "ahef_tcn_baseline_1",
+  "status": "FROZEN_MANUSCRIPT_PROTOCOL",
+  "purpose": "Define the three-seed multiscale TCN comparison reported with AHEF.",
+  "runner_protocol": {
+    "path": "configs/multiscale_tcn_protocol.json",
+    "protocol_sha256": "5176395d42adc1985687e33ba6aa4bd25689320c2b2891f07178ce4a0125784e"
+  },
+  "model": {
+    "model_key": "flat_multiscale_tcn",
+    "manuscript_label": "Multiscale TCN",
+    "input": "raw baseline-corrected HbO/HbR event tensor",
+    "event_interval_seconds": [
+      0.0,
+      15.0
+    ],
+    "sampling_rate_hz": 2.0,
+    "time_samples": 30,
+    "separate_hbo_hbr_stems": true,
+    "factorized_head": false,
+    "contrastive_loss": false
+  },
+  "datasets": {
+    "primary": "nitrc_stroke_nirs",
+    "clinical_directional_replication": "hefmi_ich_patient",
+    "expected_patient_counts": {
+      "nitrc_stroke_nirs": 15,
+      "hefmi_ich_patient": 20
+    }
+  },
+  "training": {
+    "seeds": [
+      2024,
+      2025,
+      2026
+    ],
+    "outer_protocol": "leave-one-patient-out",
+    "inner_protocol": "grouped source-patient validation for epoch selection only",
+    "outer_refit": "restart and fit all outer-training patients for the selected epoch",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "epochs_max": 80,
+    "min_epochs": 20,
+    "patience": 12,
+    "batch_size": 128,
+    "gradient_clip_norm": 1.0,
+    "amp_dtype_h100": "bfloat16",
+    "tf32": true
+  },
+  "analysis": {
+    "independent_unit": "outer-test patient",
+    "seed_aggregation": "arithmetic mean within patient before cohort-level inference",
+    "primary_metric": "balanced_accuracy",
+    "secondary_metrics": [
+      "accuracy",
+      "macro_f1",
+      "macro_ovr_auc",
+      "negative_log_likelihood",
+      "brier_score",
+      "expected_calibration_error"
+    ],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 2024,
+    "report_all_results_regardless_of_rank": true
+  },
+  "expected_outputs": {
+    "training_rows": 105,
+    "patient_seed_combinations_complete": true,
+    "metrics_recomputed_from_probabilities": true
+  },
+  "protocol_sha256": "1e45c7802c3ba864f2cedcd0419ff1bd191b40cfdaf67bffdecac1f687db4583"
+}

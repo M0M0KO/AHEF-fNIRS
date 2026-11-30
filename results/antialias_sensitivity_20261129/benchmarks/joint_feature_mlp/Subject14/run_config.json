@@ -1,0 +1,53 @@
+{
+  "protocol": "ahef_filtered_benchmarks_v1",
+  "patient": "Subject14",
+  "model": "joint_feature_mlp",
+  "cache_sha256": "a0768a5432a20b98657c97b9a7ccd9c406bef08b75a7f823c086741430ea383d",
+  "event_protocol_sha256": "a25848368fe22f0b68fcf055b74f8fb89a06910b94af446542fc1861dc21691b",
+  "train_patients": [
+    "Subject1",
+    "Subject10",
+    "Subject11",
+    "Subject12",
+    "Subject13",
+    "Subject15",
+    "Subject2",
+    "Subject3",
+    "Subject4",
+    "Subject5",
+    "Subject6",
+    "Subject7",
+    "Subject8",
+    "Subject9"
+  ],
+  "test_patients": [
+    "Subject14"
+  ],
+  "train_events": 9440,
+  "test_events": 1152,
+  "classes": [
+    1,
+    2,
+    3
+  ],
+  "train_event_order_sha256": "df521061a7e3a149615bca2bffe33bca82e7a584da0880172268d9441ce3069d",
+  "test_event_order_sha256": "033475bb89f29070e850ae76b2414df4d47fd785a1a351da8565926b6735ae7b",
+  "statistics_dimension": 336,
+  "hemodynamic_dimension": 480,
+  "joint_dimension": 816,
+  "settings": {
+    "seed": 2024,
+    "device": "cuda",
+    "hidden_sizes": [
+      128,
+      64
+    ],
+    "epochs": 100,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.001,
+    "dropout": 0.2,
+    "amp": true
+  },
+  "model_source_sha256": "69e685faeffdcc0632944c9da9c01f0ef9a48eecc385023a1f7b3efab588d3ae"
+}

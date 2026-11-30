@@ -1,0 +1,5 @@
+dataset,family,comparison,model,reference,metric,positive_means,n_subjects,mean_gain,median_gain,ci_low,ci_high,wins,ties,losses,p_value,holm_p,patient_tcn_family_holm_p
+hefmi_patient,benchmark,fixed_vs_multiscale_tcn,fixed_hemodynamic_fusion,multiscale_tcn,balanced_accuracy,model_improves,20,-0.006296296296450003,-0.0203703703705,-0.0399074074076,0.0303703703703,9,0,11,0.6541026035396191,1.0,0.8440278313278811
+hefmi_patient,benchmark,multiscale_tcn_vs_event_lr,multiscale_tcn,event_lr,balanced_accuracy,model_improves,20,-0.01370370370365,-0.009259259259,-0.04388888888875,0.0146296296297,8,1,11,0.42201391566394053,1.0,0.8440278313278811
+nitrc,benchmark,fixed_vs_multiscale_tcn,fixed_hemodynamic_fusion,multiscale_tcn,balanced_accuracy,model_improves,15,0.029313197280466666,0.024305555556,0.012881008515443328,0.04619259789181166,11,0,4,0.0067138671875,0.040283203125,0.02685546875
+nitrc,benchmark,multiscale_tcn_vs_event_lr,multiscale_tcn,event_lr,balanced_accuracy,model_improves,15,-0.01678584424053333,-0.029513888889,-0.03525572754342,0.0018499030345349864,6,0,9,0.0946044921875,0.2838134765625,0.2838134765625

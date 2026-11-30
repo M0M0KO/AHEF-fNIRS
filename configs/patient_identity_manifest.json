@@ -1,0 +1,61 @@
+{
+  "protocol_id": "ahef_patient_identity_1",
+  "description": "Patient identities and event membership used by the AHEF and multiscale TCN analyses.",
+  "datasets": {
+    "identity_sources": {
+      "nitrc_stroke_nirs": {
+        "path": "data/splits/nitrc_patient_identity.json",
+        "file_sha256": "4421339e0b2365f1c8b9648104aa605c8f935f2e9216bf7544c04a325284b1bb",
+        "embedded_split_sha256": "5fd713e972255a3a68ec033b145b32299afdcb8e5a5005e8bdbef013c3bf93f9",
+        "patient_ids": [
+          "Subject1",
+          "Subject2",
+          "Subject3",
+          "Subject4",
+          "Subject5",
+          "Subject6",
+          "Subject7",
+          "Subject8",
+          "Subject9",
+          "Subject10",
+          "Subject11",
+          "Subject12",
+          "Subject13",
+          "Subject14",
+          "Subject15"
+        ],
+        "n_outer_folds": 15,
+        "use_of_session_roles": "none; all cached events are grouped by source-derived patient_id"
+      },
+      "hefmi_ich_patient": {
+        "path": "data/splits/hefmi_patient_identity.json",
+        "file_sha256": "80a5a4bd0263a63bd29ea557907b9d08e2607b3832796a9c58f30accd09ce72d",
+        "embedded_split_sha256": "1f6c1c6e5c3a41d84a7c37b0b557403970b80ceb2c85fc9195ebb7f07ca0e979",
+        "patient_ids": [
+          "HEFMI-P01",
+          "HEFMI-P02",
+          "HEFMI-P03",
+          "HEFMI-P04",
+          "HEFMI-P05",
+          "HEFMI-P06",
+          "HEFMI-P07",
+          "HEFMI-P08",
+          "HEFMI-P09",
+          "HEFMI-P10",
+          "HEFMI-P11",
+          "HEFMI-P12",
+          "HEFMI-P13",
+          "HEFMI-P14",
+          "HEFMI-P15",
+          "HEFMI-P16",
+          "HEFMI-P17",
+          "HEFMI-P18",
+          "HEFMI-P19",
+          "HEFMI-P20"
+        ],
+        "n_outer_folds": 20,
+        "use_of_session_roles": "none; all cached events are grouped by source-derived patient_id"
+      }
+    }
+  }
+}

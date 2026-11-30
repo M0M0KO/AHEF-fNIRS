@@ -1,0 +1,19 @@
+{
+  "protocol": "ahef_patient_loso_aggregate_1",
+  "protocol_sha256": "22297960939cd703af4858785892e147dbba7b4f6b7976735ceb32ada9aef3ca",
+  "folds": 35,
+  "model_rows": 350,
+  "completeness": {
+    "expected_folds": 35,
+    "observed_folds": 35,
+    "expected_model_rows": 350,
+    "observed_model_rows": 350,
+    "missing_folds": [],
+    "unexpected_folds": [],
+    "collapsed_model_rows": 22,
+    "failures": [],
+    "passed": true
+  },
+  "probability_audit_failures": [],
+  "passed": true
+}

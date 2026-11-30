@@ -1,0 +1,505 @@
+{
+  "protocol": "ahef_sensitivity_analysis_1",
+  "dataset": "hefmi_ich_patient",
+  "test_subject": "HEFMI-P13",
+  "train_subject_count": 19,
+  "test_event_count": 90,
+  "labels": [
+    0,
+    1
+  ],
+  "cache": "data/processed/antialias/hefmi_ich_patient.npz",
+  "model_seeds": [
+    2024,
+    2025,
+    2026
+  ],
+  "permutation": {
+    "kind": "event-wise deterministic non-identity permutation within HRF and FIR families",
+    "classifier_seed": 2024,
+    "seed_start": 7000,
+    "repeats": 0
+  },
+  "training_priors": [
+    0.5,
+    0.5
+  ],
+  "seed_robustness": [
+    {
+      "model": "event_lr",
+      "seed": 2024,
+      "balanced_accuracy": 0.6,
+      "macro_auc": 0.6118518518518518,
+      "nll": 1.0468695425926604,
+      "brier": 0.5867294409254369,
+      "ece": 0.21270669500033063,
+      "predicted_counts": {
+        "0": 45,
+        "1": 45
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5,
+      "collapsed": false
+    },
+    {
+      "model": "hemodynamic_branch",
+      "seed": 2024,
+      "balanced_accuracy": 0.5222222222222223,
+      "macro_auc": 0.6044444444444445,
+      "nll": 2.496530686089707,
+      "brier": 0.8055575027505328,
+      "ece": 0.4196803867816924,
+      "predicted_counts": {
+        "0": 34,
+        "1": 56
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.6222222222222222,
+      "collapsed": false
+    },
+    {
+      "model": "ahef",
+      "seed": 2024,
+      "balanced_accuracy": 0.5777777777777777,
+      "macro_auc": 0.6064197530864198,
+      "nll": 1.029847801689228,
+      "brier": 0.6028664143287992,
+      "ece": 0.2284251782629225,
+      "predicted_counts": {
+        "0": 41,
+        "1": 49
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5444444444444444,
+      "collapsed": false
+    },
+    {
+      "model": "event_lr",
+      "seed": 2025,
+      "balanced_accuracy": 0.6,
+      "macro_auc": 0.6118518518518518,
+      "nll": 1.0468695425926604,
+      "brier": 0.5867294409254369,
+      "ece": 0.21270669500033063,
+      "predicted_counts": {
+        "0": 45,
+        "1": 45
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5,
+      "collapsed": false
+    },
+    {
+      "model": "hemodynamic_branch",
+      "seed": 2025,
+      "balanced_accuracy": 0.5555555555555556,
+      "macro_auc": 0.5965432098765431,
+      "nll": 2.9773203788678253,
+      "brier": 0.7745716967767726,
+      "ece": 0.38934059341748556,
+      "predicted_counts": {
+        "0": 35,
+        "1": 55
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.6111111111111112,
+      "collapsed": false
+    },
+    {
+      "model": "ahef",
+      "seed": 2025,
+      "balanced_accuracy": 0.5888888888888889,
+      "macro_auc": 0.619753086419753,
+      "nll": 1.0074137349460854,
+      "brier": 0.5836279817136518,
+      "ece": 0.2105032708909777,
+      "predicted_counts": {
+        "0": 40,
+        "1": 50
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5555555555555556,
+      "collapsed": false
+    },
+    {
+      "model": "event_lr",
+      "seed": 2026,
+      "balanced_accuracy": 0.6,
+      "macro_auc": 0.6118518518518518,
+      "nll": 1.0468695425926604,
+      "brier": 0.5867294409254369,
+      "ece": 0.21270669500033063,
+      "predicted_counts": {
+        "0": 45,
+        "1": 45
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5,
+      "collapsed": false
+    },
+    {
+      "model": "hemodynamic_branch",
+      "seed": 2026,
+      "balanced_accuracy": 0.5555555555555556,
+      "macro_auc": 0.614320987654321,
+      "nll": 2.0271967412490595,
+      "brier": 0.7362547021427727,
+      "ece": 0.3719099448786841,
+      "predicted_counts": {
+        "0": 33,
+        "1": 57
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.6333333333333333,
+      "collapsed": false
+    },
+    {
+      "model": "ahef",
+      "seed": 2026,
+      "balanced_accuracy": 0.6,
+      "macro_auc": 0.6306172839506172,
+      "nll": 0.9871316847174155,
+      "brier": 0.5763951051246988,
+      "ece": 0.22991473674774177,
+      "predicted_counts": {
+        "0": 39,
+        "1": 51
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5666666666666667,
+      "collapsed": false
+    }
+  ],
+  "representation_ablations": [
+    {
+      "model": "hemodynamic_branch",
+      "variant": "full",
+      "balanced_accuracy": 0.5222222222222223,
+      "macro_auc": 0.6044444444444445,
+      "nll": 2.496530686089707,
+      "brier": 0.8055575027505328,
+      "ece": 0.4196803867816924,
+      "predicted_counts": {
+        "0": 34,
+        "1": 56
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.6222222222222222,
+      "collapsed": false
+    },
+    {
+      "model": "ahef",
+      "variant": "full",
+      "balanced_accuracy": 0.5777777777777777,
+      "macro_auc": 0.6064197530864198,
+      "nll": 1.029847801689228,
+      "brier": 0.6028664143287992,
+      "ece": 0.2284251782629225,
+      "predicted_counts": {
+        "0": 41,
+        "1": 49
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5444444444444444,
+      "collapsed": false
+    },
+    {
+      "model": "hemodynamic_branch",
+      "variant": "hrf_only",
+      "balanced_accuracy": 0.5444444444444444,
+      "macro_auc": 0.5698765432098766,
+      "nll": 1.2949443530663445,
+      "brier": 0.7016238764058739,
+      "ece": 0.31121706896358065,
+      "predicted_counts": {
+        "0": 34,
+        "1": 56
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.6222222222222222,
+      "collapsed": false
+    },
+    {
+      "model": "ahef",
+      "variant": "hrf_only",
+      "balanced_accuracy": 0.5777777777777777,
+      "macro_auc": 0.6093827160493827,
+      "nll": 0.935022378575781,
+      "brier": 0.5773205304031528,
+      "ece": 0.20164767768647948,
+      "predicted_counts": {
+        "0": 41,
+        "1": 49
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5444444444444444,
+      "collapsed": false
+    },
+    {
+      "model": "hemodynamic_branch",
+      "variant": "fir_only",
+      "balanced_accuracy": 0.5555555555555556,
+      "macro_auc": 0.628641975308642,
+      "nll": 1.8134213846067853,
+      "brier": 0.7175533618455568,
+      "ece": 0.35680031047927013,
+      "predicted_counts": {
+        "0": 35,
+        "1": 55
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.6111111111111112,
+      "collapsed": false
+    },
+    {
+      "model": "ahef",
+      "variant": "fir_only",
+      "balanced_accuracy": 0.6111111111111112,
+      "macro_auc": 0.6301234567901235,
+      "nll": 0.9810921825625424,
+      "brier": 0.5716117063607887,
+      "ece": 0.2209960480531057,
+      "predicted_counts": {
+        "0": 40,
+        "1": 50
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5555555555555556,
+      "collapsed": false
+    },
+    {
+      "model": "hemodynamic_branch",
+      "variant": "hbo_only",
+      "balanced_accuracy": 0.5444444444444445,
+      "macro_auc": 0.5644444444444444,
+      "nll": 1.4241594007730418,
+      "brier": 0.7358448088710029,
+      "ece": 0.33731152415275584,
+      "predicted_counts": {
+        "0": 32,
+        "1": 58
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.6444444444444445,
+      "collapsed": false
+    },
+    {
+      "model": "ahef",
+      "variant": "hbo_only",
+      "balanced_accuracy": 0.5888888888888889,
+      "macro_auc": 0.6044444444444445,
+      "nll": 0.9675508583570209,
+      "brier": 0.593083593449342,
+      "ece": 0.21558072964350383,
+      "predicted_counts": {
+        "0": 36,
+        "1": 54
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.6,
+      "collapsed": false
+    },
+    {
+      "model": "hemodynamic_branch",
+      "variant": "hbr_only",
+      "balanced_accuracy": 0.5777777777777777,
+      "macro_auc": 0.5861728395061728,
+      "nll": 1.9692477578999927,
+      "brier": 0.742949644608804,
+      "ece": 0.3688797500398424,
+      "predicted_counts": {
+        "0": 37,
+        "1": 53
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5888888888888889,
+      "collapsed": false
+    },
+    {
+      "model": "ahef",
+      "variant": "hbr_only",
+      "balanced_accuracy": 0.5777777777777777,
+      "macro_auc": 0.6207407407407408,
+      "nll": 1.0029806030010848,
+      "brier": 0.5829828535968207,
+      "ece": 0.2220148689217038,
+      "predicted_counts": {
+        "0": 41,
+        "1": 49
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5444444444444444,
+      "collapsed": false
+    },
+    {
+      "model": "hemodynamic_branch",
+      "variant": "no_stabilization",
+      "balanced_accuracy": 0.6,
+      "macro_auc": 0.5908641975308642,
+      "nll": 3.2353144554500117,
+      "brier": 0.6866856715362022,
+      "ece": 0.30219328933291956,
+      "predicted_counts": {
+        "0": 45,
+        "1": 45
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5,
+      "collapsed": false
+    },
+    {
+      "model": "ahef",
+      "variant": "no_stabilization",
+      "balanced_accuracy": 0.5888888888888888,
+      "macro_auc": 0.6311111111111112,
+      "nll": 1.0658849263884669,
+      "brier": 0.5727209352078917,
+      "ece": 0.21551628775066814,
+      "predicted_counts": {
+        "0": 46,
+        "1": 44
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5111111111111111,
+      "collapsed": false
+    }
+  ],
+  "class_balance_sensitivity": [
+    {
+      "model": "weighted_event_lr",
+      "balanced_accuracy": 0.6,
+      "macro_auc": 0.6118518518518518,
+      "nll": 1.0468695425926604,
+      "brier": 0.5867294409254369,
+      "ece": 0.21270669500033063,
+      "predicted_counts": {
+        "0": 45,
+        "1": 45
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5,
+      "collapsed": false
+    },
+    {
+      "model": "weighted_hemodynamic",
+      "balanced_accuracy": 0.5222222222222223,
+      "macro_auc": 0.6044444444444445,
+      "nll": 2.496530686089707,
+      "brier": 0.8055575027505328,
+      "ece": 0.4196803867816924,
+      "predicted_counts": {
+        "0": 34,
+        "1": 56
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.6222222222222222,
+      "collapsed": false
+    },
+    {
+      "model": "weighted_ahef",
+      "balanced_accuracy": 0.5777777777777777,
+      "macro_auc": 0.6064197530864198,
+      "nll": 1.029847801689228,
+      "brier": 0.6028664143287992,
+      "ece": 0.2284251782629225,
+      "predicted_counts": {
+        "0": 41,
+        "1": 49
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5444444444444444,
+      "collapsed": false
+    },
+    {
+      "model": "unweighted_event_lr",
+      "balanced_accuracy": 0.6,
+      "macro_auc": 0.6118518518518518,
+      "nll": 1.0468695425926604,
+      "brier": 0.5867294409254369,
+      "ece": 0.21270669500033063,
+      "predicted_counts": {
+        "0": 45,
+        "1": 45
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5,
+      "collapsed": false
+    },
+    {
+      "model": "unweighted_hemodynamic",
+      "balanced_accuracy": 0.5222222222222223,
+      "macro_auc": 0.6044444444444445,
+      "nll": 2.496530686089707,
+      "brier": 0.8055575027505328,
+      "ece": 0.4196803867816924,
+      "predicted_counts": {
+        "0": 34,
+        "1": 56
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.6222222222222222,
+      "collapsed": false
+    },
+    {
+      "model": "unweighted_ahef",
+      "balanced_accuracy": 0.5777777777777777,
+      "macro_auc": 0.6064197530864198,
+      "nll": 1.029847801689228,
+      "brier": 0.6028664143287992,
+      "ece": 0.2284251782629225,
+      "predicted_counts": {
+        "0": 41,
+        "1": 49
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5444444444444444,
+      "collapsed": false
+    },
+    {
+      "model": "prior_corrected_event_lr",
+      "balanced_accuracy": 0.6,
+      "macro_auc": 0.6118518518518518,
+      "nll": 1.0468695425926604,
+      "brier": 0.5867294409254369,
+      "ece": 0.21270669500033063,
+      "predicted_counts": {
+        "0": 45,
+        "1": 45
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5,
+      "collapsed": false
+    },
+    {
+      "model": "prior_corrected_hemodynamic",
+      "balanced_accuracy": 0.5222222222222223,
+      "macro_auc": 0.6044444444444445,
+      "nll": 2.496530686089707,
+      "brier": 0.8055575027505328,
+      "ece": 0.4196803867816924,
+      "predicted_counts": {
+        "0": 34,
+        "1": 56
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.6222222222222222,
+      "collapsed": false
+    },
+    {
+      "model": "prior_corrected_ahef",
+      "balanced_accuracy": 0.5777777777777777,
+      "macro_auc": 0.6064197530864198,
+      "nll": 1.0298478023095865,
+      "brier": 0.6028664118004885,
+      "ece": 0.22842517627610104,
+      "predicted_counts": {
+        "0": 41,
+        "1": 49
+      },
+      "predicted_class_count": 2,
+      "top_predicted_fraction": 0.5444444444444444,
+      "collapsed": false
+    }
+  ],
+  "permutation_robustness": []
+}

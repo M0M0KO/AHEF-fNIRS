@@ -1,0 +1,124 @@
+{
+  "model": "joint_linear_svm",
+  "patient": "Subject10",
+  "metrics": {
+    "accuracy": 0.5091145833333334,
+    "balanced_accuracy": 0.3585069444444445,
+    "macro_f1": 0.28825209273838465,
+    "macro_auc": 0.6464331356095679,
+    "nll": 0.9955258044587697,
+    "brier": 0.592714259745509,
+    "ece": 0.0737955563236028,
+    "predicted_class_count": 3,
+    "top_predicted_fraction": 0.9309895833333334,
+    "collapsed": true
+  },
+  "training_report": {
+    "model": "CalibratedClassifierCV(LinearSVC)",
+    "calibration": "sigmoid",
+    "calibration_split": "3-fold StratifiedGroupKFold",
+    "training_subjects": 14
+  },
+  "transform_report": {
+    "statistics": {
+      "config": {
+        "scaling": "standard",
+        "clip_quantile": 0.001,
+        "eps": 1e-06
+      },
+      "train_qc_before": {
+        "rows": 9824,
+        "features": 336,
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_fraction": 1.0,
+        "constant_feature_count": 0
+      },
+      "train_qc_after": {
+        "rows": 9824,
+        "features": 336,
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_fraction": 1.0,
+        "constant_feature_count": 0
+      }
+    },
+    "hemodynamic_encoder": {
+      "n_blocks": 8,
+      "n_modalities": 2,
+      "n_channels": 28,
+      "output_features": 480,
+      "scale_fit_scope": "training_events_only",
+      "train_median_rms": [
+        [
+          0.0017660564848423206,
+          0.0005928658716987468
+        ],
+        [
+          0.0020422903535955517,
+          0.000700635478610639
+        ],
+        [
+          0.0021973374441650873,
+          0.0007697921614063358
+        ],
+        [
+          0.00012799442224874962,
+          4.284145899288808e-05
+        ],
+        [
+          0.00022080354165476487,
+          7.3048246915882e-05
+        ],
+        [
+          0.00026988322252203834,
+          9.200186678005984e-05
+        ],
+        [
+          0.00029891345359062506,
+          0.00010541089944514312
+        ],
+        [
+          0.0003207045321221783,
+          0.00011459322446557519
+        ]
+      ]
+    },
+    "hemodynamic": {
+      "config": {
+        "scaling": "standard",
+        "clip_quantile": 0.001,
+        "eps": 1e-06
+      },
+      "train_qc_before": {
+        "rows": 9824,
+        "features": 480,
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_fraction": 1.0,
+        "constant_feature_count": 0
+      },
+      "train_qc_after": {
+        "rows": 9824,
+        "features": 480,
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_fraction": 1.0,
+        "constant_feature_count": 0
+      }
+    }
+  },
+  "run_config_sha256": "613f0d0e432d9219d5d719ec85721dbd9d3f146c5e1f7885ea1aafd5879bf03a",
+  "predictions_sha256": "71f52778510fa834505bf562089a3294a8097e437b741220b8a592a57348069a",
+  "wall_seconds": 232.68404269218445,
+  "packages": {
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.0",
+    "torch": "2.11.0+cu128"
+  }
+}

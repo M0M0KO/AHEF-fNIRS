@@ -1,0 +1,47 @@
+{
+  "protocol": "ahef_filtered_benchmarks_v1",
+  "patient": "Subject6",
+  "model": "joint_random_forest",
+  "cache_sha256": "a0768a5432a20b98657c97b9a7ccd9c406bef08b75a7f823c086741430ea383d",
+  "event_protocol_sha256": "a25848368fe22f0b68fcf055b74f8fb89a06910b94af446542fc1861dc21691b",
+  "train_patients": [
+    "Subject1",
+    "Subject10",
+    "Subject11",
+    "Subject12",
+    "Subject13",
+    "Subject14",
+    "Subject15",
+    "Subject2",
+    "Subject3",
+    "Subject4",
+    "Subject5",
+    "Subject7",
+    "Subject8",
+    "Subject9"
+  ],
+  "test_patients": [
+    "Subject6"
+  ],
+  "train_events": 9840,
+  "test_events": 752,
+  "classes": [
+    1,
+    2,
+    3
+  ],
+  "train_event_order_sha256": "6562fb97b5965eb036751cd35a77497336b15872928ea8aee136abc1a301c400",
+  "test_event_order_sha256": "47426a833cc2fdb5e5f576123f825e32372f2bf55867e85aa98b7b04cfd86c1a",
+  "statistics_dimension": 336,
+  "hemodynamic_dimension": 480,
+  "joint_dimension": 816,
+  "settings": {
+    "seed": 2024,
+    "trees": 300,
+    "class_weight": "balanced_subsample",
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "n_jobs": 1
+  },
+  "model_source_sha256": "69e685faeffdcc0632944c9da9c01f0ef9a48eecc385023a1f7b3efab588d3ae"
+}

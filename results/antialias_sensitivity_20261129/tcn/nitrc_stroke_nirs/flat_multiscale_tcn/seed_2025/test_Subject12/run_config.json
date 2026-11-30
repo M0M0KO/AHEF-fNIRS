@@ -1,0 +1,106 @@
+{
+  "protocol_sha256": "297d764fd8cda7a83e965af2be9833960f8435f1408fc2436cddd6ad2c816e1c",
+  "cache_path": "data/processed/antialias/nitrc_stroke_nirs.npz",
+  "cache_npz_sha256": "a0768a5432a20b98657c97b9a7ccd9c406bef08b75a7f823c086741430ea383d",
+  "cache_sidecar_sha256": "74d6568599f4aa3a6e9f077a611e557e36a9a31eb702e395af80a765338e31dc",
+  "dataset": "nitrc_stroke_nirs",
+  "target_patient": "Subject12",
+  "model_key": "flat_multiscale_tcn",
+  "seed": 2025,
+  "mode": "formal",
+  "classes": [
+    1,
+    2,
+    3
+  ],
+  "model_config": {
+    "n_channels": 28,
+    "n_classes": 3,
+    "task_mode": "activation_and_laterality",
+    "time_steps": 30,
+    "stem_dim": 32,
+    "hidden_dim": 64,
+    "temporal_blocks": 2,
+    "kernel_sizes": [
+      3,
+      7,
+      15
+    ],
+    "dilations": [
+      1,
+      2
+    ],
+    "projection_dim": 32,
+    "dropout": 0.1,
+    "model_key": "flat_multiscale_tcn",
+    "lambda_contrastive": 0.1,
+    "contrastive_temperature": 0.1,
+    "maximum_total_parameters": 500000,
+    "uses_factorized_head": false,
+    "uses_contrastive_loss": false,
+    "active_contrastive_weight": 0.0
+  },
+  "training": {
+    "epochs": 80,
+    "min_epochs": 20,
+    "patience": 12,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 1.0,
+    "device": "cuda",
+    "amp": true,
+    "amp_dtype": "bfloat16",
+    "tf32": true,
+    "num_workers": 0,
+    "inner_validation_fraction": 0.2
+  },
+  "event_limit_per_patient": null,
+  "outer_train_patients": [
+    "Subject1",
+    "Subject2",
+    "Subject3",
+    "Subject4",
+    "Subject5",
+    "Subject6",
+    "Subject7",
+    "Subject8",
+    "Subject9",
+    "Subject10",
+    "Subject11",
+    "Subject13",
+    "Subject14",
+    "Subject15"
+  ],
+  "inner_train_patients": [
+    "Subject1",
+    "Subject2",
+    "Subject3",
+    "Subject5",
+    "Subject7",
+    "Subject8",
+    "Subject9",
+    "Subject10",
+    "Subject11",
+    "Subject13",
+    "Subject14"
+  ],
+  "inner_validation_patients": [
+    "Subject4",
+    "Subject6",
+    "Subject15"
+  ],
+  "test_patient": "Subject12",
+  "event_counts": {
+    "inner_train": 7536,
+    "inner_validation": 1904,
+    "outer_train": 9440,
+    "outer_test": 1152
+  },
+  "event_hashes": {
+    "inner_train": "9b89e6be7a2f986acde9127770918aa5b4a168f146fc8fb32a49bcc0b797648f",
+    "inner_validation": "550c17984892bbe8411a92024d43dac797c9b14e932a19cf5551e377bd644fe8",
+    "outer_train": "5afafb1420c27e7d0f1e871586175ad2d760effacc8b3622f567d1b8fc29036e",
+    "outer_test": "87466f029a6a0a3787c85007df373ce2304ec528602718f1d4f96567c7db33cb"
+  }
+}

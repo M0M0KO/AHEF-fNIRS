@@ -1,0 +1,3 @@
+dataset,n_subjects,mean_weight,median_weight,nonzero_weight_folds,weight_0_count,weight_0.25_count,weight_0.5_count,weight_0.75_count,weight_1_count
+hefmi_ich_patient,20,0.225,0.0,5,15,0,0,2,3
+nitrc_stroke_nirs,15,0.7166666666666667,0.75,15,0,0,2,13,0

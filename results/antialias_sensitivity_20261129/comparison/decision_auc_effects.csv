@@ -1,0 +1,5 @@
+variant,endpoint,contrast,n_subjects,mean_gain,median_gain,ci_low,ci_high,wins,ties,losses,p_value
+original,task_detection_auc,fixed_vs_temporal_permutation_fusion,15,0.0271370154978,0.024314413265,0.015162166387986668,0.03925472020919665,14,0,1,0.00152587890625
+original,hand_discrimination_auc,fixed_vs_temporal_permutation_fusion,15,0.009478040910933334,0.008692611883,0.002125171014213334,0.016846600049653323,12,0,3,0.04791259765625
+antialias,task_detection_auc,fixed_vs_temporal_permutation_fusion,15,0.0264902682838,0.019371811224,0.012986017673290001,0.039976684943564995,13,0,2,0.00201416015625
+antialias,hand_discrimination_auc,fixed_vs_temporal_permutation_fusion,15,0.008088509646133333,0.000434027778,7.686859655833344e-05,0.016850391839413333,8,0,7,0.25238037109375

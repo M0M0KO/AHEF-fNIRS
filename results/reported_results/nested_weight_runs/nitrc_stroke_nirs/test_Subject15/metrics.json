@@ -1,0 +1,183 @@
+{
+  "protocol": "nested_weight_ahef_training_only_1",
+  "protocol_sha256": "b315f187c4323983d0fb8af1a4e80dd081860bcd02510513722dfb8a16318760",
+  "dataset": "nitrc_stroke_nirs",
+  "target_patient": "Subject15",
+  "seed": 2024,
+  "mode": "formal",
+  "train_patient_count": 14,
+  "test_event_count": 864,
+  "classes": [
+    1,
+    2,
+    3
+  ],
+  "models": {
+    "event_lr": {
+      "accuracy": 0.3148148148148148,
+      "balanced_accuracy": 0.3109567901234568,
+      "macro_f1": 0.29976083013157667,
+      "macro_auc": 0.4824525367703094,
+      "nll": 2.3520510677063364,
+      "brier": 1.0380547687536117,
+      "ece": 0.44799101607943026,
+      "predicted_class_count": 3,
+      "top_predicted_fraction": 0.45023148148148145,
+      "collapsed": false
+    },
+    "hemodynamic_branch": {
+      "accuracy": 0.3958333333333333,
+      "balanced_accuracy": 0.33101851851851855,
+      "macro_f1": 0.32722823409322266,
+      "macro_auc": 0.49993569958847744,
+      "nll": 1.6392484851393134,
+      "brier": 0.8252136632539637,
+      "ece": 0.30429570797692845,
+      "predicted_class_count": 3,
+      "top_predicted_fraction": 0.5995370370370371,
+      "collapsed": false
+    },
+    "fixed_hemodynamic_fusion": {
+      "accuracy": 0.3599537037037037,
+      "balanced_accuracy": 0.3310185185185185,
+      "macro_f1": 0.32703010358450774,
+      "macro_auc": 0.4913009878448407,
+      "nll": 1.5407053679101952,
+      "brier": 0.8317173024048082,
+      "ece": 0.28721035913460785,
+      "predicted_class_count": 3,
+      "top_predicted_fraction": 0.44212962962962965,
+      "collapsed": false
+    },
+    "nested_weight_ahef": {
+      "accuracy": 0.39467592592592593,
+      "balanced_accuracy": 0.3325617283950617,
+      "macro_f1": 0.3287942015489234,
+      "macro_auc": 0.49522926668952905,
+      "nll": 1.504563643064081,
+      "brier": 0.8034862491964271,
+      "ece": 0.25541247813789936,
+      "predicted_class_count": 3,
+      "top_predicted_fraction": 0.5833333333333334,
+      "collapsed": false
+    }
+  },
+  "weight_selection": {
+    "selected_hemodynamic_weight": 0.75,
+    "inner_patient_count": 14,
+    "leakage_audit_passed": true
+  },
+  "training_reports": {
+    "outer_anchor": {
+      "labels": [
+        1,
+        2,
+        3
+      ],
+      "event_model": "LogisticRegression",
+      "hemodynamic_model": "SGDClassifier",
+      "event_preprocessing": {
+        "config": {
+          "scaling": "standard",
+          "clip_quantile": 0.001,
+          "eps": 1e-06
+        },
+        "train_qc_before": {
+          "rows": 9728,
+          "features": 336,
+          "nan_count": 0,
+          "posinf_count": 0,
+          "neginf_count": 0,
+          "finite_fraction": 1.0,
+          "constant_feature_count": 0
+        },
+        "train_qc_after": {
+          "rows": 9728,
+          "features": 336,
+          "nan_count": 0,
+          "posinf_count": 0,
+          "neginf_count": 0,
+          "finite_fraction": 1.0,
+          "constant_feature_count": 0
+        }
+      },
+      "hemodynamic_encoder": {
+        "n_blocks": 8,
+        "n_modalities": 2,
+        "n_channels": 28,
+        "output_features": 480,
+        "scale_fit_scope": "training_events_only",
+        "train_median_rms": [
+          [
+            0.0017658481248148334,
+            0.0006084293872165656
+          ],
+          [
+            0.002043485017803038,
+            0.0007166289428587028
+          ],
+          [
+            0.00219052219207775,
+            0.0007812816044635798
+          ],
+          [
+            0.0001338175508664029,
+            4.675011180220032e-05
+          ],
+          [
+            0.00022518552325573516,
+            7.685209691681847e-05
+          ],
+          [
+            0.00027396345237695133,
+            9.631215297944569e-05
+          ],
+          [
+            0.0003018893361460621,
+            0.00010954378237484916
+          ],
+          [
+            0.0003211477793105419,
+            0.00011896768243086194
+          ]
+        ]
+      },
+      "hemodynamic_preprocessing": {
+        "config": {
+          "scaling": "standard",
+          "clip_quantile": 0.001,
+          "eps": 1e-06
+        },
+        "train_qc_before": {
+          "rows": 9728,
+          "features": 480,
+          "nan_count": 0,
+          "posinf_count": 0,
+          "neginf_count": 0,
+          "finite_fraction": 1.0,
+          "constant_feature_count": 0
+        },
+        "train_qc_after": {
+          "rows": 9728,
+          "features": 480,
+          "nan_count": 0,
+          "posinf_count": 0,
+          "neginf_count": 0,
+          "finite_fraction": 1.0,
+          "constant_feature_count": 0
+        }
+      },
+      "fusion_weight": 0.5
+    }
+  },
+  "artifacts": {
+    "cache": "/data2/public/STGT/data/processed/v8_hemobasis/nitrc_stroke_nirs.npz",
+    "cache_sha256": "d2a7ad20d1f414edb3bcad3d5018c6d99dcf7be68809adca86a851d8b592f9e8",
+    "cache_sidecar_sha256": "71f8cbb4af044917b38977c1d3e4a3a2ca5c8c051fa899d77786bc4fa2f4a06f",
+    "probabilities": "/data2/public/STGT/outputs/nested_weight_ahef/nitrc_stroke_nirs/test_Subject15/probabilities.npz",
+    "probabilities_sha256": "3aa330c135cdc170a75e9852ccb4e1511eb95679e935b7a844d1804506a9ff8a",
+    "weight_selection": "/data2/public/STGT/outputs/nested_weight_ahef/nitrc_stroke_nirs/test_Subject15/weight_selection.json",
+    "weight_selection_sha256": "f5cc1d92a69d034d316aea73b809a6e43e8c9d7dd9afe81e8dedd26f81a655bc"
+  },
+  "wall_seconds": 40.32875768595841
+}

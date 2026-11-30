@@ -1,0 +1,510 @@
+{
+  "selection_scope": "outer-training patients via inner leave-one-patient-out",
+  "selection_order": "patient-equal BAcc, lower NLL, smaller hemodynamic weight",
+  "selected_hemodynamic_weight": 0.5,
+  "inner_patient_count": 14,
+  "candidates": [
+    {
+      "hemodynamic_weight": 0.0,
+      "patient_equal_balanced_accuracy": 0.454610700770355,
+      "patient_equal_negative_log_likelihood": 1.2652443702678766,
+      "patients": [
+        {
+          "patient_id": "Subject1",
+          "balanced_accuracy": 0.4041666666666666,
+          "negative_log_likelihood": 1.1620379696199248
+        },
+        {
+          "patient_id": "Subject2",
+          "balanced_accuracy": 0.5744047619047619,
+          "negative_log_likelihood": 0.8490248934383935
+        },
+        {
+          "patient_id": "Subject3",
+          "balanced_accuracy": 0.4398148148148148,
+          "negative_log_likelihood": 1.0680691676039946
+        },
+        {
+          "patient_id": "Subject4",
+          "balanced_accuracy": 0.45601851851851855,
+          "negative_log_likelihood": 1.0595383877899485
+        },
+        {
+          "patient_id": "Subject5",
+          "balanced_accuracy": 0.39375,
+          "negative_log_likelihood": 2.0041388488280214
+        },
+        {
+          "patient_id": "Subject6",
+          "balanced_accuracy": 0.48936170212765956,
+          "negative_log_likelihood": 1.0708865331830932
+        },
+        {
+          "patient_id": "Subject8",
+          "balanced_accuracy": 0.5162037037037037,
+          "negative_log_likelihood": 0.9713639067392145
+        },
+        {
+          "patient_id": "Subject9",
+          "balanced_accuracy": 0.39999999999999997,
+          "negative_log_likelihood": 1.1301678914391893
+        },
+        {
+          "patient_id": "Subject10",
+          "balanced_accuracy": 0.4322916666666667,
+          "negative_log_likelihood": 1.252676314757422
+        },
+        {
+          "patient_id": "Subject11",
+          "balanced_accuracy": 0.41261574074074076,
+          "negative_log_likelihood": 1.1249258929364754
+        },
+        {
+          "patient_id": "Subject12",
+          "balanced_accuracy": 0.4166666666666667,
+          "negative_log_likelihood": 1.2038964813368027
+        },
+        {
+          "patient_id": "Subject13",
+          "balanced_accuracy": 0.5706521739130435,
+          "negative_log_likelihood": 1.0208869637618974
+        },
+        {
+          "patient_id": "Subject14",
+          "balanced_accuracy": 0.5376157407407408,
+          "negative_log_likelihood": 0.9719007807325547
+        },
+        {
+          "patient_id": "Subject15",
+          "balanced_accuracy": 0.3209876543209877,
+          "negative_log_likelihood": 2.8239071515833385
+        }
+      ]
+    },
+    {
+      "hemodynamic_weight": 0.25,
+      "patient_equal_balanced_accuracy": 0.4672526459105244,
+      "patient_equal_negative_log_likelihood": 1.0965760945974379,
+      "patients": [
+        {
+          "patient_id": "Subject1",
+          "balanced_accuracy": 0.42291666666666666,
+          "negative_log_likelihood": 1.1101255141252269
+        },
+        {
+          "patient_id": "Subject2",
+          "balanced_accuracy": 0.625,
+          "negative_log_likelihood": 0.8063014599794581
+        },
+        {
+          "patient_id": "Subject3",
+          "balanced_accuracy": 0.4421296296296296,
+          "negative_log_likelihood": 1.032166908749446
+        },
+        {
+          "patient_id": "Subject4",
+          "balanced_accuracy": 0.4537037037037037,
+          "negative_log_likelihood": 1.0313543047953213
+        },
+        {
+          "patient_id": "Subject5",
+          "balanced_accuracy": 0.3979166666666667,
+          "negative_log_likelihood": 1.3780446682353296
+        },
+        {
+          "patient_id": "Subject6",
+          "balanced_accuracy": 0.5186170212765958,
+          "negative_log_likelihood": 0.9518444737915337
+        },
+        {
+          "patient_id": "Subject8",
+          "balanced_accuracy": 0.5262345679012345,
+          "negative_log_likelihood": 0.9499227110476309
+        },
+        {
+          "patient_id": "Subject9",
+          "balanced_accuracy": 0.41944444444444445,
+          "negative_log_likelihood": 1.1151424274499813
+        },
+        {
+          "patient_id": "Subject10",
+          "balanced_accuracy": 0.44965277777777773,
+          "negative_log_likelihood": 1.1106077938133572
+        },
+        {
+          "patient_id": "Subject11",
+          "balanced_accuracy": 0.41840277777777785,
+          "negative_log_likelihood": 1.0840905931835076
+        },
+        {
+          "patient_id": "Subject12",
+          "balanced_accuracy": 0.4166666666666667,
+          "negative_log_likelihood": 1.1022006083444957
+        },
+        {
+          "patient_id": "Subject13",
+          "balanced_accuracy": 0.5797101449275363,
+          "negative_log_likelihood": 0.9625873302713692
+        },
+        {
+          "patient_id": "Subject14",
+          "balanced_accuracy": 0.5509259259259259,
+          "negative_log_likelihood": 0.9224899640421828
+        },
+        {
+          "patient_id": "Subject15",
+          "balanced_accuracy": 0.32021604938271603,
+          "negative_log_likelihood": 1.7951865665352926
+        }
+      ]
+    },
+    {
+      "hemodynamic_weight": 0.5,
+      "patient_equal_balanced_accuracy": 0.47290967645966464,
+      "patient_equal_negative_log_likelihood": 1.0600761338717877,
+      "patients": [
+        {
+          "patient_id": "Subject1",
+          "balanced_accuracy": 0.4270833333333333,
+          "negative_log_likelihood": 1.102006334704959
+        },
+        {
+          "patient_id": "Subject2",
+          "balanced_accuracy": 0.6488095238095238,
+          "negative_log_likelihood": 0.7744097868718901
+        },
+        {
+          "patient_id": "Subject3",
+          "balanced_accuracy": 0.4583333333333333,
+          "negative_log_likelihood": 1.0286828628687934
+        },
+        {
+          "patient_id": "Subject4",
+          "balanced_accuracy": 0.4398148148148149,
+          "negative_log_likelihood": 1.0291380021401495
+        },
+        {
+          "patient_id": "Subject5",
+          "balanced_accuracy": 0.41458333333333336,
+          "negative_log_likelihood": 1.2424467609907286
+        },
+        {
+          "patient_id": "Subject6",
+          "balanced_accuracy": 0.5310283687943262,
+          "negative_log_likelihood": 0.9060985434745265
+        },
+        {
+          "patient_id": "Subject8",
+          "balanced_accuracy": 0.5316358024691358,
+          "negative_log_likelihood": 0.959436684902614
+        },
+        {
+          "patient_id": "Subject9",
+          "balanced_accuracy": 0.4166666666666667,
+          "negative_log_likelihood": 1.1322148174112658
+        },
+        {
+          "patient_id": "Subject10",
+          "balanced_accuracy": 0.4696180555555555,
+          "negative_log_likelihood": 1.0720991980887644
+        },
+        {
+          "patient_id": "Subject11",
+          "balanced_accuracy": 0.42997685185185186,
+          "negative_log_likelihood": 1.0763037478037234
+        },
+        {
+          "patient_id": "Subject12",
+          "balanced_accuracy": 0.41203703703703703,
+          "negative_log_likelihood": 1.0877764018430855
+        },
+        {
+          "patient_id": "Subject13",
+          "balanced_accuracy": 0.5458937198067634,
+          "negative_log_likelihood": 0.9268212119847146
+        },
+        {
+          "patient_id": "Subject14",
+          "balanced_accuracy": 0.5688657407407408,
+          "negative_log_likelihood": 0.8865779969561564
+        },
+        {
+          "patient_id": "Subject15",
+          "balanced_accuracy": 0.3263888888888889,
+          "negative_log_likelihood": 1.6170535241636572
+        }
+      ]
+    },
+    {
+      "hemodynamic_weight": 0.75,
+      "patient_equal_balanced_accuracy": 0.47266102254748826,
+      "patient_equal_negative_log_likelihood": 1.062374065656357,
+      "patients": [
+        {
+          "patient_id": "Subject1",
+          "balanced_accuracy": 0.4104166666666667,
+          "negative_log_likelihood": 1.128691651919571
+        },
+        {
+          "patient_id": "Subject2",
+          "balanced_accuracy": 0.6607142857142857,
+          "negative_log_likelihood": 0.751973243064423
+        },
+        {
+          "patient_id": "Subject3",
+          "balanced_accuracy": 0.47453703703703703,
+          "negative_log_likelihood": 1.0507189208259555
+        },
+        {
+          "patient_id": "Subject4",
+          "balanced_accuracy": 0.44212962962962954,
+          "negative_log_likelihood": 1.05121776939583
+        },
+        {
+          "patient_id": "Subject5",
+          "balanced_accuracy": 0.4145833333333333,
+          "negative_log_likelihood": 1.1963015862539854
+        },
+        {
+          "patient_id": "Subject6",
+          "balanced_accuracy": 0.5336879432624113,
+          "negative_log_likelihood": 0.8946081734079079
+        },
+        {
+          "patient_id": "Subject8",
+          "balanced_accuracy": 0.5162037037037037,
+          "negative_log_likelihood": 1.0026715440811618
+        },
+        {
+          "patient_id": "Subject9",
+          "balanced_accuracy": 0.3972222222222222,
+          "negative_log_likelihood": 1.1763064492372097
+        },
+        {
+          "patient_id": "Subject10",
+          "balanced_accuracy": 0.47309027777777773,
+          "negative_log_likelihood": 1.0766490464461065
+        },
+        {
+          "patient_id": "Subject11",
+          "balanced_accuracy": 0.43807870370370366,
+          "negative_log_likelihood": 1.0958231602640771
+        },
+        {
+          "patient_id": "Subject12",
+          "balanced_accuracy": 0.42361111111111116,
+          "negative_log_likelihood": 1.110897107885683
+        },
+        {
+          "patient_id": "Subject13",
+          "balanced_accuracy": 0.5350241545893719,
+          "negative_log_likelihood": 0.9101422264366497
+        },
+        {
+          "patient_id": "Subject14",
+          "balanced_accuracy": 0.5584490740740741,
+          "negative_log_likelihood": 0.8632237437215518
+        },
+        {
+          "patient_id": "Subject15",
+          "balanced_accuracy": 0.3395061728395062,
+          "negative_log_likelihood": 1.5640122962488856
+        }
+      ]
+    },
+    {
+      "hemodynamic_weight": 1.0,
+      "patient_equal_balanced_accuracy": 0.4661581667541275,
+      "patient_equal_negative_log_likelihood": 1.1298076343902368,
+      "patients": [
+        {
+          "patient_id": "Subject1",
+          "balanced_accuracy": 0.4291666666666667,
+          "negative_log_likelihood": 1.2299974370862705
+        },
+        {
+          "patient_id": "Subject2",
+          "balanced_accuracy": 0.6428571428571429,
+          "negative_log_likelihood": 0.7404779222788236
+        },
+        {
+          "patient_id": "Subject3",
+          "balanced_accuracy": 0.46527777777777773,
+          "negative_log_likelihood": 1.1279608326901558
+        },
+        {
+          "patient_id": "Subject4",
+          "balanced_accuracy": 0.4398148148148148,
+          "negative_log_likelihood": 1.114416485845182
+        },
+        {
+          "patient_id": "Subject5",
+          "balanced_accuracy": 0.4020833333333333,
+          "negative_log_likelihood": 1.2469891785647795
+        },
+        {
+          "patient_id": "Subject6",
+          "balanced_accuracy": 0.5186170212765958,
+          "negative_log_likelihood": 0.9432015739089852
+        },
+        {
+          "patient_id": "Subject8",
+          "balanced_accuracy": 0.5077160493827161,
+          "negative_log_likelihood": 1.132858340936214
+        },
+        {
+          "patient_id": "Subject9",
+          "balanced_accuracy": 0.3833333333333333,
+          "negative_log_likelihood": 1.278479454249711
+        },
+        {
+          "patient_id": "Subject10",
+          "balanced_accuracy": 0.4661458333333333,
+          "negative_log_likelihood": 1.1465940689502505
+        },
+        {
+          "patient_id": "Subject11",
+          "balanced_accuracy": 0.43171296296296297,
+          "negative_log_likelihood": 1.1714972591696922
+        },
+        {
+          "patient_id": "Subject12",
+          "balanced_accuracy": 0.4270833333333333,
+          "negative_log_likelihood": 1.19499852562347
+        },
+        {
+          "patient_id": "Subject13",
+          "balanced_accuracy": 0.5320048309178743,
+          "negative_log_likelihood": 0.9218890862926675
+        },
+        {
+          "patient_id": "Subject14",
+          "balanced_accuracy": 0.548611111111111,
+          "negative_log_likelihood": 0.8554881071293895
+        },
+        {
+          "patient_id": "Subject15",
+          "balanced_accuracy": 0.3317901234567901,
+          "negative_log_likelihood": 1.7124586087377238
+        }
+      ]
+    }
+  ],
+  "mode": "formal",
+  "outer_target": "Subject7",
+  "inner_split_audit": [
+    {
+      "inner_target": "Subject1",
+      "fit_patient_count": 13,
+      "fit_event_count": 9408,
+      "validation_event_count": 320,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject2",
+      "fit_patient_count": 13,
+      "fit_event_count": 9504,
+      "validation_event_count": 224,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject3",
+      "fit_patient_count": 13,
+      "fit_event_count": 9440,
+      "validation_event_count": 288,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject4",
+      "fit_patient_count": 13,
+      "fit_event_count": 9440,
+      "validation_event_count": 288,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject5",
+      "fit_patient_count": 13,
+      "fit_event_count": 9408,
+      "validation_event_count": 320,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject6",
+      "fit_patient_count": 13,
+      "fit_event_count": 8976,
+      "validation_event_count": 752,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject8",
+      "fit_patient_count": 13,
+      "fit_event_count": 8864,
+      "validation_event_count": 864,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject9",
+      "fit_patient_count": 13,
+      "fit_event_count": 9248,
+      "validation_event_count": 480,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject10",
+      "fit_patient_count": 13,
+      "fit_event_count": 8960,
+      "validation_event_count": 768,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject11",
+      "fit_patient_count": 13,
+      "fit_event_count": 8576,
+      "validation_event_count": 1152,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject12",
+      "fit_patient_count": 13,
+      "fit_event_count": 8576,
+      "validation_event_count": 1152,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject13",
+      "fit_patient_count": 13,
+      "fit_event_count": 8624,
+      "validation_event_count": 1104,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject14",
+      "fit_patient_count": 13,
+      "fit_event_count": 8576,
+      "validation_event_count": 1152,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    },
+    {
+      "inner_target": "Subject15",
+      "fit_patient_count": 13,
+      "fit_event_count": 8864,
+      "validation_event_count": 864,
+      "outer_target_absent_from_fit": true,
+      "inner_target_absent_from_fit": true
+    }
+  ],
+  "leakage_audit_passed": true
+}
