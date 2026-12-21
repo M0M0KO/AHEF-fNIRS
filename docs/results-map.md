@@ -1,4 +1,6 @@
-# Analysis and result map
+# Figures and analyses
+
+[English](../README.md) · [中文](../README.zh-CN.md) · [Reproduction](../docs/reproduction.md) · [Data](../docs/data-availability.md)
 
 | Analysis | Included results | Entry point |
 | --- | --- | --- |

@@ -1,4 +1,8 @@
-# Reproduction
+# Reproduction guide
+
+[English](../README.md) · [中文](../README.zh-CN.md) · [Results](../docs/results-map.md) · [Data](../docs/data-availability.md)
+
+The quick start uses saved predictions.
 
 Run commands from the repository root. Use a separate output directory so the supplied results remain available for comparison.
 
@@ -90,3 +94,7 @@ python -m pytest tests -q
 ```
 
 Tests cover feature dimensions, fold-local transforms, temporal mappings, model settings, filter response and statistical families. The prediction and numerical table checks exercise the saved study outputs.
+
+## File checks
+
+The public checks use the inventory to locate required files. Archived digests describe the original snapshot. They are not compared with the working copy.
