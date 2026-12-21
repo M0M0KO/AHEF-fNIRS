@@ -1,12 +1,24 @@
 # AHEF：跨参与者 fNIRS 解码中的时间信息
 
-本仓库提供论文 **Matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding** 的代码与派生结果。
+[![Python](https://img.shields.io/badge/training%20Python-3.13.13-3776AB?style=flat)](environment/README.md)
+[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE.md)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/AHEF-fNIRS?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/AHEF-fNIRS?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/AHEF-fNIRS?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS/forks)
 
 [English](README.md) · [复现](docs/reproduction.md) · [方法](docs/methods.md) · [结果](docs/results-map.md) · [数据](docs/data-availability.md)
 
-## 研究问题
+本仓库提供以下文稿的配套代码和材料。
 
-血流动力学特征所属的反应时段，能否帮助模型识别未参与拟合者的任务状态？我们将对齐血流动力学证据融合（AHEF）与时序置换、统计匹配两种对照比较，再用保存的三分类预测分别评价静息与想象检测、左右手识别。
+**Matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding**
+
+[Jiatao Yan, Xinyu Gao, Yulin Li, Qikai Hu, Yueyue Guo, Keying Zhu](CITATION.cff)
+
+## 研究概述
+
+我们在未参与模型拟合的受试者上检验血流动力学特征的时间安排对运动想象解码的作用。在 NITRC 数据中，保留时序比打乱时序获得了更高的平衡准确率。
+
+我们将对齐血流动力学证据融合（AHEF）与时序置换、统计匹配两种对照比较，再用保存的三分类预测分别评价静息与想象检测、左右手识别。
 
 四个公开资源构成五个队列，模型在各队列内分别拟合和评价。
 
@@ -31,6 +43,8 @@
 
 ## 快速上手
 
+### 环境与命令
+
 在 Python 环境中，从仓库根目录运行：
 
 ```bash
@@ -39,6 +53,8 @@ python scripts/check_release.py
 python scripts/reproduce.py tables --output-root outputs/reproduction
 python scripts/reproduce.py figures --output-root outputs/reproduction
 ```
+
+### 预期输出
 
 表格写入 `outputs/reproduction/analysis_outputs/` 和 `outputs/reproduction/supplementary_analyses/`，PDF 与 PNG 图件写入 `outputs/reproduction/figures/`。
 
@@ -53,7 +69,16 @@ python scripts/reproduce.py nested --output-root outputs/reproduction
 
 GPU 环境见 [environment/README.md](environment/README.md)。快速命令使用保存的结果；从原始记录开始训练的流程见 [FULL_REPRODUCTION.md](docs/FULL_REPRODUCTION.md)。
 
-## 复现路径
+## 图表与分析
+
+[分析指南](docs/results-map.md) · 快速上手使用已有预测。
+
+| 图号或分析 | 图件、代码或方法 | 来源 |
+| --- | --- | --- |
+| AHEF | [generate_manuscript_figures.py](scripts/manuscript/generate_manuscript_figures.py) | [README.md](results/README.md) |
+| S14–S15 | [classwise_nitrc_decomposition.py](scripts/manuscript/classwise_nitrc_decomposition.py) | [classwise_nitrc_decomposition.csv](results/analysis_outputs/classwise_nitrc_decomposition.csv) |
+
+## 复现范围
 
 | 路径 | 输入 | 输出 |
 | --- | --- | --- |
@@ -77,7 +102,7 @@ GPU 环境见 [environment/README.md](environment/README.md)。快速命令使�
 | `tests/` | 软件测试 |
 | `environment/` | 参考训练环境 |
 
-## 数据
+## 数据获取
 
 原始记录从 [DATA_SOURCES.md](docs/DATA_SOURCES.md) 列出的供方获取。本仓库不分发原始记录、检查点或论文文件。结果文件保留匹配事件和划分所需的去识别来源编号，HEFMI 映射中省略采集时间。
 
@@ -92,3 +117,7 @@ Jiatao Yan、Xinyu Gao、Yulin Li、Qikai Hu、Yueyue Guo、Keying Zhu。*Matche
 ## 许可
 
 代码采用 [MIT 许可证](LICENSE.md)。第三方记录及来源材料遵循各供方条款；软件许可证不授予对这些数据集的权利。
+
+## 联系与反馈
+
+如有代码或复现问题，请在 [Issues](https://github.com/M0M0KO/AHEF-fNIRS/issues) 中附上所用版本和运行命令。

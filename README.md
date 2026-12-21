@@ -1,12 +1,24 @@
 # AHEF: temporal information in cross-participant fNIRS decoding
 
-Code and derived results for **Matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding**.
+[![Python](https://img.shields.io/badge/training%20Python-3.13.13-3776AB?style=flat)](environment/README.md)
+[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE.md)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/AHEF-fNIRS?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/AHEF-fNIRS?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/AHEF-fNIRS?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS/forks)
 
 [中文](README.zh-CN.md) · [Reproduction](docs/reproduction.md) · [Methods](docs/methods.md) · [Results](docs/results-map.md) · [Data](docs/data-availability.md)
 
-## Research question
+This repository contains code and supporting materials for the following manuscript.
 
-Does the temporal assignment of hemodynamic features help identify task states in participants excluded from model fitting? We evaluate aligned hemodynamic evidence fusion (AHEF) against timing-permuted and statistic-matched controls, then score saved three-class predictions for rest-versus-imagery detection and left-versus-right hand discrimination separately.
+**Matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding**
+
+[Jiatao Yan, Xinyu Gao, Yulin Li, Qikai Hu, Yueyue Guo, Keying Zhu](CITATION.cff)
+
+## Overview
+
+We tested whether the timing of hemodynamic features helps decode motor imagery in people excluded from model fitting. On NITRC, preserving the timing improved balanced accuracy relative to permuting it.
+
+We evaluate aligned hemodynamic evidence fusion (AHEF) against timing-permuted and statistic-matched controls, then score saved three-class predictions for rest-versus-imagery detection and left-versus-right hand discrimination separately.
 
 Four public resources provide five cohorts. Models are fitted and evaluated separately within each cohort.
 
@@ -29,7 +41,9 @@ Four public resources provide five cohorts. Models are fitted and evaluated sepa
 
 Participants receive equal weight in cohort summaries. Original and filtered results are stored separately.
 
-## Quick start
+## Getting started
+
+### Environment and commands
 
 Run from the repository root in a Python environment:
 
@@ -39,6 +53,8 @@ python scripts/check_release.py
 python scripts/reproduce.py tables --output-root outputs/reproduction
 python scripts/reproduce.py figures --output-root outputs/reproduction
 ```
+
+### Expected outputs
 
 Tables are written to `outputs/reproduction/analysis_outputs/` and `outputs/reproduction/supplementary_analyses/`. PDF and PNG figures are written to `outputs/reproduction/figures/`.
 
@@ -53,7 +69,16 @@ python scripts/reproduce.py nested --output-root outputs/reproduction
 
 GPU requirements are in [environment/README.md](environment/README.md). Quick-start commands use saved outputs; training from recordings is described in [FULL_REPRODUCTION.md](docs/FULL_REPRODUCTION.md).
 
-## Reproduction routes
+## Figures and analyses
+
+[Analysis guide](docs/results-map.md) · The quick start uses saved predictions.
+
+| Figure or analysis | Figure, code or method | Source |
+| --- | --- | --- |
+| AHEF | [generate_manuscript_figures.py](scripts/manuscript/generate_manuscript_figures.py) | [README.md](results/README.md) |
+| S14–S15 | [classwise_nitrc_decomposition.py](scripts/manuscript/classwise_nitrc_decomposition.py) | [classwise_nitrc_decomposition.csv](results/analysis_outputs/classwise_nitrc_decomposition.csv) |
+
+## Reproduction scope
 
 | Route | Inputs | Outputs |
 | --- | --- | --- |
@@ -64,7 +89,7 @@ GPU requirements are in [environment/README.md](environment/README.md). Quick-st
 
 Nested inner-fold event probabilities were not retained; reconstructing them requires the inner fits. Original TCN participant/seed metrics are supplied, but its original per-event probabilities are not included. Filtered TCN predictions cover all 45 fits.
 
-## Repository layout
+## Repository structure
 
 | Path | Contents |
 | --- | --- |
@@ -77,7 +102,7 @@ Nested inner-fold event probabilities were not retained; reconstructing them req
 | `tests/` | Software tests |
 | `environment/` | Reference training environment |
 
-## Data
+## Data availability
 
 Download recordings from [DATA_SOURCES.md](docs/DATA_SOURCES.md). Raw recordings, checkpoints and manuscript files are not distributed here. Result files retain deidentified source identifiers needed to match events and folds. Acquisition timestamps are omitted from the HEFMI mapping.
 
@@ -92,3 +117,7 @@ Repository: <https://github.com/M0M0KO/AHEF-fNIRS>. Software metadata: [CITATION
 ## License
 
 Code is released under the [MIT License](LICENSE.md). Third-party recordings and source materials retain their providers' terms; the software license does not grant rights to those datasets.
+
+## Contact
+
+For questions about the code or results, [open an issue](https://github.com/M0M0KO/AHEF-fNIRS/issues). Include the version and the command you ran.

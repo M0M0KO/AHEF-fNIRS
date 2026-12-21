@@ -1,5 +1,7 @@
 # Methods
 
+[English](../README.md) · [中文](../README.zh-CN.md) · [Reproduction](../docs/reproduction.md) · [Results](../docs/results-map.md) · [Data](../docs/data-availability.md)
+
 ## Event construction
 
 NITRC uses contiguous task-label onsets. Each event has a preceding baseline from label-0 frames in [-2, 0) s, requiring at least 0.75 s, and a [0, 15) s response. HEFMI uses the epoch onset convention of 12 s; its preceding two-second median baseline includes the directional cue. HbR is reconstructed as HbT minus HbO because both exported `doxy` and `toxy` contain HbT.

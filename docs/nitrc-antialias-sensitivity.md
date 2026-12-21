@@ -1,5 +1,7 @@
 # NITRC anti-alias sensitivity
 
+[English](../README.md) · [中文](../README.zh-CN.md) · [Reproduction](../docs/reproduction.md) · [Results](../docs/results-map.md) · [Data](../docs/data-availability.md)
+
 ## Filter
 
 Each of the 237 continuous NITRC concentration recordings is filtered before event extraction, baseline correction and interpolation to 2 Hz. The Butterworth design has a 0.5 Hz passband edge and 1.0 Hz stopband edge, with forward-backward zero-phase application and 30 s odd-reflection padding. No high-pass is added.
