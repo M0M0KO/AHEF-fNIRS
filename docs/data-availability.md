@@ -1,4 +1,6 @@
-# Data availability
+# Data sources and access
+
+[English](../README.md) · [中文](../README.zh-CN.md) · [Methods](methods.md) · [Figures and analyses](results-map.md) · [Reproduction guide](reproduction.md) · **Data sources** · [Downloads](../DOWNLOADS.md)
 
 We use four public resources to construct five cohorts. Raw recordings are obtained from their providers and are not redistributed in this repository.
 
@@ -14,7 +16,7 @@ The original Shin NIRS archive and expected local directories are listed in [DAT
 
 ## Released derived files
 
-`results/` contains deidentified event labels and model probabilities, participant metrics, comparison tables and the HEFMI epoch-to-participant mapping. Identifiers such as `Subject1` and `HEFMI-P01` refer to source-data pseudonyms, not names or hospital identifiers. HEFMI acquisition timestamps are omitted; source file names, participant grouping and session order support event reconstruction.
+[results](../data) contains deidentified event labels and model probabilities, participant metrics, comparison tables and the HEFMI epoch-to-participant mapping. Identifiers such as `Subject1` and `HEFMI-P01` refer to source-data pseudonyms, not names or hospital identifiers. HEFMI acquisition timestamps are omitted; source file names, participant grouping and session order support event reconstruction.
 
 Prediction arrays and numerical results are preserved. Machine-specific cache, output and checkpoint locations in exported metadata use relative paths. Metadata integrity references follow the exported files.
 

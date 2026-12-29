@@ -1,5 +1,11 @@
 # Full reproduction workflow
 
+[Original commands run in the prepared directory · 原工程命令在还原目录执行](layout.md)
+
+[English](../README.md) · [中文](../README.zh-CN.md) · [Methods](methods.md) · [Figures and analyses](results-map.md) · [Reproduction guide](reproduction.md) · [Data sources](data-availability.md) · [Downloads](../DOWNLOADS.md)
+
+To work from saved predictions, follow the [reproduction guide](reproduction.md). The steps below start with raw recordings and include model training.
+
 ## 1. Create the environment
 
 ```bash
@@ -9,12 +15,12 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Install `requirements-gpu-cu128.txt` when running the multiscale TCN on a
+Install [requirements-gpu-cu128.txt](../configs/environment/requirements-gpu-cu128.txt) when running the multiscale TCN on a
 compatible NVIDIA system.
 
 ## 2. Place the public datasets
 
-Download the four public resources listed in `DATA_SOURCES.md` and place
+Download the four public resources listed in [DATA_SOURCES.md](DATA_SOURCES.md) and place
 them under `data/raw/`. HEFMI-ICH supplies separate patient and healthy
 cohorts, giving five analysis cohorts in total. The repository does not
 contain raw recordings.
@@ -51,7 +57,7 @@ python scripts/data/build_shin_2017_event_cache.py
 ## 4. Run AHEF and matched controls
 
 For NITRC and HEFMI-ICH, run one outer fold for each patient listed in
-`configs/patient_identity_manifest.json`. For example:
+[configs/patient_identity_manifest.json](../configs/patient_identity_manifest.json). For example:
 
 ```bash
 python scripts/manuscript/run_ahef_loso.py \
@@ -60,7 +66,7 @@ python scripts/manuscript/run_ahef_loso.py \
   --output-root outputs/ahef_patient_loso
 ```
 
-`scripts/manuscript/create_ahef_loso_plan.py` generates a parallel shell plan
+[scripts/manuscript/create_ahef_loso_plan.py](../scripts/manuscript/create_ahef_loso_plan.py) generates a parallel shell plan
 for all 35 patient folds. Set `AHEF_PROJECT_ROOT` and, when needed,
 `AHEF_PYTHON` before running the generated plan.
 
@@ -90,7 +96,7 @@ python scripts/ahef/summarize_sensitivity_analyses.py \
 ```
 
 For FineMI and Shin 2017A, first list the folds and then run
-`scripts/ahef/run_mechanism_controls.py` once for each dataset and participant
+[scripts/ahef/run_mechanism_controls.py](../scripts/ahef/run_mechanism_controls.py) once for each dataset and participant
 pair in the task file:
 
 ```bash
@@ -106,9 +112,9 @@ and metric calculation.
 ## 5. Run the multiscale TCN
 
 Run `flat_multiscale_tcn` for seeds 2024, 2025, and 2026 with
-`scripts/tcn/run_multiscale_tcn_loso.py`. The architecture, optimizer, and
-selection rule are fixed in `configs/multiscale_tcn_protocol.json` and
-`configs/multiscale_tcn_baseline_protocol.json`. Each seed is scored
+[scripts/tcn/run_multiscale_tcn_loso.py](../scripts/tcn/run_multiscale_tcn_loso.py). The architecture, optimizer, and
+selection rule are fixed in [configs/multiscale_tcn_protocol.json](../configs/multiscale_tcn_protocol.json) and
+[configs/multiscale_tcn_baseline_protocol.json](../configs/multiscale_tcn_baseline_protocol.json). Each seed is scored
 separately within every held-out participant. Participant-level metrics are
 then averaged across the three seeds before paired cohort inference.
 

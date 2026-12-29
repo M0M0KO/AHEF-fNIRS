@@ -1,5 +1,9 @@
 # Public data sources
 
+[English](../README.md) · [中文](../README.zh-CN.md) · [Methods](methods.md) · [Figures and analyses](results-map.md) · [Reproduction guide](reproduction.md) · [Data sources](data-availability.md) · [Downloads](../DOWNLOADS.md)
+
+For the cohort definitions and reuse terms, see [data access](data-availability.md). For data placement, see the [full workflow](FULL_REPRODUCTION.md).
+
 The repository does not redistribute raw recordings.
 
 | Cohort | Persistent source | Expected local location |

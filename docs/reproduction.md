@@ -1,4 +1,10 @@
-# Reproduction
+# Reproduction guide
+
+[Original commands run in the prepared directory · 原工程命令在还原目录执行](layout.md)
+
+[English](../README.md) · [中文](../README.zh-CN.md) · [Methods](methods.md) · [Figures and analyses](results-map.md) · **Reproduction guide** · [Data sources](data-availability.md) · [Downloads](../DOWNLOADS.md)
+
+Use a Git checkout for the release check. To reproduce the tables and figures, start with the [saved predictions](../data/reference/README.md). See [training from recordings](FULL_REPRODUCTION.md) for the full workflow.
 
 Run commands from the repository root. Use a separate output directory so the supplied results remain available for comparison.
 
@@ -12,7 +18,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-For tests and the nested runtime, install `torch` and `pytest`. GPU training requirements are in [environment/README.md](../environment/README.md).
+For tests and the nested runtime, install `torch` and `pytest`. GPU training requirements are in [environment/README.md](../configs/environment/README.md).
 
 ## Tables and figures from saved outputs
 
@@ -22,13 +28,13 @@ python scripts/reproduce.py tables --output-root outputs/reproduction
 python scripts/reproduce.py figures --output-root outputs/reproduction
 ```
 
-The table stage recomputes participant metrics and cohort inference from the included probabilities and original TCN metric tables. It writes `analysis_outputs/` and `supplementary_analyses/` below the output root. The figure stage writes numerical plots and the design schematic to `figures/`.
+The table stage recomputes participant metrics and cohort inference from the included probabilities and original TCN metric tables. It writes `analysis_outputs/` and `supplementary_analyses/` below the output root. Compare these files with the [archived tables](../data/aggregates) and [supplementary analyses](../data/reference/supplementary_analyses). The figure stage writes numerical plots and the design schematic to `figures/`.
 
-The comparison families are fixed in `scripts/manuscript/generate_manuscript_tables.py`. Bootstrap intervals are unadjusted percentile intervals. Holm correction is applied separately to the specified families. The participant is the independent unit; repeated mappings and seeds are aggregated within participant.
+The comparison families are fixed in [scripts/manuscript/generate_manuscript_tables.py](../src/statistics_impl/generate_manuscript_tables.py). Bootstrap intervals are unadjusted percentile intervals. Holm correction is applied separately to the specified families. The participant is the independent unit; repeated mappings and seeds are aggregated within participant.
 
-The tables stage also runs `scripts/manuscript/classwise_nitrc_decomposition.py`
+The tables stage also runs [scripts/manuscript/classwise_nitrc_decomposition.py](../scripts/manuscript/classwise_nitrc_decomposition.py)
 on all 15 saved NITRC patient predictions. Its 55-row
-`analysis_outputs/classwise_nitrc_decomposition.csv` reproduces Supplementary
+[analysis_outputs/classwise_nitrc_decomposition.csv](../data/aggregates/classwise_nitrc_decomposition.csv) reproduces Supplementary
 Tables S14/S15, including the descriptive two-decision bootstrap intervals.
 This analysis retains its original seed-2024 resampling stream, distinct from
 the deterministic comparison offsets in the main statistical families.
@@ -50,14 +56,14 @@ python scripts/reproduce.py nested --output-root outputs/reproduction
 
 These commands score 35 saved outer predictions, check 590 recorded inner exclusions and candidate scores, and rebuild 140 participant–model rows. Inner event probabilities were not retained. The saved candidate scores document the selection; regenerating them requires the inner training folds.
 
-The nested implementation is isolated under `provenance/original_nested_runtime/`. Its models, fit calls and scientific manifests are retained. Only the two shell-plan generators use portable project/interpreter defaults in place of historical machine paths.
+The nested implementation is isolated under [provenance/original_nested_runtime](../configs/provenance/original_nested_runtime). The portable manifests use relative paths for six quality-control plots and neutral descriptions. Their checksums and parent links reflect those edits. Model calls, seeds, participant splits and the checksums required for frozen cache inputs are unchanged. Historical results retain the protocol identifiers from [v0.1.0](https://github.com/M0M0KO/AHEF-fNIRS/tree/v0.1.0).
 
-To run nested selection from recordings:
+For a fresh cache use a separate directory. For selection against the frozen inputs, supply the exact archived cache and sidecar files. A new build carries a different protocol digest and cannot substitute for them. For the original build metadata, use the tagged version above.
 
 ```bash
 cd provenance/original_nested_runtime
 python scripts/v8/build_hemobasis_cache.py --raw-root /path/to/data/raw \
-  --output-root /path/to/original_v8_cache
+  --output-root /path/to/new_v8_cache
 python scripts/manuscript/run_nested_weight_ahef_loso.py \
   --dataset nitrc_stroke_nirs --target-patient Subject1 \
   --cache-root /path/to/original_v8_cache --output-root /path/to/new_nested_runs
@@ -90,3 +96,7 @@ python -m pytest tests -q
 ```
 
 Tests cover feature dimensions, fold-local transforms, temporal mappings, model settings, filter response and statistical families. The prediction and numerical table checks exercise the saved study outputs.
+
+## File checks
+
+The public checks use the inventory to locate required files. Archived digests describe the original snapshot. They are not compared with the working copy.

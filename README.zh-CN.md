@@ -1,94 +1,127 @@
-# AHEF：跨参与者 fNIRS 解码中的时间信息
+# AHEF-fNIRS｜跨参与者 fNIRS 解码中的时间信息
 
-本仓库提供论文 **Matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding** 的代码与派生结果。
+[![Python](https://img.shields.io/badge/training%20Python-3.13.13-3776AB?style=flat)](configs/environment/README.md)
+[![Release](https://img.shields.io/badge/release-v0.1.0-286090?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS/releases/tag/v0.1.0)
+[![Code license](https://img.shields.io/badge/code-MIT-22863a?style=flat)](LICENSE.md)
+[![Data license](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](data/LICENSE.md)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/AHEF-fNIRS?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/AHEF-fNIRS?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/AHEF-fNIRS?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS/forks)
 
-[English](README.md) · [复现](docs/reproduction.md) · [方法](docs/methods.md) · [结果](docs/results-map.md) · [数据](docs/data-availability.md)
+[English](README.md) · [主要发现](#主要发现) · [快速上手](#快速上手) · [图表与分析](#图表与分析) · [复现范围](#复现范围) · [数据获取](#数据获取)
 
-## 研究问题
+**论文** · *Matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding*
 
-血流动力学特征所属的反应时段，能否帮助模型识别未参与拟合者的任务状态？我们将对齐血流动力学证据融合（AHEF）与时序置换、统计匹配两种对照比较，再用保存的三分类预测分别评价静息与想象检测、左右手识别。
+## 研究概述
+
+只用其他人的数据训练模型，血流动力学响应的时间信息能帮助模型识别一个人想象的动作吗？
+
+在 NITRC 卒中队列中，与打乱时序相比，保留每个事件内的特征时序**提高了平衡准确率（BAcc）**。在两个患者队列中，融合模型相对逻辑回归的优势仍不明确。
+
+我们将对齐血流动力学证据融合（AHEF）与时序置换、统计量匹配两种对照比较。利用保存的三分类预测，我们分开检验模型能否区分静息和运动想象，以及能否判断想象的是左手还是右手。
 
 四个公开资源构成五个队列，模型在各队列内分别拟合和评价。
 
-| 队列 | 参与者 | 任务事件 |
-| --- | ---: | ---: |
-| NITRC 卒中 | 15 名患者 | 10,592 |
-| HEFMI-ICH 患者 | 20 名患者 | 1,470 |
-| HEFMI-ICH 健康 | 17 名健康参与者 | 1,500 |
-| FineMI | 18 名健康参与者 | 5,760 |
-| Shin 2017A | 29 名健康参与者 | 1,740 |
-| 合计 | 99 名参与者 | 21,062 |
-
 ## 主要发现
 
-- NITRC 中，AHEF 比时序置换融合高 **+0.0196 BAcc**（Holm 校正 *p* = 0.0095）；抗混叠滤波后的差值为 **+0.0217**（*p* = 0.0046）。
-- 同一比较的事后 AUC 差值为：任务检测 **+0.0271**，左右手识别 **+0.0095**。两者是各自的点估计，未进行跨决策差异检验。
-- 主要患者比较没有确立 AHEF 相对事件统计逻辑回归（event LR）的总体 BAcc 优势：NITRC 为 **+0.0125**（*p* = 0.0711），HEFMI-ICH 为 **−0.0200**（*p* = 0.3031）；滤波后 NITRC 为 **+0.0119**（*p* = 0.1107）。
-- FineMI 中，AHEF 的 BAcc 较高，但负对数似然、Brier 评分和期望校准误差较差。
-- NITRC 中，AHEF 与 TCN 的 BAcc 差值在滤波前后分别为 **+0.0293**、**+0.0353**；采用相同的八项 benchmark 比较家族，Holm 校正 *p* 分别为 **0.0403**、**0.0903**。
+**怎样读图 3** · 在同一队列内比较各模型与相应的对照。患者分析中，每名参与者的权重相同。
 
-队列汇总中每名参与者权重相同，原流程与滤波后的结果分别保存。
+![怎样读图 3](figures/manuscript/Figure_3.png)
+
+**源数据** · [患者比较](data/aggregates/primary_patient_comparisons.csv) · [任务分解](data/aggregates/classwise_nitrc_decomposition.csv) · [敏感性分析](docs/nitrc-antialias-sensitivity.md)
+
+| 研究问题 | 比较方法 | 主要发现与适用范围 |
+| --- | --- | --- |
+| 特征时序对解码有帮助吗？ | 在 NITRC 中，分别于滤波前后比较对齐和打乱时序的结果。 | NITRC 中，AHEF 比时序置换融合高 **+0.0196 BAcc**（Holm 校正 *P* = 0.0095）。抗混叠滤波后的差值为 **+0.0217**（*P* = 0.0046）。 |
+| 不同判断任务中的差值有多大？ | 分开评价静息与运动想象检测、左右手识别。 | 事后分析中，任务检测的 AUC 差为 **+0.0271**，左右手识别为 **+0.0095**。研究未直接检验这两个差值是否不同。 |
+| 融合模型是否优于逻辑回归？ | 在各患者队列内，用事件统计量拟合参照模型。 | 相对事件统计逻辑回归，NITRC 的平衡准确率差为 **+0.0125**（*P* = 0.0711），HEFMI-ICH 为 **−0.0200**（*P* = 0.3031），滤波后 NITRC 为 **+0.0119**（*P* = 0.1107）。主要比较未能确立总体优势。 |
+| 准确率提高时，概率估计也更好吗？ | 在 FineMI 中，将准确率与概率评分及校准表现对照。 | FineMI 中，AHEF 的 BAcc 较高，但负对数似然、Brier 评分和期望校准误差较差。 |
+| 滤波如何影响基准比较？ | 在 NITRC 中比较 AHEF 与时间卷积网络（TCN）。 | NITRC 中，AHEF 与 TCN 的 BAcc 差值在滤波前后分别为 **+0.0293**、**+0.0353**。同一组八项基准比较中，Holm 校正 *P* 分别为 **0.0403**、**0.0903**。 |
+
+[研究详情与补充结果](docs/analysis-guide.zh-CN.md)
 
 ## 快速上手
 
-在 Python 环境中，从仓库根目录运行：
+### 环境与命令
+
+在仓库根目录使用独立的 Python 环境安装依赖，校验文件并复算公开统计结果。
 
 ```bash
-python -m pip install -r requirements.txt
-python scripts/check_release.py
-python scripts/reproduce.py tables --output-root outputs/reproduction
-python scripts/reproduce.py figures --output-root outputs/reproduction
+python -m pip install -r configs/requirements-replay.txt
+python -B run.py verify
+python -B run.py statistics
 ```
 
-表格写入 `outputs/reproduction/analysis_outputs/` 和 `outputs/reproduction/supplementary_analyses/`，PDF 与 PNG 图件写入 `outputs/reproduction/figures/`。
+### 预期输出
 
-运行软件测试及原始嵌套权重实现时，另装 PyTorch 和 pytest：
+重新评分 820 行预测，重建 13 张表。另有 86 行从已保存指标开始。统计和绘图命令会显示输出目录。 可另行[复算七张描述性表](docs/analysis-guide.zh-CN.md#预测分解复算)，在本地生成 578 行。
+
+### 重绘论文图表
+
+图 1–4 和补图 S1–S3 链接到作者原图。脚本可重绘七幅图。图 1 的研究设计和队列总数与原图一致，字体和间距可能不同。
 
 ```bash
-python -m pip install torch pytest
-python -m pytest tests -q
-python scripts/verify_nested_recovery.py
-python scripts/reproduce.py nested --output-root outputs/reproduction
+python -B run.py figures
 ```
 
-GPU 环境见 [environment/README.md](environment/README.md)。快速命令使用保存的结果；从原始记录开始训练的流程见 [FULL_REPRODUCTION.md](docs/FULL_REPRODUCTION.md)。
+运行 `python -B run.py reproduce` 可依次完成以上三步。原始工作流程见[命令指南](docs/native-commands.zh-CN.md)。
 
-## 复现路径
+## 图表与分析
 
-| 路径 | 输入 | 输出 |
+| 图号 | 分析 | 源数据 | 代码 |
+| --- | --- | --- | --- |
+| [图 1](figures/manuscript/Figure_1.png) | 研究设计 | [面板数据](docs/panel-guide.zh-CN.md#figure-1) | [绘图脚本](src/visualization/plot_study_design.py) |
+| [图 2](figures/manuscript/Figure_2.png) | 任务分解 | [面板数据](docs/panel-guide.zh-CN.md#figure-2) | [绘图脚本](src/visualization/plot_task_decomposition.py) |
+| [图 3](figures/manuscript/Figure_3.png) | 患者队列效应 | [面板数据](docs/panel-guide.zh-CN.md#figure-3) | [绘图脚本](src/visualization/generate_manuscript_figures.py) |
+| [图 4](figures/manuscript/Figure_4.png) | 校准与异质性 | [面板数据](docs/panel-guide.zh-CN.md#figure-4) | [绘图脚本](src/visualization/generate_manuscript_figures.py) |
+| [图 S1](figures/manuscript/Figure_S1.png) | 概率质量 | [面板数据](docs/panel-guide.zh-CN.md#figure-s1) | [绘图脚本](src/visualization/generate_manuscript_figures.py) |
+| [图 S2](figures/manuscript/Figure_S2.png) | 基准比较 | [面板数据](docs/panel-guide.zh-CN.md#figure-s2) | [绘图脚本](src/visualization/generate_manuscript_figures.py) |
+| [图 S3](figures/manuscript/Figure_S3.png) | 匹配对照 | [面板数据](docs/panel-guide.zh-CN.md#figure-s3) | [绘图脚本](src/visualization/generate_manuscript_figures.py) |
+
+## 复现范围
+
+| 复现任务 | 已提供材料 | 额外条件 |
 | --- | --- | --- |
-| 保存的预测 | 去识别的标签、概率和参与者指标 | 指标、配对比较、表格及图件 |
-| 原始数据到模型 | 供方记录、固定设置和参与者划分 | 事件缓存、LOSO 预测、匹配对照及 benchmark |
-| 嵌套权重 | 独立保存的嵌套实现与外层预测 | 35 个外层折、590 条内层划分及 140 行参与者–模型指标的核对 |
-| 抗混叠敏感性 | 独立保存的 NITRC 滤波结果 | 核心、映射、TCN 及完整 benchmark 比较 |
+| L1 · 重绘图表 | [面板表](data/aggregates) · [绘图代码](src/visualization) | 绘图环境 |
+| L2 · 核对统计 | [820 行概率复算与 13 张表](docs/analysis-guide.zh-CN.md) | 86 行从已存指标开始 |
+| L3 · 重跑实验 | [方法与输入要求](docs/reproduction.md) | 来源记录与原始划分 |
 
-嵌套分析未保留内层逐事件概率，重建这些概率需要运行内层拟合。原始 TCN 提供参与者级和 seed 级指标，未包含原始逐事件概率；滤波后的 TCN 提供全部 45 次拟合的预测。
+[详细方法、结果与局限](docs/analysis-guide.zh-CN.md)
+
+[统计复算与输入要求](docs/replay.md)
 
 ## 仓库结构
 
 | 路径 | 内容 |
 | --- | --- |
-| `src/` | 事件构建、特征变换、模型和评价 |
-| `scripts/` | 训练、评分、表格及绘图入口 |
-| `configs/`、`data/splits/` | 固定设置及去识别的参与者、事件划分 |
-| `results/` | 预测、参与者指标及数值源表 |
-| `provenance/original_nested_runtime/` | 独立的嵌套权重实现 |
-| `docs/` | 方法、数据获取及复现说明 |
-| `tests/` | 软件测试 |
-| `environment/` | 参考训练环境 |
+| [run.py](run.py) | 校验、复算、绘图和还原原目录 |
+| [configs](configs) | 配置、环境和路径对照 |
+| [src](src) | 研究方法、统计与绘图实现 |
+| [scripts](scripts) | 辅助工具与原生入口 |
+| [data](data) | 已有公开输入与参考值 |
+| [figures/manuscript](figures/manuscript) | 论文原图 |
+| [figures](figures) | 已提供的图件或独立重绘预览 |
+| [tests](tests) | 目录校验和原始测试 |
+| [docs](docs) | 面板索引、方法与获取条件 |
 
-## 数据
+[路径对照](configs/paths.csv) · [原命令运行说明](docs/layout.md)
+
+## 数据获取
 
 原始记录从 [DATA_SOURCES.md](docs/DATA_SOURCES.md) 列出的供方获取。本仓库不分发原始记录、检查点或论文文件。结果文件保留匹配事件和划分所需的去识别来源编号，HEFMI 映射中省略采集时间。
 
-预测文件结构及结果目录见 [results/README.md](results/README.md)。
+[最新发布版 · v0.1.0](https://github.com/M0M0KO/AHEF-fNIRS/releases/tag/v0.1.0) · [数据来源与条款](data/LICENSE.md) · [全部下载](DOWNLOADS.md)
 
 ## 引用
 
-Jiatao Yan、Xinyu Gao、Yulin Li、Qikai Hu、Yueyue Guo、Keying Zhu。*Matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding*。配套论文。
+引用软件时，请按 [CITATION.cff](CITATION.cff) 注明作者（Jiatao Yan 等）和版本 [v0.1.0](https://github.com/M0M0KO/AHEF-fNIRS/releases/tag/v0.1.0)。如使用其他版本，请注明实际使用的[标签或提交号](docs/replay.md#version-history)。
 
-仓库：<https://github.com/M0M0KO/AHEF-fNIRS>。软件信息：[CITATION.cff](CITATION.cff)。
+首次发布 · 2026-12-28 UTC
 
 ## 许可
 
-代码采用 [MIT 许可证](LICENSE.md)。第三方记录及来源材料遵循各供方条款；软件许可证不授予对这些数据集的权利。
+作者代码采用 [MIT 许可证](LICENSE.md)。数据和图表详见[使用条款](data/LICENSE.md)。第三方材料保留原许可。
+
+## 联系与反馈
+
+如有复现问题，请在 [Issue](https://github.com/M0M0KO/AHEF-fNIRS/issues) 中注明软件版本、运行命令、相关图号或分析及实际输出。请勿附上个人数据或受限材料。

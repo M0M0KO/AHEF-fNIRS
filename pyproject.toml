@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ahef-fnirs"
-version = "0.2.0"
+version = "0.1.0"
 description = "Code and derived results for temporal information in cross-participant fNIRS decoding"
 license = {file = "LICENSE.md"}
 readme = "README.md"

@@ -1,0 +1,1213 @@
+{
+ ".gitattributes": [
+  [
+   0,
+   1,
+   [
+    "* text=auto eol=lf\n",
+    "*.npz binary\n",
+    "*.png binary\n",
+    "*.pdf binary\n",
+    "*.tiff binary\n",
+    "*.zip binary\n",
+    "*.docx binary\n",
+    "*.tar.gz binary\n",
+    "provenance/** -text\n",
+    "results/** -text\n",
+    "configs/** -text\n",
+    "data/splits/** -text\n",
+    "environment/** -text\n",
+    "docs/release-manifest.json -text\n"
+   ]
+  ]
+ ],
+ "DOWNLOADS.md": [
+  [
+   4,
+   5,
+   [
+    "Use the commit archive for a fixed snapshot. Record the commit you used when working from the main branch.\n"
+   ]
+  ],
+  [
+   6,
+   7,
+   [
+    "| Download or reference | Contents |\n"
+   ]
+  ],
+  [
+   8,
+   20,
+   [
+    "| [Initial ZIP · f8a055b](https://github.com/M0M0KO/AHEF-fNIRS/archive/f8a055bafcb6349176d274b367b6310ff2c36d0e.zip) | Initial public code and results · 首次公开的代码和结果 |\n",
+    "| [Commit 7b55892](https://github.com/M0M0KO/AHEF-fNIRS/commit/7b55892637b43af814d652f40c764a5a6577dc65) | Fixed code and data snapshot before this documentation update · 文档更新前的代码和数据快照 |\n",
+    "| [Source ZIP · 7b55892](https://github.com/M0M0KO/AHEF-fNIRS/archive/7b55892637b43af814d652f40c764a5a6577dc65.zip) | Analysis code, saved predictions and figure scripts · 分析代码、已保存的预测和绘图脚本 |\n",
+    "| [Current ZIP](https://github.com/M0M0KO/AHEF-fNIRS/archive/refs/heads/main.zip) | Current files on the main branch, including the latest guides · 主分支当前文件及最新说明 |\n"
+   ]
+  ],
+  [
+   22,
+   25,
+   [
+    "| [Environment](environment/README.md) | 环境 · [environment/README.md](environment/README.md) |\n",
+    "| [Derived results](results/README.md) | 派生结果 · [results/README.md](results/README.md) |\n",
+    "| [Nested weights](provenance/README.md) | 嵌套权重 · [provenance/README.md](provenance/README.md) |\n"
+   ]
+  ],
+  [
+   27,
+   28,
+   [
+    "The [release check](scripts/check_release.py) uses Git to check tracked paths and exclusions. Use a Git checkout for that check. The ZIP contains the [saved results](results/README.md) but no Git history or raw recordings.\n"
+   ]
+  ]
+ ],
+ "README.md": [
+  [
+   2,
+   6,
+   [
+    "[![Python](https://img.shields.io/badge/training%20Python-3.13.13-3776AB?style=flat)](environment/README.md)\n",
+    "[![Snapshot](https://img.shields.io/badge/snapshot-commit-286090?style=flat)](docs/replay.md#version-history)\n",
+    "[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE.md)\n",
+    "[![Data](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](docs/replay.md#data-reuse)\n"
+   ]
+  ],
+  [
+   24,
+   24,
+   [
+    "| Cohort | Participants | Task events |\n",
+    "| --- | ---: | ---: |\n",
+    "| NITRC stroke | 15 patients | 10,592 |\n",
+    "| HEFMI-ICH patient | 20 patients | 1,470 |\n",
+    "| HEFMI-ICH healthy | 17 healthy participants | 1,500 |\n",
+    "| FineMI | 18 healthy participants | 5,760 |\n",
+    "| Shin 2017A | 29 healthy participants | 1,740 |\n",
+    "| Total | 99 participants | 21,062 |\n",
+    "\n"
+   ]
+  ],
+  [
+   26,
+   27,
+   [
+    "**Reading the results** · Compare each model with its own control within the same cohort. The patient analysis gives each participant equal weight.\n"
+   ]
+  ],
+  [
+   28,
+   31,
+   [
+    "**Source data** · [Patient comparisons](results/analysis_outputs/primary_patient_comparisons.csv) · [Task components](results/analysis_outputs/classwise_nitrc_decomposition.csv) · [Sensitivity analysis](docs/nitrc-antialias-sensitivity.md)\n"
+   ]
+  ],
+  [
+   40,
+   41,
+   [
+    "The [original](results/analysis_outputs/) and [filtered](results/antialias_sensitivity_20261129/) results are stored separately.\n"
+   ]
+  ],
+  [
+   44,
+   47,
+   [
+    "Run from the repository root. See the [workflow and scope](docs/replay.md).\n"
+   ]
+  ],
+  [
+   50,
+   52,
+   [
+    "python -B run.py reproduce\n",
+    "```\n",
+    "\n",
+    "Rescore 820 prediction rows on seven metrics. Another 86 have summaries only. Rebuild 13 tables (absolute tolerance 1e−9) and render Figures 1–4 and S1–S3 at preview resolution.\n",
+    "\n",
+    "### Environment and commands\n",
+    "\n",
+    "Use a Git checkout for the release check. Run these commands from the repository root in a Python environment.\n",
+    "\n",
+    "```bash\n",
+    "python -m pip install -r requirements.txt\n",
+    "python scripts/check_release.py\n",
+    "python scripts/reproduce.py tables --output-root outputs/reproduction\n",
+    "python scripts/reproduce.py figures --output-root outputs/reproduction\n"
+   ]
+  ],
+  [
+   56,
+   57,
+   [
+    "Tables are written to `outputs/reproduction/analysis_outputs/` and `outputs/reproduction/supplementary_analyses/`. PDF and PNG figures are written to `outputs/reproduction/figures/`.\n",
+    "\n",
+    "For software tests and the original nested-weight runtime, also install PyTorch and pytest.\n",
+    "\n",
+    "```bash\n",
+    "python -m pip install torch pytest\n",
+    "python -m pytest tests -q\n",
+    "python scripts/verify_nested_recovery.py\n",
+    "python scripts/reproduce.py nested --output-root outputs/reproduction\n",
+    "```\n",
+    "\n",
+    "GPU requirements are in [environment/README.md](environment/README.md). Quick-start commands use saved outputs. Training from recordings is described in [FULL_REPRODUCTION.md](docs/FULL_REPRODUCTION.md).\n"
+   ]
+  ],
+  [
+   60,
+   61,
+   [
+    "Links open independent previews. The command checks the inventory, rescores available predictions, compares the regenerated tables and renders into a fresh folder. No training.\n"
+   ]
+  ],
+  [
+   63,
+   64,
+   [
+    "python run.py reproduce\n"
+   ]
+  ],
+  [
+   65,
+   67,
+   []
+  ],
+  [
+   72,
+   79,
+   [
+    "| [Figure 1](figures/Figure_1_study_design.png) | Study design | [Panel data](docs/panel-guide.md#figure-1) | [Plot script](scripts/manuscript/plot_study_design.py) |\n",
+    "| [Figure 2](figures/Figure_2_task_decomposition.png) | Task decomposition | [Panel data](docs/panel-guide.md#figure-2) | [Plot script](scripts/manuscript/plot_task_decomposition.py) |\n",
+    "| [Figure 3](figures/Figure_3_patient_effects.png) | Patient effects | [Panel data](docs/panel-guide.md#figure-3) | [Plot script](scripts/manuscript/generate_manuscript_figures.py) |\n",
+    "| [Figure 4](figures/Figure_4_calibration_heterogeneity.png) | Calibration and heterogeneity | [Panel data](docs/panel-guide.md#figure-4) | [Plot script](scripts/manuscript/generate_manuscript_figures.py) |\n",
+    "| [Figure S1](figures/Figure_S1_probability_quality_controls.png) | Probability quality | [Panel data](docs/panel-guide.md#figure-s1) | [Plot script](scripts/manuscript/generate_manuscript_figures.py) |\n",
+    "| [Figure S2](figures/Figure_S2_same_protocol_benchmarks.png) | Benchmark comparisons | [Panel data](docs/panel-guide.md#figure-s2) | [Plot script](scripts/manuscript/generate_manuscript_figures.py) |\n",
+    "| [Figure S3](figures/Figure_S3_matched_control_overview.png) | Matched controls | [Panel data](docs/panel-guide.md#figure-s3) | [Plot script](scripts/manuscript/generate_manuscript_figures.py) |\n",
+    "\n",
+    "### Analysis details\n",
+    "\n",
+    "The design schematic illustrates the procedure. The remaining plots use saved analysis tables.\n",
+    "\n",
+    "| Figure or analysis | Comparison | Code and sources |\n",
+    "| --- | --- | --- |\n",
+    "| Figures 1–4 and S1–S3 | Trace the study design and quantitative panels | [generate_manuscript_figures.py](scripts/manuscript/generate_manuscript_figures.py) · [results/README.md](results/README.md) |\n",
+    "| Patient cohorts | Compare AHEF with the matched controls | [generate_manuscript_tables.py](scripts/manuscript/generate_manuscript_tables.py) · [primary_patient_comparisons.csv](results/analysis_outputs/primary_patient_comparisons.csv) |\n",
+    "| Tables S14–S15 | Separate task detection from hand discrimination | [classwise_nitrc_decomposition.py](scripts/manuscript/classwise_nitrc_decomposition.py) · [classwise_nitrc_decomposition.csv](results/analysis_outputs/classwise_nitrc_decomposition.csv) |\n",
+    "| Sensitivity | Check the effect of filtering | [nitrc-antialias-sensitivity.md](docs/nitrc-antialias-sensitivity.md) · [antialias_sensitivity_20261129](results/antialias_sensitivity_20261129/) |\n"
+   ]
+  ],
+  [
+   84,
+   87,
+   [
+    "| L1 · Redraw | 7 regenerated previews | Plot dependencies |\n",
+    "| L2 · Recalculate | 820 probability rows and 13 tables | 86 rows start at saved metrics |\n",
+    "| L3 · Rerun | Training and evaluation code | Provider recordings and original splits |\n"
+   ]
+  ],
+  [
+   88,
+   89,
+   [
+    "### Evidence and limits\n"
+   ]
+  ],
+  [
+   90,
+   91,
+   [
+    "| Analysis | Inputs | Outputs |\n",
+    "| --- | --- | --- |\n",
+    "| Saved predictions | Deidentified labels, probabilities and participant metrics | Metrics, paired comparisons, tables and figures |\n",
+    "| Data to model | Provider recordings, fixed settings and participant splits | Event caches, LOSO predictions, matched controls and benchmarks |\n",
+    "| Nested weights | Isolated nested runtime and saved outer predictions | 35 outer-fold checks, 590 recorded inner splits and 140 participant–model metric rows |\n",
+    "| Anti-alias sensitivity | Separate filtered NITRC outputs | Core, mapping, TCN and full benchmark comparisons |\n",
+    "\n",
+    "Nested inner-fold event probabilities were not retained. Reconstructing them requires the inner fits. Original TCN participant/seed metrics are supplied, but its original per-event probabilities are not included. Filtered TCN predictions cover all 45 fits.\n",
+    "\n",
+    "[Methods](docs/methods.md) · [Figures and analyses](docs/results-map.md) · [Reproduction guide](docs/reproduction.md) · [Data sources](docs/data-availability.md) · [Downloads](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   94,
+   94,
+   [
+    "[Runner](run.py) · [Input plan](configs/replay.json) · [Software checks](tests/test_public_replay.py)\n",
+    "\n"
+   ]
+  ],
+  [
+   96,
+   107,
+   [
+    "| [src](src/) | Event construction, feature transforms, models and evaluation |\n",
+    "| [scripts](scripts/) | Training, scoring, table and figure entry points |\n",
+    "| [configs](configs/) · [data/splits](data/splits/) | Fixed settings and deidentified participant/event splits |\n",
+    "| [results](results/) | Predictions, participant metrics and numerical source tables |\n",
+    "| [provenance/original_nested_runtime](provenance/original_nested_runtime/) | Isolated nested-weight implementation |\n",
+    "| [docs](docs/) | Methods, data access and reproduction instructions |\n",
+    "| [tests](tests/) | Software tests |\n",
+    "| [environment](environment/) | Reference training environment |\n"
+   ]
+  ],
+  [
+   112,
+   113,
+   [
+    "[Source code](https://github.com/M0M0KO/AHEF-fNIRS/archive/refs/heads/main.zip) · [All downloads](DOWNLOADS.md)\n",
+    "\n",
+    "See the [results guide](results/README.md) for file locations and prediction formats. The [file inventory](https://github.com/M0M0KO/AHEF-fNIRS/blob/f8a055bafcb6349176d274b367b6310ff2c36d0e/docs/release-manifest.json) describes the [initial snapshot](https://github.com/M0M0KO/AHEF-fNIRS/tree/f8a055bafcb6349176d274b367b6310ff2c36d0e).\n"
+   ]
+  ],
+  [
+   116,
+   117,
+   [
+    "Include the [version or commit](docs/replay.md#version-history) you used alongside the metadata in [CITATION.cff](CITATION.cff).\n"
+   ]
+  ],
+  [
+   118,
+   119,
+   [
+    "Jiatao Yan, Xinyu Gao, Yulin Li, Qikai Hu, Yueyue Guo and Keying Zhu. *Matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding*.\n",
+    "\n",
+    "For the software, cite the [repository](https://github.com/M0M0KO/AHEF-fNIRS) and the commit you used. See [CITATION.cff](CITATION.cff) for the software citation.\n"
+   ]
+  ],
+  [
+   122,
+   123,
+   [
+    "[Terms for derived data and third-party materials](docs/replay.md#data-reuse)\n",
+    "\n",
+    "Code is released under the [MIT License](LICENSE.md). Third-party recordings and source materials retain their providers' terms. The software license does not grant rights to those datasets.\n"
+   ]
+  ],
+  [
+   126,
+   127,
+   [
+    "For questions about reproduction, please [open an issue](https://github.com/M0M0KO/AHEF-fNIRS/issues) with the version, command and output.\n"
+   ]
+  ]
+ ],
+ "README.zh-CN.md": [
+  [
+   2,
+   6,
+   [
+    "[![Python](https://img.shields.io/badge/training%20Python-3.13.13-3776AB?style=flat)](environment/README.md)\n",
+    "[![Snapshot](https://img.shields.io/badge/snapshot-commit-286090?style=flat)](docs/replay.md#version-history)\n",
+    "[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE.md)\n",
+    "[![Data](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](docs/replay.md#data-reuse)\n"
+   ]
+  ],
+  [
+   24,
+   24,
+   [
+    "| 队列 | 参与者 | 任务事件 |\n",
+    "| --- | ---: | ---: |\n",
+    "| NITRC 卒中 | 15 名患者 | 10,592 |\n",
+    "| HEFMI-ICH 患者 | 20 名患者 | 1,470 |\n",
+    "| HEFMI-ICH 健康 | 17 名健康参与者 | 1,500 |\n",
+    "| FineMI | 18 名健康参与者 | 5,760 |\n",
+    "| Shin 2017A | 29 名健康参与者 | 1,740 |\n",
+    "| 合计 | 99 名参与者 | 21,062 |\n",
+    "\n"
+   ]
+  ],
+  [
+   26,
+   27,
+   [
+    "**怎样读结果** · 在同一队列内比较各模型与相应的对照。患者分析中，每名参与者的权重相同。\n"
+   ]
+  ],
+  [
+   28,
+   29,
+   [
+    "**源数据** · [患者比较](results/analysis_outputs/primary_patient_comparisons.csv) · [任务分解](results/analysis_outputs/classwise_nitrc_decomposition.csv) · [敏感性分析](docs/nitrc-antialias-sensitivity.md)\n"
+   ]
+  ],
+  [
+   30,
+   33,
+   [
+    "| 研究问题 | 怎样比较 | 结果及适用范围 |\n"
+   ]
+  ],
+  [
+   40,
+   41,
+   [
+    "[原流程](results/analysis_outputs/)和[滤波后](results/antialias_sensitivity_20261129/)的结果分别保存。\n"
+   ]
+  ],
+  [
+   44,
+   47,
+   [
+    "在仓库根目录运行，详见[运行说明与适用范围](docs/replay.md)。\n"
+   ]
+  ],
+  [
+   50,
+   52,
+   [
+    "python -B run.py reproduce\n",
+    "```\n",
+    "\n",
+    "从预测概率重算 820 行的七项指标，另 86 行仅有汇总。复算 13 张分析表，绝对容差 1e−9，生成图 1–4 和 S1–S3 的预览。\n",
+    "\n",
+    "### 环境与命令\n",
+    "\n",
+    "发布检查需要 Git 工作副本。请在 Python 环境中进入仓库根目录，运行以下命令。\n",
+    "\n",
+    "```bash\n",
+    "python -m pip install -r requirements.txt\n",
+    "python scripts/check_release.py\n",
+    "python scripts/reproduce.py tables --output-root outputs/reproduction\n",
+    "python scripts/reproduce.py figures --output-root outputs/reproduction\n"
+   ]
+  ],
+  [
+   56,
+   57,
+   [
+    "表格写入 `outputs/reproduction/analysis_outputs/` 和 `outputs/reproduction/supplementary_analyses/`，PDF 与 PNG 图件写入 `outputs/reproduction/figures/`。\n",
+    "\n",
+    "运行软件测试及原始嵌套权重实现时，另装 PyTorch 和 pytest。\n",
+    "\n",
+    "```bash\n",
+    "python -m pip install torch pytest\n",
+    "python -m pytest tests -q\n",
+    "python scripts/verify_nested_recovery.py\n",
+    "python scripts/reproduce.py nested --output-root outputs/reproduction\n",
+    "```\n",
+    "\n",
+    "GPU 环境见 [environment/README.md](environment/README.md)。快速命令使用保存的结果。从原始记录开始训练的流程见 [FULL_REPRODUCTION.md](docs/FULL_REPRODUCTION.md)。\n"
+   ]
+  ],
+  [
+   60,
+   61,
+   [
+    "图号链接独立重绘预览。命令核对清单，从可用预测重算指标，比对重建表并在新目录绘图，不启动训练。\n"
+   ]
+  ],
+  [
+   63,
+   64,
+   [
+    "python run.py reproduce\n"
+   ]
+  ],
+  [
+   65,
+   67,
+   []
+  ],
+  [
+   72,
+   79,
+   [
+    "| [图 1](figures/Figure_1_study_design.png) | 研究设计 | [面板数据](docs/panel-guide.zh-CN.md#图-1) | [绘图脚本](scripts/manuscript/plot_study_design.py) |\n",
+    "| [图 2](figures/Figure_2_task_decomposition.png) | 任务分解 | [面板数据](docs/panel-guide.zh-CN.md#图-2) | [绘图脚本](scripts/manuscript/plot_task_decomposition.py) |\n",
+    "| [图 3](figures/Figure_3_patient_effects.png) | 患者队列效应 | [面板数据](docs/panel-guide.zh-CN.md#图-3) | [绘图脚本](scripts/manuscript/generate_manuscript_figures.py) |\n",
+    "| [图 4](figures/Figure_4_calibration_heterogeneity.png) | 校准与异质性 | [面板数据](docs/panel-guide.zh-CN.md#图-4) | [绘图脚本](scripts/manuscript/generate_manuscript_figures.py) |\n",
+    "| [图 S1](figures/Figure_S1_probability_quality_controls.png) | 概率质量 | [面板数据](docs/panel-guide.zh-CN.md#图-s1) | [绘图脚本](scripts/manuscript/generate_manuscript_figures.py) |\n",
+    "| [图 S2](figures/Figure_S2_same_protocol_benchmarks.png) | 基准比较 | [面板数据](docs/panel-guide.zh-CN.md#图-s2) | [绘图脚本](scripts/manuscript/generate_manuscript_figures.py) |\n",
+    "| [图 S3](figures/Figure_S3_matched_control_overview.png) | 匹配对照 | [面板数据](docs/panel-guide.zh-CN.md#图-s3) | [绘图脚本](scripts/manuscript/generate_manuscript_figures.py) |\n",
+    "\n",
+    "### 分析细节\n",
+    "\n",
+    "设计示意图说明研究流程，定量图表使用保存的分析表。\n",
+    "\n",
+    "| 图表或分析 | 怎样比较 | 代码与依据 |\n",
+    "| --- | --- | --- |\n",
+    "| 图 1–4 和图 S1–S3 | 查阅研究设计和定量图表 | [generate_manuscript_figures.py](scripts/manuscript/generate_manuscript_figures.py) · [results/README.md](results/README.md) |\n",
+    "| 患者队列 | 比较 AHEF 与匹配对照 | [generate_manuscript_tables.py](scripts/manuscript/generate_manuscript_tables.py) · [primary_patient_comparisons.csv](results/analysis_outputs/primary_patient_comparisons.csv) |\n",
+    "| 表 S14–S15 | 区分任务检测和左右手识别 | [classwise_nitrc_decomposition.py](scripts/manuscript/classwise_nitrc_decomposition.py) · [classwise_nitrc_decomposition.csv](results/analysis_outputs/classwise_nitrc_decomposition.csv) |\n",
+    "| 敏感性分析 | 核对滤波的影响 | [nitrc-antialias-sensitivity.md](docs/nitrc-antialias-sensitivity.md) · [antialias_sensitivity_20261129](results/antialias_sensitivity_20261129/) |\n"
+   ]
+  ],
+  [
+   82,
+   83,
+   [
+    "| 复现任务 | 已含材料 | 额外要求 |\n"
+   ]
+  ],
+  [
+   84,
+   87,
+   [
+    "| L1 · 重绘 | 7 张重绘预览 | 绘图环境 |\n",
+    "| L2 · 复算 | 820 行概率复算与 13 张表 | 86 行从已存指标开始 |\n",
+    "| L3 · 重跑 | 训练与评估代码 | 来源记录与原始划分 |\n"
+   ]
+  ],
+  [
+   88,
+   89,
+   [
+    "### 依据与限制\n"
+   ]
+  ],
+  [
+   90,
+   91,
+   [
+    "| 分析 | 输入 | 输出 |\n",
+    "| --- | --- | --- |\n",
+    "| 保存的预测 | 去识别的标签、概率和参与者指标 | 指标、配对比较、表格及图件 |\n",
+    "| 原始数据到模型 | 供方记录、固定设置和参与者划分 | 事件缓存、LOSO 预测、匹配对照及 benchmark |\n",
+    "| 嵌套权重 | 独立保存的嵌套实现与外层预测 | 35 个外层折、590 条内层划分及 140 行参与者–模型指标的核对 |\n",
+    "| 抗混叠敏感性 | 独立保存的 NITRC 滤波结果 | 核心、映射、TCN 及完整 benchmark 比较 |\n",
+    "\n",
+    "嵌套分析未保留内层逐事件概率，重建这些概率需要运行内层拟合。原始 TCN 提供参与者级和 seed 级指标，未包含原始逐事件概率。滤波后的 TCN 提供全部 45 次拟合的预测。\n",
+    "\n",
+    "[研究方法](docs/methods.md) · [图表与分析](docs/results-map.md) · [复现说明](docs/reproduction.md) · [数据来源](docs/data-availability.md) · [下载](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   94,
+   94,
+   [
+    "[运行入口](run.py) · [依赖与输入](configs/replay.json) · [软件检查](tests/test_public_replay.py)\n",
+    "\n"
+   ]
+  ],
+  [
+   96,
+   107,
+   [
+    "| [src](src/) | 事件构建、特征变换、模型和评价 |\n",
+    "| [scripts](scripts/) | 训练、评分、表格及绘图入口 |\n",
+    "| [configs](configs/) · [data/splits](data/splits/) | 固定设置及去识别的参与者、事件划分 |\n",
+    "| [results](results/) | 预测、参与者指标及数值源表 |\n",
+    "| [provenance/original_nested_runtime](provenance/original_nested_runtime/) | 独立的嵌套权重实现 |\n",
+    "| [docs](docs/) | 方法、数据获取及复现说明 |\n",
+    "| [tests](tests/) | 软件测试 |\n",
+    "| [environment](environment/) | 参考训练环境 |\n"
+   ]
+  ],
+  [
+   112,
+   113,
+   [
+    "[源码](https://github.com/M0M0KO/AHEF-fNIRS/archive/refs/heads/main.zip) · [全部下载](DOWNLOADS.md)\n",
+    "\n",
+    "预测格式见[结果说明](results/README.md)。[文件清单](https://github.com/M0M0KO/AHEF-fNIRS/blob/f8a055bafcb6349176d274b367b6310ff2c36d0e/docs/release-manifest.json)记录了[初始快照](https://github.com/M0M0KO/AHEF-fNIRS/tree/f8a055bafcb6349176d274b367b6310ff2c36d0e)。\n"
+   ]
+  ],
+  [
+   116,
+   117,
+   [
+    "请在 [CITATION.cff](CITATION.cff) 所列信息之外注明实际使用的[版本或提交号](docs/replay.md#version-history)。\n"
+   ]
+  ],
+  [
+   118,
+   119,
+   [
+    "Jiatao Yan、Xinyu Gao、Yulin Li、Qikai Hu、Yueyue Guo、Keying Zhu。*Matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding*。\n",
+    "\n",
+    "引用软件时，请注明[仓库地址](https://github.com/M0M0KO/AHEF-fNIRS)和所用提交。 软件引用信息见 [CITATION.cff](CITATION.cff)。\n"
+   ]
+  ],
+  [
+   122,
+   123,
+   [
+    "[衍生数据与第三方材料的适用条款](docs/replay.md#data-reuse)\n",
+    "\n",
+    "代码采用 [MIT 许可证](LICENSE.md)。第三方记录及来源材料遵循各供方条款。软件许可证不授予对这些数据集的权利。\n"
+   ]
+  ],
+  [
+   126,
+   127,
+   [
+    "如有复现问题，请在 [Issues](https://github.com/M0M0KO/AHEF-fNIRS/issues) 中注明所用版本、运行命令和输出。\n"
+   ]
+  ]
+ ],
+ "docs/FULL_REPRODUCTION.md": [
+  [
+   1,
+   3,
+   []
+  ],
+  [
+   17,
+   18,
+   [
+    "Install [requirements-gpu-cu128.txt](../requirements-gpu-cu128.txt) when running the multiscale TCN on a\n"
+   ]
+  ]
+ ],
+ "docs/data-availability.md": [
+  [
+   18,
+   19,
+   [
+    "[results](../results/) contains deidentified event labels and model probabilities, participant metrics, comparison tables and the HEFMI epoch-to-participant mapping. Identifiers such as `Subject1` and `HEFMI-P01` refer to source-data pseudonyms, not names or hospital identifiers. HEFMI acquisition timestamps are omitted; source file names, participant grouping and session order support event reconstruction.\n"
+   ]
+  ]
+ ],
+ "docs/methods.md": [
+  [
+   30,
+   31,
+   [
+    "Four comparison families cover primary patient effects, within-cohort method comparisons, benchmarks and nested weights. Patient benchmark families contain eight comparisons per cohort and metric. The AHEF–event LR primary conclusion uses the two-patient-cohort family. Full definitions are in [generate_manuscript_tables.py](../scripts/manuscript/generate_manuscript_tables.py) and [statistical_analysis.py](../scripts/ahef/statistical_analysis.py).\n"
+   ]
+  ]
+ ],
+ "docs/nitrc-antialias-sensitivity.md": [
+  [
+   1,
+   3,
+   []
+  ],
+  [
+   6,
+   7,
+   [
+    "Compare the [filtered outputs](../results/antialias_sensitivity_20261129/) with the [original results](../results/analysis_outputs/). The two analyses use separate output directories.\n"
+   ]
+  ],
+  [
+   12,
+   13,
+   [
+    "The single-pass order is nine. Measured forward-backward passband loss is 0.09987 dB and stopband attenuation is at least 71.2534 dB. SOS coefficients, padding and numerical response are in [results/antialias_sensitivity_20261129/cache_acceptance.json](../results/antialias_sensitivity_20261129/cache_acceptance.json); implementation is in [src/data/antialias.py](../src/data/antialias.py).\n"
+   ]
+  ],
+  [
+   39,
+   40,
+   [
+    "This rescoring route uses released probabilities and participant metrics, and writes a fresh result directory. Core and benchmark comparison source tables remain under [comparison](../results/antialias_sensitivity_20261129/comparison) and [benchmark_comparison](../results/antialias_sensitivity_20261129/benchmark_comparison) in the filtered result tree.\n"
+   ]
+  ]
+ ],
+ "docs/panel-guide.md": [
+  [
+   4,
+   5,
+   [
+    "Links open independent previews. The command checks the inventory, rescores available predictions, compares the regenerated tables and renders into a fresh folder. No training.\n"
+   ]
+  ],
+  [
+   7,
+   9,
+   []
+  ],
+  [
+   14,
+   15,
+   [
+    "[plot_study_design.py](../scripts/manuscript/plot_study_design.py)\n"
+   ]
+  ],
+  [
+   18,
+   22,
+   [
+    "| 1a | Event-aligned HbO/HbR | — | [plot_study_design.py](../scripts/manuscript/plot_study_design.py) |\n",
+    "| 1b | Event statistics and haemodynamic branch | — | [plot_study_design.py](../scripts/manuscript/plot_study_design.py) |\n",
+    "| 1c | Equal-weight fusion and controls | — | [plot_study_design.py](../scripts/manuscript/plot_study_design.py) |\n",
+    "| 1d | Within-cohort leave-one-subject-out | — | [plot_study_design.py](../scripts/manuscript/plot_study_design.py) |\n"
+   ]
+  ],
+  [
+   24,
+   26,
+   []
+  ],
+  [
+   31,
+   32,
+   [
+    "[classwise_nitrc_decomposition.csv](../results/analysis_outputs/classwise_nitrc_decomposition.csv)\n"
+   ]
+  ],
+  [
+   33,
+   34,
+   [
+    "[plot_task_decomposition.py](../scripts/manuscript/plot_task_decomposition.py)\n"
+   ]
+  ],
+  [
+   37,
+   39,
+   [
+    "| 2a | AHEF − timing-permuted fusion, NITRC | [classwise_nitrc_decomposition.csv](../results/analysis_outputs/classwise_nitrc_decomposition.csv) | [plot_task_decomposition.py](../scripts/manuscript/plot_task_decomposition.py) |\n",
+    "| 2b | Haemodynamic branch − timing-permuted branch, NITRC | [classwise_nitrc_decomposition.csv](../results/analysis_outputs/classwise_nitrc_decomposition.csv) | [plot_task_decomposition.py](../scripts/manuscript/plot_task_decomposition.py) |\n"
+   ]
+  ],
+  [
+   41,
+   43,
+   []
+  ],
+  [
+   48,
+   49,
+   [
+    "[all_model_metrics.csv](../results/analysis_outputs/all_model_metrics.csv) · [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv)\n"
+   ]
+  ],
+  [
+   50,
+   51,
+   [
+    "[generate_manuscript_figures.py](../scripts/manuscript/generate_manuscript_figures.py)\n"
+   ]
+  ],
+  [
+   54,
+   57,
+   [
+    "| 3a | NITRC paired balanced accuracy | [all_model_metrics.csv](../results/analysis_outputs/all_model_metrics.csv) | [figure_3()](../scripts/manuscript/generate_manuscript_figures.py#L288) |\n",
+    "| 3b | HEFMI patient paired balanced accuracy | [all_model_metrics.csv](../results/analysis_outputs/all_model_metrics.csv) | [figure_3()](../scripts/manuscript/generate_manuscript_figures.py#L288) |\n",
+    "| 3c | fixed_vs_event_lr × balanced_accuracy | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_3()](../scripts/manuscript/generate_manuscript_figures.py#L288) |\n"
+   ]
+  ],
+  [
+   59,
+   61,
+   []
+  ],
+  [
+   66,
+   67,
+   [
+    "[paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) · [reliability_curve_data.csv](../results/analysis_outputs/reliability_curve_data.csv)\n"
+   ]
+  ],
+  [
+   68,
+   69,
+   [
+    "[generate_manuscript_figures.py](../scripts/manuscript/generate_manuscript_figures.py)\n"
+   ]
+  ],
+  [
+   72,
+   75,
+   [
+    "| 4a | BAcc, macro AUC, NLL, Brier, ECE | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_4()](../scripts/manuscript/generate_manuscript_figures.py#L401) |\n",
+    "| 4b | NITRC reliability bins | [reliability_curve_data.csv](../results/analysis_outputs/reliability_curve_data.csv) | [figure_4()](../scripts/manuscript/generate_manuscript_figures.py#L401) |\n",
+    "| 4c | FineMI reliability bins | [reliability_curve_data.csv](../results/analysis_outputs/reliability_curve_data.csv) | [figure_4()](../scripts/manuscript/generate_manuscript_figures.py#L401) |\n"
+   ]
+  ],
+  [
+   77,
+   79,
+   []
+  ],
+  [
+   84,
+   85,
+   [
+    "[paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv)\n"
+   ]
+  ],
+  [
+   86,
+   87,
+   [
+    "[generate_manuscript_figures.py](../scripts/manuscript/generate_manuscript_figures.py)\n"
+   ]
+  ],
+  [
+   90,
+   93,
+   [
+    "| S1a | NLL × timing/statistic controls | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s2()](../scripts/manuscript/generate_manuscript_figures.py#L543) |\n",
+    "| S1b | Brier × timing/statistic controls | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s2()](../scripts/manuscript/generate_manuscript_figures.py#L543) |\n",
+    "| S1c | ECE × timing/statistic controls | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s2()](../scripts/manuscript/generate_manuscript_figures.py#L543) |\n"
+   ]
+  ],
+  [
+   95,
+   97,
+   []
+  ],
+  [
+   102,
+   103,
+   [
+    "[model_bootstrap_intervals.csv](../results/analysis_outputs/model_bootstrap_intervals.csv)\n"
+   ]
+  ],
+  [
+   104,
+   105,
+   [
+    "[generate_manuscript_figures.py](../scripts/manuscript/generate_manuscript_figures.py)\n"
+   ]
+  ],
+  [
+   108,
+   112,
+   [
+    "| S2a | nitrc | [model_bootstrap_intervals.csv](../results/analysis_outputs/model_bootstrap_intervals.csv) | [figure_s1()](../scripts/manuscript/generate_manuscript_figures.py#L518) |\n",
+    "| S2b | hefmi_patient | [model_bootstrap_intervals.csv](../results/analysis_outputs/model_bootstrap_intervals.csv) | [figure_s1()](../scripts/manuscript/generate_manuscript_figures.py#L518) |\n",
+    "| S2c | fine_mi | [model_bootstrap_intervals.csv](../results/analysis_outputs/model_bootstrap_intervals.csv) | [figure_s1()](../scripts/manuscript/generate_manuscript_figures.py#L518) |\n",
+    "| S2d | shin_2017 | [model_bootstrap_intervals.csv](../results/analysis_outputs/model_bootstrap_intervals.csv) | [figure_s1()](../scripts/manuscript/generate_manuscript_figures.py#L518) |\n"
+   ]
+  ],
+  [
+   114,
+   116,
+   []
+  ],
+  [
+   121,
+   122,
+   [
+    "[paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv)\n"
+   ]
+  ],
+  [
+   123,
+   124,
+   [
+    "[generate_manuscript_figures.py](../scripts/manuscript/generate_manuscript_figures.py)\n"
+   ]
+  ],
+  [
+   127,
+   131,
+   [
+    "| S3a | Branch − event LR | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s3()](../scripts/manuscript/generate_manuscript_figures.py#L356) |\n",
+    "| S3b | AHEF − event LR | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s3()](../scripts/manuscript/generate_manuscript_figures.py#L356) |\n",
+    "| S3c | AHEF − timing control | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s3()](../scripts/manuscript/generate_manuscript_figures.py#L356) |\n",
+    "| S3d | AHEF − statistic control | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s3()](../scripts/manuscript/generate_manuscript_figures.py#L356) |\n"
+   ]
+  ]
+ ],
+ "docs/panel-guide.zh-CN.md": [
+  [
+   4,
+   7,
+   [
+    "图号链接独立重绘预览。命令核对清单，从可用预测重算指标，比对重建表并在新目录绘图，不启动训练。\n"
+   ]
+  ],
+  [
+   9,
+   11,
+   []
+  ],
+  [
+   16,
+   17,
+   [
+    "[plot_study_design.py](../scripts/manuscript/plot_study_design.py)\n"
+   ]
+  ],
+  [
+   20,
+   26,
+   [
+    "| 1a | 事件对齐 · Event-aligned HbO/HbR | — | [plot_study_design.py](../scripts/manuscript/plot_study_design.py) |\n",
+    "| 1b | 事件统计与血流动力学分支 · Event statistics and haemodynamic branch | — | [plot_study_design.py](../scripts/manuscript/plot_study_design.py) |\n",
+    "| 1c | 等权融合与对照 · Equal-weight fusion and controls | — | [plot_study_design.py](../scripts/manuscript/plot_study_design.py) |\n",
+    "| 1d | 队列内留一被试 · Within-cohort leave-one-subject-out | — | [plot_study_design.py](../scripts/manuscript/plot_study_design.py) |\n"
+   ]
+  ],
+  [
+   28,
+   30,
+   []
+  ],
+  [
+   35,
+   36,
+   [
+    "[classwise_nitrc_decomposition.csv](../results/analysis_outputs/classwise_nitrc_decomposition.csv)\n"
+   ]
+  ],
+  [
+   37,
+   38,
+   [
+    "[plot_task_decomposition.py](../scripts/manuscript/plot_task_decomposition.py)\n"
+   ]
+  ],
+  [
+   41,
+   45,
+   [
+    "| 2a | 融合与时序打乱对照 · AHEF − timing-permuted fusion, NITRC | [classwise_nitrc_decomposition.csv](../results/analysis_outputs/classwise_nitrc_decomposition.csv) | [plot_task_decomposition.py](../scripts/manuscript/plot_task_decomposition.py) |\n",
+    "| 2b | 分支与时序打乱对照 · Haemodynamic branch − timing-permuted branch, NITRC | [classwise_nitrc_decomposition.csv](../results/analysis_outputs/classwise_nitrc_decomposition.csv) | [plot_task_decomposition.py](../scripts/manuscript/plot_task_decomposition.py) |\n"
+   ]
+  ],
+  [
+   47,
+   49,
+   []
+  ],
+  [
+   54,
+   55,
+   [
+    "[all_model_metrics.csv](../results/analysis_outputs/all_model_metrics.csv) · [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv)\n"
+   ]
+  ],
+  [
+   56,
+   57,
+   [
+    "[generate_manuscript_figures.py](../scripts/manuscript/generate_manuscript_figures.py)\n"
+   ]
+  ],
+  [
+   60,
+   65,
+   [
+    "| 3a | 按被试配对平衡准确率 · NITRC paired balanced accuracy | [all_model_metrics.csv](../results/analysis_outputs/all_model_metrics.csv) | [figure_3()](../scripts/manuscript/generate_manuscript_figures.py#L288) |\n",
+    "| 3b | 患者配对平衡准确率 · HEFMI patient paired balanced accuracy | [all_model_metrics.csv](../results/analysis_outputs/all_model_metrics.csv) | [figure_3()](../scripts/manuscript/generate_manuscript_figures.py#L288) |\n",
+    "| 3c | 队列内配对差 · fixed_vs_event_lr × balanced_accuracy | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_3()](../scripts/manuscript/generate_manuscript_figures.py#L288) |\n"
+   ]
+  ],
+  [
+   67,
+   69,
+   []
+  ],
+  [
+   74,
+   75,
+   [
+    "[paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) · [reliability_curve_data.csv](../results/analysis_outputs/reliability_curve_data.csv)\n"
+   ]
+  ],
+  [
+   76,
+   77,
+   [
+    "[generate_manuscript_figures.py](../scripts/manuscript/generate_manuscript_figures.py)\n"
+   ]
+  ],
+  [
+   80,
+   85,
+   [
+    "| 4a | 五项配对指标 · BAcc, macro AUC, NLL, Brier, ECE | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_4()](../scripts/manuscript/generate_manuscript_figures.py#L401) |\n",
+    "| 4b | 可靠性分箱 · NITRC reliability bins | [reliability_curve_data.csv](../results/analysis_outputs/reliability_curve_data.csv) | [figure_4()](../scripts/manuscript/generate_manuscript_figures.py#L401) |\n",
+    "| 4c | 可靠性分箱 · FineMI reliability bins | [reliability_curve_data.csv](../results/analysis_outputs/reliability_curve_data.csv) | [figure_4()](../scripts/manuscript/generate_manuscript_figures.py#L401) |\n"
+   ]
+  ],
+  [
+   87,
+   89,
+   []
+  ],
+  [
+   94,
+   95,
+   [
+    "[paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv)\n"
+   ]
+  ],
+  [
+   96,
+   97,
+   [
+    "[generate_manuscript_figures.py](../scripts/manuscript/generate_manuscript_figures.py)\n"
+   ]
+  ],
+  [
+   100,
+   105,
+   [
+    "| S1a | 时序与统计对照 · NLL × timing/statistic controls | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s2()](../scripts/manuscript/generate_manuscript_figures.py#L543) |\n",
+    "| S1b | 时序与统计对照 · Brier × timing/statistic controls | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s2()](../scripts/manuscript/generate_manuscript_figures.py#L543) |\n",
+    "| S1c | 时序与统计对照 · ECE × timing/statistic controls | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s2()](../scripts/manuscript/generate_manuscript_figures.py#L543) |\n"
+   ]
+  ],
+  [
+   107,
+   109,
+   []
+  ],
+  [
+   114,
+   115,
+   [
+    "[model_bootstrap_intervals.csv](../results/analysis_outputs/model_bootstrap_intervals.csv)\n"
+   ]
+  ],
+  [
+   116,
+   117,
+   [
+    "[generate_manuscript_figures.py](../scripts/manuscript/generate_manuscript_figures.py)\n"
+   ]
+  ],
+  [
+   120,
+   126,
+   [
+    "| S2a | 模型区间 · nitrc | [model_bootstrap_intervals.csv](../results/analysis_outputs/model_bootstrap_intervals.csv) | [figure_s1()](../scripts/manuscript/generate_manuscript_figures.py#L518) |\n",
+    "| S2b | 模型区间 · hefmi_patient | [model_bootstrap_intervals.csv](../results/analysis_outputs/model_bootstrap_intervals.csv) | [figure_s1()](../scripts/manuscript/generate_manuscript_figures.py#L518) |\n",
+    "| S2c | 模型区间 · fine_mi | [model_bootstrap_intervals.csv](../results/analysis_outputs/model_bootstrap_intervals.csv) | [figure_s1()](../scripts/manuscript/generate_manuscript_figures.py#L518) |\n",
+    "| S2d | 模型区间 · shin_2017 | [model_bootstrap_intervals.csv](../results/analysis_outputs/model_bootstrap_intervals.csv) | [figure_s1()](../scripts/manuscript/generate_manuscript_figures.py#L518) |\n"
+   ]
+  ],
+  [
+   128,
+   130,
+   []
+  ],
+  [
+   135,
+   136,
+   [
+    "[paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv)\n"
+   ]
+  ],
+  [
+   137,
+   138,
+   [
+    "[generate_manuscript_figures.py](../scripts/manuscript/generate_manuscript_figures.py)\n"
+   ]
+  ],
+  [
+   141,
+   145,
+   [
+    "| S3a | 分支对事件回归 · Branch − event LR | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s3()](../scripts/manuscript/generate_manuscript_figures.py#L356) |\n",
+    "| S3b | 融合对事件回归 · AHEF − event LR | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s3()](../scripts/manuscript/generate_manuscript_figures.py#L356) |\n",
+    "| S3c | 时序对照 · AHEF − timing control | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s3()](../scripts/manuscript/generate_manuscript_figures.py#L356) |\n",
+    "| S3d | 统计匹配对照 · AHEF − statistic control | [paired_model_comparisons.csv](../results/analysis_outputs/paired_model_comparisons.csv) | [figure_s3()](../scripts/manuscript/generate_manuscript_figures.py#L356) |\n"
+   ]
+  ]
+ ],
+ "docs/replay.md": [
+  [
+   15,
+   16,
+   [
+    "[run.py](../run.py) prints the output directory. Use `python -B run.py reproduce --out outputs/check` for the combined check and `python -B run.py prepare` to export the [input plan](../configs/replay.json). The [manifest](../MANIFEST.csv) records byte counts and SHA-256 for tracked files except itself. Use the original bytes from the commit ZIP. Verification covers listed files. Each standalone analysis checks its own dependencies.\n"
+   ]
+  ],
+  [
+   17,
+   18,
+   [
+    "在仓库根目录使用独立环境。verify 校验清单，statistics 核查统计，figures 绘图，reproduce 合并执行，prepare 导出依赖清单。输出目录须为新目录。单独复算与绘图不要求说明文件保持原样。\n"
+   ]
+  ],
+  [
+   33,
+   34,
+   [
+    "[Snapshot before the replay update](https://github.com/M0M0KO/AHEF-fNIRS/tree/d6f08ce898b67dae245b38af42391d29a7ca289c) · [ZIP](https://github.com/M0M0KO/AHEF-fNIRS/archive/d6f08ce898b67dae245b38af42391d29a7ca289c.zip)\n"
+   ]
+  ],
+  [
+   35,
+   36,
+   [
+    "For an earlier study version, use the exact revision cited by the authors. The pre-update snapshot identifies the previous repository state only.\n"
+   ]
+  ],
+  [
+   37,
+   38,
+   [
+    "复核历史研究请优先使用文中指定的版本。上方整理前快照只用于追溯本次更新。\n"
+   ]
+  ]
+ ],
+ "docs/reproduction.md": [
+  [
+   1,
+   3,
+   []
+  ],
+  [
+   6,
+   7,
+   [
+    "Use a Git checkout for the release check. To reproduce the tables and figures, start with the [saved predictions](../results/README.md). See [training from recordings](FULL_REPRODUCTION.md) for the full workflow.\n"
+   ]
+  ],
+  [
+   20,
+   21,
+   [
+    "For tests and the nested runtime, install `torch` and `pytest`. GPU training requirements are in [environment/README.md](../environment/README.md).\n"
+   ]
+  ],
+  [
+   30,
+   31,
+   [
+    "The table stage recomputes participant metrics and cohort inference from the included probabilities and original TCN metric tables. It writes `analysis_outputs/` and `supplementary_analyses/` below the output root. Compare these files with the [archived tables](../results/analysis_outputs/) and [supplementary analyses](../results/supplementary_analyses/). The figure stage writes numerical plots and the design schematic to `figures/`.\n"
+   ]
+  ],
+  [
+   32,
+   33,
+   [
+    "The comparison families are fixed in [scripts/manuscript/generate_manuscript_tables.py](../scripts/manuscript/generate_manuscript_tables.py). Bootstrap intervals are unadjusted percentile intervals. Holm correction is applied separately to the specified families. The participant is the independent unit; repeated mappings and seeds are aggregated within participant.\n"
+   ]
+  ],
+  [
+   36,
+   37,
+   [
+    "[analysis_outputs/classwise_nitrc_decomposition.csv](../results/analysis_outputs/classwise_nitrc_decomposition.csv) reproduces Supplementary\n"
+   ]
+  ],
+  [
+   58,
+   59,
+   [
+    "The nested implementation is isolated under [provenance/original_nested_runtime](../provenance/original_nested_runtime). The portable manifests use relative paths for six quality-control plots and neutral descriptions. Their checksums and parent links reflect those edits. Model calls, seeds, participant splits and the checksums required for frozen cache inputs are unchanged. Historical results retain the protocol identifiers from [v0.1.0](https://github.com/M0M0KO/AHEF-fNIRS/tree/v0.1.0).\n"
+   ]
+  ]
+ ],
+ "docs/results-map.md": [
+  [
+   8,
+   19,
+   [
+    "| Cohorts and primary comparisons | [results/analysis_outputs](../results/analysis_outputs) | [scripts/manuscript/generate_manuscript_tables.py](../scripts/manuscript/generate_manuscript_tables.py) |\n",
+    "| Patient AHEF and controls | [results/reported_results/patient_ahef_loso_runs](../results/reported_results/patient_ahef_loso_runs) | [scripts/manuscript/run_ahef_loso.py](../scripts/manuscript/run_ahef_loso.py) |\n",
+    "| FineMI and Shin healthy cohorts | [results/reported_results/all_cohort_loso_runs](../results/reported_results/all_cohort_loso_runs) | [scripts/ahef/run_mechanism_controls.py](../scripts/ahef/run_mechanism_controls.py) |\n",
+    "| HEFMI healthy sensitivity cohort | [results/healthy_cohort_sensitivity](../results/healthy_cohort_sensitivity) | [scripts/ahef/run_sensitivity_analyses.py](../scripts/ahef/run_sensitivity_analyses.py) |\n",
+    "| Original three-seed TCN metrics | [results/reported_results/multiscale_tcn_patient_loso](../results/reported_results/multiscale_tcn_patient_loso) | [scripts/tcn/run_multiscale_tcn_loso.py](../scripts/tcn/run_multiscale_tcn_loso.py) |\n",
+    "| Mapping, seed, representation and class weights | [results/patient_sensitivity](../results/patient_sensitivity), [results/supplementary_analyses](../results/supplementary_analyses) | [scripts/ahef/run_sensitivity_analyses.py](../scripts/ahef/run_sensitivity_analyses.py) |\n",
+    "| Task detection and hand discrimination (Tables S14/S15) | [results/analysis_outputs/classwise_nitrc_decomposition.csv](../results/analysis_outputs/classwise_nitrc_decomposition.csv), saved NITRC probabilities | [scripts/manuscript/classwise_nitrc_decomposition.py](../scripts/manuscript/classwise_nitrc_decomposition.py) |\n",
+    "| Nested fusion weights | [results/reported_results/nested_weight_runs](../results/reported_results/nested_weight_runs), [results/nested_weight_sensitivity](../results/nested_weight_sensitivity) | [scripts/verify_nested_recovery.py](../scripts/verify_nested_recovery.py), isolated nested runtime |\n",
+    "| No-feature prior | [results/analysis_outputs/outer_training_prior_\\*.csv](../results/analysis_outputs) | [scripts/manuscript/summarize_outer_training_prior.py](../scripts/manuscript/summarize_outer_training_prior.py) |\n",
+    "| Main Figures 1-4 and Supplementary Figures S1-S3 | Rebuilt analysis tables | [scripts/manuscript/generate_manuscript_figures.py](../scripts/manuscript/generate_manuscript_figures.py), [plot_study_design.py](../scripts/manuscript/plot_study_design.py), [plot_task_decomposition.py](../scripts/manuscript/plot_task_decomposition.py) |\n",
+    "| NITRC anti-alias comparisons | [results/antialias_sensitivity_20261129](../results/antialias_sensitivity_20261129) | `scripts/reproduce.py antialias` |\n"
+   ]
+  ]
+ ],
+ "environment/README.md": [
+  [
+   2,
+   3,
+   [
+    "[English](../README.md) · [中文](../README.zh-CN.md) · [Methods](../docs/methods.md) · [Figures and analyses](../docs/results-map.md) · [Reproduction guide](../docs/reproduction.md) · [Data sources](../docs/data-availability.md) · [Downloads](../DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   6,
+   7,
+   [
+    "CPU scoring, inference tables and plotting use [requirements.txt](../requirements.txt). TCN and feature-MLP training require PyTorch; a compatible NVIDIA installation is described by [requirements-gpu-cu128.txt](../requirements-gpu-cu128.txt). The filtered MLP settings use CUDA with bfloat16 automatic mixed precision, 100 epochs and batch size 256. TCN settings and its three seeds are defined in [configs](../configs).\n"
+   ]
+  ],
+  [
+   10,
+   11,
+   [
+    "See [installation](../docs/reproduction.md#installation) for checks using the saved outputs and the [training workflow](../docs/FULL_REPRODUCTION.md) for instructions starting from raw data.\n"
+   ]
+  ]
+ ],
+ "provenance/README.md": [
+  [
+   2,
+   5,
+   [
+    "[English](../README.md) · [中文](../README.zh-CN.md) · [Methods](../docs/methods.md) · [Figures and analyses](../docs/results-map.md) · [Reproduction guide](../docs/reproduction.md) · [Data sources](../docs/data-availability.md) · [Downloads](../DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   8,
+   9,
+   [
+    "The runtime is separate from the current [src](../src) package. Its two plan generators use portable shell defaults. Protocol descriptions and plot paths were edited for portability. Model settings and frozen cache requirements remain unchanged. Saved predictions and selection records are in [results/reported_results/nested_weight_runs](../results/reported_results/nested_weight_runs).\n"
+   ]
+  ],
+  [
+   10,
+   11,
+   [
+    "Run `python scripts/verify_nested_recovery.py` from the repository root to check the saved selections, exclusions and scores. Commands for running the isolated implementation from recordings are in [reproduction.md](../docs/reproduction.md).\n"
+   ]
+  ],
+  [
+   12,
+   13,
+   [
+    "The [reproduction guide](../docs/reproduction.md#nested-fusion-weights) describes the saved selections and the inputs required for a new fit.\n"
+   ]
+  ]
+ ],
+ "results/README.md": [
+  [
+   2,
+   5,
+   [
+    "[English](../README.md) · [中文](../README.zh-CN.md) · [Methods](../docs/methods.md) · [Figures and analyses](../docs/results-map.md) · [Reproduction guide](../docs/reproduction.md) · [Data sources](../docs/data-availability.md) · [Downloads](../DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   11,
+   12,
+   [
+    "| [analysis_outputs](analysis_outputs) | Original participant metrics, paired comparisons, cohort means and calibration tables |\n"
+   ]
+  ],
+  [
+   29,
+   30,
+   [
+    "Run `python scripts/reproduce.py tables`, `figures`, `nested` or `antialias` with `--output-root outputs/reproduction`. See [reproduction.md](../docs/reproduction.md) for complete commands.\n"
+   ]
+  ],
+  [
+   33,
+   34,
+   [
+    "Use the [figure and analysis index](../docs/results-map.md) to locate each analysis and its script.\n"
+   ]
+  ]
+ ],
+ "CITATION.cff": [
+  [
+   3,
+   5,
+   []
+  ],
+  [
+   6,
+   6,
+   [
+    "version: 0.2.0\n"
+   ]
+  ]
+ ],
+ "pyproject.toml": [
+  [
+   6,
+   7,
+   [
+    "version = \"0.2.0\"\n"
+   ]
+  ]
+ ]
+}

@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite the associated manuscript when using this code or these results."
 type: software
+version: "0.1.0"
+date-released: 2026-12-28
 title: "AHEF: matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding"
-version: 0.2.0
 license: MIT
 repository-code: "https://github.com/M0M0KO/AHEF-fNIRS"
 authors:

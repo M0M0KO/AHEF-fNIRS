@@ -1,94 +1,127 @@
-# AHEF: temporal information in cross-participant fNIRS decoding
+# AHEF-fNIRS
 
-Code and derived results for **Matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding**.
+[![Python](https://img.shields.io/badge/training%20Python-3.13.13-3776AB?style=flat)](configs/environment/README.md)
+[![Release](https://img.shields.io/badge/release-v0.1.0-286090?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS/releases/tag/v0.1.0)
+[![Code license](https://img.shields.io/badge/code-MIT-22863a?style=flat)](LICENSE.md)
+[![Data license](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](data/LICENSE.md)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/AHEF-fNIRS?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/AHEF-fNIRS?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/AHEF-fNIRS?style=flat)](https://github.com/M0M0KO/AHEF-fNIRS/forks)
 
-[中文](README.zh-CN.md) · [Reproduction](docs/reproduction.md) · [Methods](docs/methods.md) · [Results](docs/results-map.md) · [Data](docs/data-availability.md)
+[中文](README.zh-CN.md) · [Main findings](#main-findings) · [Getting started](#getting-started) · [Figures and analyses](#figures-and-analyses) · [Reproduction scope](#reproduction-scope) · [Data availability](#data-availability)
 
-## Research question
+**Manuscript** · *Matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding*
 
-Does the temporal assignment of hemodynamic features help identify task states in participants excluded from model fitting? We evaluate aligned hemodynamic evidence fusion (AHEF) against timing-permuted and statistic-matched controls, then score saved three-class predictions for rest-versus-imagery detection and left-versus-right hand discrimination separately.
+## Overview
+
+Does the timing of a haemodynamic response help identify imagined movements in a person whose data the model has never seen?
+
+In the NITRC stroke cohort, preserving the timing of features within each event **improved balanced accuracy (BAcc)** compared with shuffling their timing. Across the two patient cohorts, the evidence for an advantage over logistic regression was less clear.
+
+We compared aligned haemodynamic evidence fusion (AHEF) with timing-permuted and statistic-matched controls. Using the saved predictions for three classes, we separated detection of motor imagery versus rest from discrimination of left versus right hand imagery.
 
 Four public resources provide five cohorts. Models are fitted and evaluated separately within each cohort.
 
-| Cohort | Participants | Task events |
-| --- | ---: | ---: |
-| NITRC stroke | 15 patients | 10,592 |
-| HEFMI-ICH patient | 20 patients | 1,470 |
-| HEFMI-ICH healthy | 17 healthy participants | 1,500 |
-| FineMI | 18 healthy participants | 5,760 |
-| Shin 2017A | 29 healthy participants | 1,740 |
-| Total | 99 participants | 21,062 |
-
 ## Main findings
 
-- In NITRC, AHEF exceeded timing-permuted fusion by **+0.0196 BAcc** (Holm-adjusted *p* = 0.0095). After anti-alias filtering, the difference was **+0.0217** (*p* = 0.0046).
-- Post-hoc AUC differences for that contrast were **+0.0271** for task detection and **+0.0095** for hand discrimination. These are decision-specific point estimates, without a formal between-decision test.
-- Primary patient comparisons did not establish an overall BAcc advantage over event-statistics logistic regression (event LR): **+0.0125** in NITRC (*p* = 0.0711), **−0.0200** in HEFMI-ICH (*p* = 0.3031). Filtered NITRC gave **+0.0119** (*p* = 0.1107).
-- In FineMI, higher BAcc with AHEF coincided with worse negative log-likelihood, Brier score and expected calibration error.
-- NITRC AHEF–TCN BAcc differences were **+0.0293** before and **+0.0353** after filtering. Under the same eight-comparison benchmark family, Holm-adjusted *p* values were **0.0403** and **0.0903**.
+**Reading Figure 3** · Compare each model with its own control within the same cohort. The patient analysis gives each participant equal weight.
 
-Participants receive equal weight in cohort summaries. Original and filtered results are stored separately.
+![Reading Figure 3](figures/manuscript/Figure_3.png)
 
-## Quick start
+**Source data** · [Patient comparisons](data/aggregates/primary_patient_comparisons.csv) · [Task components](data/aggregates/classwise_nitrc_decomposition.csv) · [Sensitivity analysis](docs/nitrc-antialias-sensitivity.md)
 
-Run from the repository root in a Python environment:
-
-```bash
-python -m pip install -r requirements.txt
-python scripts/check_release.py
-python scripts/reproduce.py tables --output-root outputs/reproduction
-python scripts/reproduce.py figures --output-root outputs/reproduction
-```
-
-Tables are written to `outputs/reproduction/analysis_outputs/` and `outputs/reproduction/supplementary_analyses/`. PDF and PNG figures are written to `outputs/reproduction/figures/`.
-
-For software tests and the original nested-weight runtime, also install PyTorch and pytest:
-
-```bash
-python -m pip install torch pytest
-python -m pytest tests -q
-python scripts/verify_nested_recovery.py
-python scripts/reproduce.py nested --output-root outputs/reproduction
-```
-
-GPU requirements are in [environment/README.md](environment/README.md). Quick-start commands use saved outputs; training from recordings is described in [FULL_REPRODUCTION.md](docs/FULL_REPRODUCTION.md).
-
-## Reproduction routes
-
-| Route | Inputs | Outputs |
+| Question | Comparison | Findings and scope |
 | --- | --- | --- |
-| Saved predictions | Deidentified labels, probabilities and participant metrics | Metrics, paired comparisons, tables and figures |
-| Data to model | Provider recordings, fixed settings and participant splits | Event caches, LOSO predictions, matched controls and benchmarks |
-| Nested weights | Isolated nested runtime and saved outer predictions | 35 outer-fold checks, 590 recorded inner splits and 140 participant–model metric rows |
-| Anti-alias sensitivity | Separate filtered NITRC outputs | Core, mapping, TCN and full benchmark comparisons |
+| Does the timing of the features matter? | We compared aligned and permuted timing in NITRC before and after filtering. | In NITRC, AHEF exceeded timing-permuted fusion by **+0.0196 BAcc** (Holm-adjusted *P* = 0.0095). After anti-alias filtering, the difference was **+0.0217** (*P* = 0.0046). |
+| How large was the difference for each decision? | We scored task detection and hand discrimination separately. | The post hoc AUC difference was **+0.0271** for task detection and **+0.0095** for hand discrimination. We did not formally compare the two differences. |
+| Did fusion outperform logistic regression? | We used event statistics to fit a reference model in each patient cohort. | The balanced accuracy differences from event LR were **+0.0125** in NITRC (*P* = 0.0711), **−0.0200** in HEFMI-ICH (*P* = 0.3031) and **+0.0119** in filtered NITRC (*P* = 0.1107). The primary comparisons did not establish an overall advantage. |
+| Did higher accuracy imply better probabilities? | We compared accuracy with probability scores and calibration on FineMI. | In FineMI, higher BAcc with AHEF coincided with worse negative log-likelihood, Brier score and expected calibration error. |
+| How did filtering affect the benchmark? | We compared AHEF with a temporal convolutional network (TCN) on NITRC. | NITRC AHEF–TCN BAcc differences were **+0.0293** before and **+0.0353** after filtering. Under the same eight-comparison benchmark family, Holm-adjusted *P* values were **0.0403** and **0.0903**. |
 
-Nested inner-fold event probabilities were not retained; reconstructing them requires the inner fits. Original TCN participant/seed metrics are supplied, but its original per-event probabilities are not included. Filtered TCN predictions cover all 45 fits.
+[Study details and supplementary results](docs/analysis-guide.md)
 
-## Repository layout
+## Getting started
+
+### Environment and commands
+
+From the repository root, install the dependencies in a clean Python environment. Check the files and recalculate the public statistics.
+
+```bash
+python -m pip install -r configs/requirements-replay.txt
+python -B run.py verify
+python -B run.py statistics
+```
+
+### Expected output
+
+Rescore 820 prediction rows and rebuild 13 tables. For 86 rows the starting point is a saved metric. The statistics and figure commands print their output directories. The [seven additional checks](docs/analysis-guide.md#descriptive-prediction-checks) regenerate 578 descriptive rows locally.
+
+### Redraw the manuscript figures
+
+Figures 1–4 and S1–S3 link to the authors’ original artwork. The scripts redraw all seven figures. In Figure 1, the study design and cohort totals agree with the original, but typography and spacing can differ.
+
+```bash
+python -B run.py figures
+```
+
+To run all three steps together, use `python -B run.py reproduce`. See the [command guide](docs/native-commands.md) for the original workflows.
+
+## Figures and analyses
+
+| Figure | Analysis | Source data | Code |
+| --- | --- | --- | --- |
+| [Figure 1](figures/manuscript/Figure_1.png) | Study design | [Panel data](docs/panel-guide.md#figure-1) | [Plot script](src/visualization/plot_study_design.py) |
+| [Figure 2](figures/manuscript/Figure_2.png) | Task decomposition | [Panel data](docs/panel-guide.md#figure-2) | [Plot script](src/visualization/plot_task_decomposition.py) |
+| [Figure 3](figures/manuscript/Figure_3.png) | Patient effects | [Panel data](docs/panel-guide.md#figure-3) | [Plot script](src/visualization/generate_manuscript_figures.py) |
+| [Figure 4](figures/manuscript/Figure_4.png) | Calibration and heterogeneity | [Panel data](docs/panel-guide.md#figure-4) | [Plot script](src/visualization/generate_manuscript_figures.py) |
+| [Figure S1](figures/manuscript/Figure_S1.png) | Probability quality | [Panel data](docs/panel-guide.md#figure-s1) | [Plot script](src/visualization/generate_manuscript_figures.py) |
+| [Figure S2](figures/manuscript/Figure_S2.png) | Benchmark comparisons | [Panel data](docs/panel-guide.md#figure-s2) | [Plot script](src/visualization/generate_manuscript_figures.py) |
+| [Figure S3](figures/manuscript/Figure_S3.png) | Matched controls | [Panel data](docs/panel-guide.md#figure-s3) | [Plot script](src/visualization/generate_manuscript_figures.py) |
+
+## Reproduction scope
+
+| Reproduction task | Included materials | Additional requirements |
+| --- | --- | --- |
+| L1 · Redraw figures | [Panel tables](data/aggregates) · [Plotting code](src/visualization) | Plot dependencies |
+| L2 · Check statistics | [820 probability rows and 13 tables](docs/analysis-guide.md) | 86 rows start at saved metrics |
+| L3 · Rerun experiments | [Methods and input requirements](docs/reproduction.md) | Provider recordings and original splits |
+
+[Detailed methods, results and limitations](docs/analysis-guide.md)
+
+[Statistical replay and input requirements](docs/replay.md)
+
+## Repository structure
 
 | Path | Contents |
 | --- | --- |
-| `src/` | Event construction, feature transforms, models and evaluation |
-| `scripts/` | Training, scoring, table and figure entry points |
-| `configs/`, `data/splits/` | Fixed settings and deidentified participant/event splits |
-| `results/` | Predictions, participant metrics and numerical source tables |
-| `provenance/original_nested_runtime/` | Isolated nested-weight implementation |
-| `docs/` | Methods, data access and reproduction instructions |
-| `tests/` | Software tests |
-| `environment/` | Reference training environment |
+| [run.py](run.py) | Check, compute, draw or restore the original layout |
+| [configs](configs) | Settings, environment and path map |
+| [src](src) | Methods, statistics and plotting code |
+| [scripts](scripts) | Workflow tools and original entry points |
+| [data](data) | Released inputs and reference values |
+| [figures/manuscript](figures/manuscript) | Manuscript artwork |
+| [figures](figures) | Available figures or independent previews |
+| [tests](tests) | Layout checks and original test suite |
+| [docs](docs) | Panel guide, methods and access conditions |
 
-## Data
+[Path map](configs/paths.csv) · [Running original commands](docs/layout.md)
+
+## Data availability
 
 Download recordings from [DATA_SOURCES.md](docs/DATA_SOURCES.md). Raw recordings, checkpoints and manuscript files are not distributed here. Result files retain deidentified source identifiers needed to match events and folds. Acquisition timestamps are omitted from the HEFMI mapping.
 
-Prediction schemas and result directories are described in [results/README.md](results/README.md).
+[Latest release · v0.1.0](https://github.com/M0M0KO/AHEF-fNIRS/releases/tag/v0.1.0) · [Data sources and terms](data/LICENSE.md) · [All downloads](DOWNLOADS.md)
 
 ## Citation
 
-Jiatao Yan, Xinyu Gao, Yulin Li, Qikai Hu, Yueyue Guo and Keying Zhu. *Matched-control evaluation of within-event temporal feature assignment in cross-participant fNIRS motor-imagery decoding*. Associated manuscript.
+For the software, cite Jiatao Yan et al., [v0.1.0](https://github.com/M0M0KO/AHEF-fNIRS/releases/tag/v0.1.0), using [CITATION.cff](CITATION.cff). If you use a different [tag or commit](docs/replay.md#version-history), cite that revision.
 
-Repository: <https://github.com/M0M0KO/AHEF-fNIRS>. Software metadata: [CITATION.cff](CITATION.cff).
+First release · 2026-12-28 UTC
 
 ## License
 
-Code is released under the [MIT License](LICENSE.md). Third-party recordings and source materials retain their providers' terms; the software license does not grant rights to those datasets.
+The authors’ code is available under the [MIT License](LICENSE.md). See the [terms for data and figures](data/LICENSE.md). Third-party materials retain their original terms.
+
+## Contact
+
+For questions about reproduction, please open an [issue](https://github.com/M0M0KO/AHEF-fNIRS/issues) with the software version, command, relevant figure or analysis and observed output. Please omit personal data and restricted materials.
